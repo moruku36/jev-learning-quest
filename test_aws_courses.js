@@ -106,7 +106,7 @@ assert.equal(QUIZ_CARD_MAP.size, QUIZ_CARDS.length);
 assert(AWS_CARDS.every(c => !/^(sc|ap)-/.test(c.id)));
 
 // ---- 2. 分野の定義（旧3分野は外し、ネットワーク・支援士は残す）----
-assert.deepEqual(ACTIVE_CATEGORIES, ['nw', 'sc', 'aws', 'gcp', 'claude']);
+assert.deepEqual(ACTIVE_CATEGORIES, ['nw', 'sc', 'aws', 'gcp', 'claude', 'fe', 'g-kentei']);
 assert.deepEqual(ARCHIVED_CATEGORIES, ['ai', 'cloud', 'security']);
 const appJs = fs.readFileSync(path.join(__dirname, 'public/app.js'), 'utf8');
 const clientArchived = /const ARCHIVED_CATEGORIES = \[([^\]]*)\]/.exec(appJs);

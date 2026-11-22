@@ -43,6 +43,8 @@ const CATEGORY_NAMES = {
   aws: 'AWS',
   gcp: 'GCP',
   claude: 'Claude',
+  fe: '基本情報',
+  'g-kentei': 'G検定',
   ai: 'AI',
   cloud: 'クラウド',
   security: 'セキュリティ'
@@ -70,6 +72,7 @@ const DECISION_LABELS = {
   manual: { text: '👆 自分で選択', cls: 'rule' }
 };
 
+const STUDY_EXAM_IDS = ['fe', 'g-kentei'];
 const SETUP_DISMISS_KEY = 'jlq.setupDismissed';
 
 // クラウド版のログイン (Supabase Auth)。バージョン固定 + SRI で改ざんされたスクリプトを読み込まない
@@ -399,11 +402,20 @@ async function loadRecommendedQuest() {
   try {
     const data = await api('/api/quest/recommend', { body: STATE.conditions });
     if (requestId !== STATE.questRequestId) return;
+    if (!canReplaceQuestRun()) return;
     if (!data.quest) {
-      titleEl.textContent = '候補が見つかりませんでした。「試験問題」から演習を選んでください。';
+      stopTimer();
+      STATE.currentQuest = null;
+      STATE.allCandidates = [];
+      STATE.quiz = null;
+      for (const id of ['quizRunCard', 'questRunCard', 'completionBanner']) setHidden(id, true);
+      setHidden('questHeroCard', false);
+      setHidden('heroDetails', true);
+      document.getElementById('heroCategory').textContent = categoryName(STATE.conditions.category);
+      for (const id of ['heroType', 'heroTime', 'heroDecisionSource', 'heroSource']) document.getElementById(id).textContent = '';
+      titleEl.textContent = data.decisionNote || '候補が見つかりませんでした。';
       return;
     }
-    if (!canReplaceQuestRun()) return;
     STATE.currentQuest = { ...data.quest, decisionSource: data.decisionSource };
     STATE.allCandidates = data.allCandidates || [];
     renderHeroQuest(STATE.currentQuest, data.decisionSource, data.decisionNote);
@@ -412,13 +424,14 @@ async function loadRecommendedQuest() {
   } finally {
     heroCard.classList.remove('loading');
     if (requestId === STATE.questRequestId) {
-      document.getElementById('btnStartHero').disabled = false;
+      document.getElementById('btnStartHero').disabled = !STATE.currentQuest;
       if (STATE.currentQuest) titleEl.textContent = STATE.currentQuest.title;
     }
   }
 }
 
 function renderHeroQuest(quest, decisionSource, decisionNote) {
+  setHidden('heroDetails', false);
   STATE.currentQuest = quest;
   document.getElementById('btnStartHero').disabled = false;
   stopTimer();
@@ -1033,6 +1046,11 @@ function renderLearningLanes(content) {
     { name: '支援士 午前II / 科目A-2', done: sc.studied, total: sc.total, detail: `定着 ${sc.mastered}問・復習待ち ${sc.due}問` },
     { name: '支援士 記述 / 科目B', done: attemptedWritten, total: written.length, detail: '答案を書いて採点した問題' },
     ...awsLanes,
+    ...STUDY_EXAM_IDS.flatMap(id => {
+      const stats = content.quiz.stats[id];
+      return stats?.total ? [{ name: categoryName(id), done: stats.studied, total: stats.total,
+        detail: `定着 ${stats.mastered}問・復習待ち ${stats.due}問` }] : [];
+    }),
     ...(content.claude ? [{name:'Claude · CCDV-F',done:content.claude.stats.studied,total:content.claude.stats.total,detail:`定着 ${content.claude.stats.mastered}問・復習待ち ${content.claude.stats.due}問`}] : [])
   ];
   host.innerHTML = lanes.map(lane => `
@@ -1293,10 +1311,12 @@ function isCloudExam(exam) {
 async function startQuizRun(quest) {
   const previousRequestId = STATE.questRequestId;
   const quiz = { format: preferredQuizFormat(), ...(quest.quiz || {}) };
-  const cloudRun = isCloudExam(quiz.exam);
+  const studyExam = STUDY_EXAM_IDS.includes(quiz.exam);
+  const offlineMessage = studyExam ? `${categoryName(quiz.exam)}の問題を解くには、オンライン接続が必要です。`
+    : isCloudExam(quiz.exam) ? CLOUD_OFFLINE_MESSAGE : '';
   let cards;
-  if (STATE.offline && cloudRun) {
-    showToast(CLOUD_OFFLINE_MESSAGE, 'warn');
+  if (STATE.offline && offlineMessage) {
+    showToast(offlineMessage, 'warn');
     return;
   }
   if (STATE.offline) {
@@ -1309,8 +1329,8 @@ async function startQuizRun(quest) {
     } catch (err) {
       // 通信できないときは保存しておいた問題で続ける（AWS は保存の対象外なので、接続が必要と伝える）
       enterOfflineMode();
-      if (cloudRun) {
-        showToast(CLOUD_OFFLINE_MESSAGE, 'warn');
+      if (offlineMessage) {
+        showToast(offlineMessage, 'warn');
         return;
       }
       cards = offlineDeckCards(quiz);
@@ -1336,7 +1356,7 @@ async function startQuizRun(quest) {
   setHidden('completionBanner', true);
   setHidden('quizRunCard', false);
   document.getElementById('quizTitle').textContent = quest.title;
-  document.getElementById('quizCatTag').textContent = categoryName(['aws','gcp','claude'].includes(quest.category) ? quest.category : 'sc');
+  document.getElementById('quizCatTag').textContent = categoryName(studyExam ? quiz.exam : ['aws','gcp','claude'].includes(quest.category) ? quest.category : 'sc');
   const notice = document.getElementById('quizDeckNotice');
   notice.textContent = cards.length < quiz.count ? '希望の' + quiz.count + '問のうち、出題できる' + cards.length + '問で始めます。' : '';
   notice.hidden = !notice.textContent;
@@ -1361,13 +1381,16 @@ function renderQuizCard() {
   const isGcp = card.family === 'gcp';
   const isClaude = card.family === 'claude';
   const isCloud = isAws || isGcp || isClaude;
+  const studyExam = STUDY_EXAM_IDS.includes(card.family);
   // aws.amazon.com は「公式サイト」、docs.aws.amazon.com は「公式ドキュメント」と表記を分ける
   document.getElementById('quizSourceLink').textContent = isAws
     ? `AWS${card.sourceKind === 'site' ? '公式サイト' : '公式ドキュメント'}で確認する ↗`
-    : isGcp ? 'Google Cloud公式の試験ガイドで確認する ↗' : isClaude ? '公式資料で根拠を確認する ↗' : '元の過去問と解説を見る ↗';
+    : isGcp ? 'Google Cloud公式の試験ガイドで確認する ↗' : isClaude ? '公式資料で根拠を確認する ↗' : studyExam ? '出典を確認する ↗' : '元の過去問と解説を見る ↗';
   const sourceNote = document.getElementById('quizSourceNote');
-  sourceNote.textContent = isCloud ? `オリジナル問題（公式問題ではありません）・${card.checkedAt} 確認` : '';
-  sourceNote.hidden = !isCloud;
+  const original = isCloud || (studyExam && card.sourceKind === 'original');
+  sourceNote.textContent = original ? `オリジナル問題（公式問題ではありません）・${card.checkedAt} 確認`
+    : studyExam ? `公式公開資料の問題・${card.checkedAt} 確認` : '';
+  sourceNote.hidden = !sourceNote.textContent;
   // 回答・解説が複数の公式資料に基づく問題は、ほかの根拠も並べる
   const more = document.getElementById('quizMoreSources');
   more.replaceChildren();
@@ -1621,10 +1644,11 @@ function renderQuizCompletion(data,quiz) {
   document.getElementById('compSourceTag').textContent = ev.decisionSource === 'jev' ? '判定: 🧠 Jev (Score / Noul)'
     : ev.decisionSource === 'offline' ? '判定: 📴 オンライン復帰後に保存' : '判定: 📋 ルール';
   const cloud = ['aws','gcp','claude'].includes(data.history?.category) ? data.history.category : null;
-  const all = data.stats && data.stats[cloud || 'all'];
+  const studyExam = STUDY_EXAM_IDS.includes(data.history?.category) ? data.history.category : null;
+  const all = data.stats && data.stats[studyExam || cloud || 'all'];
   const weak = (data.weakFields || []).map(f => `${f.name}（${Math.round(f.accuracy * 100)}%）`).join('、');
   document.getElementById('compMessage').textContent = data.message || (all
-    ? `${cloud === 'claude' ? 'Claude · CCDV-F' : cloud ? `${cloud.toUpperCase()}一問一答（全コース）` : '一問一答'}の学習済み: ${all.studied} / ${all.total}問（定着 ${all.mastered}問）。${weak ? `弱点の${cloud ? '領域' : '分野'}: ${weak}。` : ''}覚えていた問題も 3日後・7日後…と間隔をあけて再確認します。`
+    ? `${studyExam ? `${categoryName(studyExam)} 一問一答` : cloud === 'claude' ? 'Claude · CCDV-F' : cloud ? `${cloud.toUpperCase()}一問一答（全コース）` : '一問一答'}の学習済み: ${all.studied} / ${all.total}問（定着 ${all.mastered}問）。${weak ? `弱点の${cloud ? '領域' : '分野'}: ${weak}。` : ''}覚えていた問題も 3日後・7日後…と間隔をあけて再確認します。`
     : '');
   setHidden('compAnswerNotes', true);
   setHidden('compKeywordBox', true);
