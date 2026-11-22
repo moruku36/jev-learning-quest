@@ -1232,7 +1232,7 @@ const OFFLINE_DECK_KEY = 'jlq.offlineDeck';
 const PENDING_RESULTS_KEY = 'jlq.pendingQuizResults';
 const OFFLINE_DECK_SIZE = 60;
 
-// 形式（自己採点 / 4択）は端末ごとに覚えておく
+// 形式（自己採点 / 選択肢あり）は端末ごとに覚えておく
 function preferredQuizFormat() {
   return storageGet(QUIZ_FORMAT_KEY) === 'choice' ? 'choice' : 'self';
 }
@@ -1372,7 +1372,23 @@ function renderQuizCard() {
   document.getElementById('quizBarFill').style.width = `${(index / cards.length) * 100}%`;
   document.getElementById('quizSourceTag').textContent = card.sourceLabel;
   document.getElementById('quizTopic').textContent = card.field ? `${card.topic}（${card.field}）` : card.topic;
-  document.getElementById('quizQuestion').textContent = card.question;
+  const question = document.getElementById('quizQuestion');
+  question.textContent = card.question;
+  question.classList.toggle('fe-question', card.family === 'fe');
+  const figures = document.getElementById('quizFigures');
+  figures.replaceChildren();
+  for (const figure of card.figures || []) {
+    const link = document.createElement('a');
+    link.href = figure.src;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    const image = document.createElement('img');
+    image.src = figure.src;
+    image.alt = figure.alt;
+    link.append(image);
+    figures.append(link);
+  }
+  figures.hidden = !figures.childElementCount;
   document.getElementById('quizAnswer').textContent = card.answer;
   document.getElementById('quizAnswerLabel').textContent = '正解';
   document.getElementById('quizExplanation').textContent=card.explanation || 'この教材には解説本文は収録されていません。出典リンクで根拠を確認してください。';
@@ -1426,11 +1442,11 @@ function renderQuizCard() {
   STATE.quiz.nextArmedAt = 0;
   syncQuizNext();
 
-  // 4択形式の選択肢は思い出すためのヒント。選んでも採点せず、答えを見て自己判定する
+  // 選択肢は思い出すためのヒント。選んでも採点せず、答えを見て自己判定する
   const choicesBox = document.getElementById('quizChoices');
   if (card.choices) {
     choicesBox.innerHTML = card.choices.map((c, i) => `
-      <li class="quiz-choice"><span class="choice-no">${i + 1}</span>${escapeHtml(c)}</li>`).join('');
+      <li class="quiz-choice"><span class="choice-no">${i + 1}</span><span class="choice-text">${escapeHtml(c)}</span></li>`).join('');
     choicesBox.hidden = false;
   } else {
     choicesBox.hidden = true;

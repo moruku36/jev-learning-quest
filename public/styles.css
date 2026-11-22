@@ -1600,6 +1600,25 @@ button:focus-visible,
   margin-bottom: 16px;
 }
 
+.quiz-question.fe-question {
+  white-space: pre-wrap;
+}
+
+.quiz-figures a {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 16px;
+}
+
+.quiz-figures img {
+  display: block;
+  width: 360px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
 .quiz-confidence {
   display: flex;
   flex-wrap: wrap;
@@ -1640,6 +1659,7 @@ button:focus-visible,
   line-height: 1.7;
   color: #f1f5f9;
   margin-bottom: 8px;
+  white-space: pre-wrap;
 }
 
 .quiz-mistake-check {
@@ -1906,7 +1926,7 @@ kbd {
   }
 }
 
-/* ===== 4択・報告 ===== */
+/* ===== 選択肢・報告 ===== */
 .quiz-choices {
   display: flex;
   flex-direction: column;
@@ -1945,6 +1965,12 @@ kbd {
   font-family: var(--font-mono);
   font-weight: 700;
   color: #93c5fd;
+}
+
+.choice-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .quiz-next {
