@@ -1,1 +1,434 @@
-[]
+[
+  {
+    "id": "fe-2023-a-01",
+    "groupId": "foundations",
+    "groupName": "基礎理論・アルゴリズム",
+    "topic": "基数変換",
+    "question": "16 進小数 0.C を 10 進小数に変換したものはどれか。",
+    "answer": "0.75",
+    "distractors": [
+      "0.12",
+      "0.55",
+      "0.84"
+    ],
+    "explanation": "16進数のCは十進数で12。小数点直後の位は16分の1なので、0.Cは12 ÷ 16 = 0.75になる。",
+    "sourceLabel": "出典：令和5年度 基本情報技術者試験 公開問題 科目A 問1（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf#page=2",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2023-a-03",
+    "groupId": "systems",
+    "groupName": "コンピュータ・システム",
+    "topic": "メモリインタリーブ",
+    "question": "コンピュータの高速化技術の一つであるメモリインタリーブに関する記述として，適切なものはどれか。",
+    "answer": "主記憶を複数の独立して動作するグループに分けて，各グループに並列にアクセスする方式",
+    "distractors": [
+      "主記憶と入出力装置，又は主記憶同士のデータの受渡しを CPU 経由でなく直接やり取りする方式",
+      "主記憶にデータを送り出す際に，データをキャッシュに書き込み，キャッシュがあふれたときに主記憶へ書き込む方式",
+      "主記憶のデータの一部をキャッシュにコピーすることによって，レジスタと主記憶とのアクセス速度の差を縮める方式"
+    ],
+    "explanation": "主記憶を独立したバンクに分け、複数のアクセスを重ねて処理できるようにする。CPUを介さない転送はDMAで、キャッシュとも異なる。",
+    "sourceLabel": "出典：令和5年度 基本情報技術者試験 公開問題 科目A 問3（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf#page=3",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2023-a-04",
+    "groupId": "systems",
+    "groupName": "コンピュータ・システム",
+    "topic": "エッジコンピューティング",
+    "question": "エッジコンピューティングの説明として，最も適切なものはどれか。",
+    "answer": "利用者や機器に取り付けられたセンサなどのデータ発生源に近い場所にあるサーバなどでデータを一次処理し，処理のリアルタイム性を高めること",
+    "distractors": [
+      "画面生成やデータ処理をクライアント側で実行することによって，Web アプリケーションソフトウェアの操作性や表現力を高めること",
+      "データが送信されてきたときだけ必要なサーバを立ち上げて，処理が終わり次第サーバを停止してリソースを解放すること",
+      "複数のサーバや PC を仮想化して統合することによって一つの高性能なコンピュータを作り上げ，並列処理によって処理能力を高めること"
+    ],
+    "explanation": "データ発生源の近くで処理すれば、遠隔のサーバとの通信の往復を減らし、結果を素早く返せる。",
+    "sourceLabel": "出典：令和5年度 基本情報技術者試験 公開問題 科目A 問4（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf#page=3",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2023-a-05",
+    "groupId": "multimedia",
+    "groupName": "画像・マルチメディア",
+    "topic": "クリッピング",
+    "question": "3 次元グラフィックス処理におけるクリッピングの説明はどれか。",
+    "answer": "画像表示領域にウィンドウを定義し，ウィンドウの外側を除去し，内側の見える部分だけを取り出す処理である。",
+    "distractors": [
+      "CG 映像作成における最終段階として，物体のデータをディスプレイに描画できるように映像化する処理である。",
+      "スクリーンの画素数が有限であるために図形の境界近くに生じる，階段状のギザギザを目立たなくする処理である。",
+      "立体感を生じさせるために，物体の表面に陰影を付ける処理である。"
+    ],
+    "explanation": "描画範囲の外にある部分を切り落とすのがクリッピング。境界のギザギザを緩和する処理や、陰影を付ける処理とは異なる。",
+    "sourceLabel": "出典：令和5年度 基本情報技術者試験 公開問題 科目A 問5（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf#page=4",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2023-a-07",
+    "groupId": "data",
+    "groupName": "データベース",
+    "topic": "トランザクションの原子性",
+    "question": "トランザクションが，データベースに対する更新処理を完全に行うか，全く処理しなかったかのように取り消すか，のどちらかの結果になることを保証する特性はどれか。",
+    "answer": "原子性（atomicity）",
+    "distractors": [
+      "一貫性（consistency）",
+      "耐久性（durability）",
+      "独立性（isolation）"
+    ],
+    "explanation": "原子性は更新を「全部成功するか、何も変更されないか」にする性質。途中で処理に失敗したら、それまでの変更も取り消す。",
+    "sourceLabel": "出典：令和5年度 基本情報技術者試験 公開問題 科目A 問7（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf#page=5",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2023-a-08",
+    "groupId": "network",
+    "groupName": "ネットワーク",
+    "topic": "ネットワークの疎通確認",
+    "question": "IPv4 ネットワークにおいて，ネットワークの疎通確認に使われるものはどれか。",
+    "answer": "ping",
+    "distractors": [
+      "BOOTP",
+      "DHCP",
+      "MIB"
+    ],
+    "explanation": "pingは応答の有無を調べる疎通確認に使う。BOOTPとDHCPはネットワーク設定に関わる仕組みで、MIBは管理対象の情報を表す。",
+    "sourceLabel": "出典：令和5年度 基本情報技術者試験 公開問題 科目A 問8（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_a_qs.pdf#page=5",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2024-a-04",
+    "groupId": "systems",
+    "groupName": "コンピュータ・システム",
+    "topic": "稼働率",
+    "question": "あるシステムの今年度の MTBF は 3,000 時間，MTTR は 1,000 時間である。翌年度はMTBF について今年度の 20％分の改善，MTTR について今年度の 10％分の改善を図ると，翌年度の稼働率は何％になるか。",
+    "answer": "80",
+    "distractors": [
+      "69",
+      "73",
+      "77"
+    ],
+    "explanation": "MTBFは20％長くなって3,600時間、MTTRは10％短くなって900時間。稼働率は3,600 ÷ (3,600 + 900) = 80％。",
+    "sourceLabel": "出典：令和6年度 基本情報技術者試験 公開問題 科目A 問4（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf#page=3",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2024-a-06",
+    "groupId": "multimedia",
+    "groupName": "画像・マルチメディア",
+    "topic": "アンチエイリアシング",
+    "question": "液晶ディスプレイなどの表示装置において，傾いた直線の境界を滑らかに表示する手法はどれか。",
+    "answer": "アンチエイリアシング",
+    "distractors": [
+      "シェーディング",
+      "テクスチャマッピング",
+      "バンプマッピング"
+    ],
+    "explanation": "画素の境界付近を中間色などで補うと、斜線の階段状のギザギザが目立たなくなる。これは表面の質感や陰影を表す技法とは別である。",
+    "sourceLabel": "出典：令和6年度 基本情報技術者試験 公開問題 科目A 問6（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf#page=4",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2024-a-07",
+    "groupId": "data",
+    "groupName": "データベース",
+    "topic": "トランザクションの原子性",
+    "question": "DBMS に実装すべき原子性（atomicity）を説明したものはどれか。",
+    "answer": "トランザクション内の処理は，全てが実行されるか，全てが取り消されるかのいずれかである。",
+    "distractors": [
+      "同一データベースに対する同一処理は，何度実行しても結果は同じである。",
+      "トランザクション完了後にハードウェア障害が発生しても，更新されたデータベースの内容は保証される。",
+      "一つのトランザクションの処理結果は，他のトランザクション処理の影響を受けない。"
+    ],
+    "explanation": "トランザクション内の処理を一つの単位として扱い、全てを確定するか、全てを取り消す。確定後も結果を保つ性質は耐久性である。",
+    "sourceLabel": "出典：令和6年度 基本情報技術者試験 公開問題 科目A 問7（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf#page=4",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2024-a-08",
+    "groupId": "network",
+    "groupName": "ネットワーク",
+    "topic": "LAN間接続装置",
+    "question": "LAN 間接続装置に関する記述のうち，適切なものはどれか。",
+    "answer": "リピータは，同種のセグメント間で信号を増幅することによって伝送距離を延長する。",
+    "distractors": [
+      "ゲートウェイは，OSI 基本参照モデルにおける第 1 ～ 3 層だけのプロトコルを変換する。",
+      "ブリッジは，IP アドレスを基にしてフレームを中継する。",
+      "ルータは，MAC アドレスを基にしてフレームを中継する。"
+    ],
+    "explanation": "リピータは物理層で信号を再生・中継し、届く距離を延ばす。ブリッジはMACアドレスを、ルータはIPアドレスを基に中継する。",
+    "sourceLabel": "出典：令和6年度 基本情報技術者試験 公開問題 科目A 問8（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf#page=5",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2024-a-11",
+    "groupId": "development",
+    "groupName": "ソフトウェア開発",
+    "topic": "トップダウン結合テスト",
+    "question": "階層構造のモジュール群から成るソフトウェアの結合テストを，上位のモジュールから行う。この場合に使用する，下位のモジュールの代替となるテスト用のモジュールはどれか。",
+    "answer": "スタブ",
+    "distractors": [
+      "エミュレータ",
+      "シミュレータ",
+      "ドライバ"
+    ],
+    "explanation": "上位モジュールから試験するとき、まだ統合していない下位モジュールの代わりにスタブを使う。上位の呼出し側を代替するのはドライバである。",
+    "sourceLabel": "出典：令和6年度 基本情報技術者試験 公開問題 科目A 問11（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf#page=6",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2024-a-12",
+    "groupId": "development",
+    "groupName": "ソフトウェア開発",
+    "topic": "スクラムのイベント",
+    "question": "アジャイル開発手法の一つであるスクラムで定義され，スプリントで実施するイベントのうち，毎日決まった時間に決まった場所で行い，開発チームの全員が前回からの進捗状況や今後の作業計画を共有するものはどれか。",
+    "answer": "デイリースクラム",
+    "distractors": [
+      "スプリントプランニング",
+      "スプリントレトロスペクティブ",
+      "スプリントレビュー"
+    ],
+    "explanation": "デイリースクラムは日々、スプリントゴールに向けた進捗を確認し、直近の作業計画を調整するイベント。スプリントレビューや振り返りとは目的と頻度が異なる。",
+    "sourceLabel": "出典：令和6年度 基本情報技術者試験 公開問題 科目A 問12（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf#page=6",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2025-a-01",
+    "groupId": "ai",
+    "groupName": "人工知能",
+    "topic": "ファインチューニング",
+    "question": "大規模言語モデルを用いた自然言語処理において，事前学習済みのモデルに対して行う，ファインチューニングに関する記述として，最も適切なものはどれか。",
+    "answer": "特定のデータを用いて追加で学習を行い，目的とするタスクに適用できるようにする。",
+    "distractors": [
+      "強化学習を行い，最適な結果が得られるようにする。",
+      "事前学習と同じデータを繰り返し用いて学習を行い，モデルの精度を高めるようにする。",
+      "大量のテキストデータを用いて学習を行い，モデルの精度を高めるようにする。"
+    ],
+    "explanation": "事前学習で得たモデルを出発点に、目的に合うデータで追加学習する。事前学習と同じデータを使うことや強化学習は必須ではない。",
+    "sourceLabel": "出典：令和7年度 基本情報技術者試験 公開問題 科目A 問1（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf#page=2",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2025-a-02",
+    "groupId": "foundations",
+    "groupName": "基礎理論・アルゴリズム",
+    "topic": "丸め誤差",
+    "question": "浮動小数点形式で表現された数値の演算結果における丸め誤差の説明はどれか。",
+    "answer": "数表現のけた数に限度があるので，最下位けたより小さい部分について四捨五入や切上げ，切捨てを行うことによって生じる誤差である。",
+    "distractors": [
+      "演算結果がコンピュータの扱える最大値を超えることによって生じる誤差である。",
+      "乗除算において，指数部が小さい方の数値の仮数部の下位部分が失われることによって生じる誤差である。",
+      "絶対値がほぼ等しい数値の加減算において，上位の有効数字が失われることによって生じる誤差である。"
+    ],
+    "explanation": "数値を有限の桁でしか表現できないため、表現できない端数を丸めると、真値との差が生じる。最大値を超えるオーバーフローとは別である。",
+    "sourceLabel": "出典：令和7年度 基本情報技術者試験 公開問題 科目A 問2（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf#page=2",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2025-a-07",
+    "groupId": "network",
+    "groupName": "ネットワーク",
+    "topic": "回線利用率",
+    "question": "1G バイトの動画データを 40M ビット／秒の回線を使用してダウンロードしたところ，5 分掛かった。このときの回線利用率はおよそ何％か。ここで，ダウンロード時には動画データに 20％の制御情報が付加されるものとする。",
+    "answer": "80",
+    "distractors": [
+      "10",
+      "53",
+      "67"
+    ],
+    "explanation": "制御情報込みで1.2Gバイト = 9.6Gビット。一方、40Mビット毎秒 × 300秒 = 12Gビットなので、利用率は9.6 ÷ 12 = 80％。",
+    "sourceLabel": "出典：令和7年度 基本情報技術者試験 公開問題 科目A 問7（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf#page=5",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2025-a-08",
+    "groupId": "security",
+    "groupName": "情報セキュリティ",
+    "topic": "HTTPSとサーバ証明書",
+    "question": "HTTP と HTTPS を比較した場合において，HTTPS だけがもつ特徴を示したものはどれか。",
+    "answer": "通信相手先サーバをサーバ証明書によって確認することが可能である。",
+    "distractors": [
+      "cookie に保存されている情報を用いたセッション管理が可能である。",
+      "ID とパスワードによって利用者の認証を行うことが可能である。",
+      "Web ブラウザでキャッシュさせることによって通信量を減らすことが可能である。"
+    ],
+    "explanation": "HTTPSではTLSのサーバ証明書を検証し、接続相手が目的のサーバか確認できる。セッション管理、利用者認証、キャッシュはHTTPでも可能である。",
+    "sourceLabel": "出典：令和7年度 基本情報技術者試験 公開問題 科目A 問8（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf#page=6",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2025-a-11",
+    "groupId": "data",
+    "groupName": "データベース",
+    "topic": "E-Rモデルの属性",
+    "question": "E-R モデルにおけるエンティティの特徴はどれか。",
+    "answer": "エンティティは，特性を表すための属性（アトリビュート）をもつ。",
+    "distractors": [
+      "エンティティとインスタンスとは，1 対 1 の対応関係をとる。",
+      "エンティティとなり得るものは，物的に実現するものである。",
+      "異なった種類のエンティティ間の関係は，主として状態遷移として表現される。"
+    ],
+    "explanation": "E-Rモデルのエンティティは、顧客における氏名のように、対象の特性を表す属性をもつ。物理的な物だけでなく契約なども表せる。",
+    "sourceLabel": "出典：令和7年度 基本情報技術者試験 公開問題 科目A 問11（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf#page=7",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2025-a-12",
+    "groupId": "development",
+    "groupName": "ソフトウェア開発",
+    "topic": "オブジェクト指向の多相性",
+    "question": "オブジェクト指向プログラミングの特徴のうち，異なるクラスのオブジェクトを同一のインタフェースで操作したときに，操作対象クラスに応じた異なる動作を可能にすることを何と呼ぶか。",
+    "answer": "多相性",
+    "distractors": [
+      "委譲",
+      "継承",
+      "コンポジション"
+    ],
+    "explanation": "同じ操作を呼び出しても、対象の型に応じて実装が切り替わる性質が多相性。継承はクラス間で性質を引き継ぐ仕組みである。",
+    "sourceLabel": "出典：令和7年度 基本情報技術者試験 公開問題 科目A 問12（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf#page=7",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2026-a-02",
+    "groupId": "foundations",
+    "groupName": "基礎理論・アルゴリズム",
+    "topic": "クイックソート",
+    "question": "クイックソートの処理方法を説明したものはどれか。",
+    "answer": "適当な基準値を選び，それよりも小さな値のグループと大きな値のグループにデータを分割する。同様にして，グループの中で基準値を選び，それぞれのグループを分割する。この操作を繰り返していく方法である。",
+    "distractors": [
+      "既に整列済みのデータ列の正しい位置に，データを追加する操作を繰り返していく方法である。",
+      "データ中の最小値を求め，次にそれを除いた部分の中から最小値を求める。この操作を繰り返していく方法である。",
+      "隣り合ったデータの比較と入替えを繰り返すことによって，小さな値のデータを次第に端の方に移していく方法である。"
+    ],
+    "explanation": "基準値（ピボット）を選んでデータを分割し、できた各部分にも同じ処理を適用する。隣り合う要素を交換するバブルソートとは異なる。",
+    "sourceLabel": "出典：令和8年度 基本情報技術者試験 公開問題 科目A 問2（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_qs.pdf#page=4",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2026-a-03",
+    "groupId": "systems",
+    "groupName": "コンピュータ・システム",
+    "topic": "GPUの並列処理",
+    "question": "プロセッサの一つである GPU の特徴として，適切なものはどれか。",
+    "answer": "並列に動作する多数の浮動小数点演算ユニットによって，高速な 3D 演算ができる。",
+    "distractors": [
+      "OS 及び他のハードウェアから独立して機能し，暗号キーなどの情報を安全に管理する。",
+      "目的に応じて半導体デバイス内部の論理回路を再構成できる。",
+      "量子ビットによって 0 と 1 を重ね合わせた状態を計算に使うことができる。"
+    ],
+    "explanation": "GPUは多くの演算ユニットを並列に使い、画像や3Dのような大量の同種の演算を高速に処理できる。",
+    "sourceLabel": "出典：令和8年度 基本情報技術者試験 公開問題 科目A 問3（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_qs.pdf#page=5",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2026-a-04",
+    "groupId": "systems",
+    "groupName": "コンピュータ・システム",
+    "topic": "PaaSの責任範囲",
+    "question": "クラウドコンピューティングのサービスモデルとしての PaaS の説明はどれか。",
+    "answer": "アプリケーションの開発や運用に必要となるミドルウェアなどが利用者に提供されるので，これらを利用して，アプリケーションを開発して運用することができる。利用者は，プラットフォームを直接変更することはできない。",
+    "distractors": [
+      "OS やアプリケーションを含む任意のソフトウェアを実行可能にするリソースが，利用者に提供される。OS などのプラットフォームへの限定的な設定や制御を行うことができる。",
+      "利用者は，ハードウェア，OS などのプラットフォームとアプリケーションを自ら準備して，それらの運用を依頼する。利用者は，プラットフォームの構成を決めることができるなど，環境構築の自由度が高い。",
+      "利用者は，用意されたアプリケーションをそのまま又はカスタマイズして利用するが，OS などのプラットフォームからアプリケーションまで全てを自ら準備する必要はない。利用者は，プラットフォームを直接変更することはできない。"
+    ],
+    "explanation": "PaaSでは提供者が実行環境などを管理し、利用者はその上でアプリケーションを開発・運用する。完成したアプリを利用するSaaSとは提供範囲が異なる。",
+    "sourceLabel": "出典：令和8年度 基本情報技術者試験 公開問題 科目A 問4（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_qs.pdf#page=5",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2026-a-05",
+    "groupId": "systems",
+    "groupName": "コンピュータ・システム",
+    "topic": "スラッシング",
+    "question": "仮想記憶方式のコンピュータシステムにおいて，処理の多重度を増やしたところ，ページイン，ページアウトが多発して，システムの応答速度が急激に遅くなった。このような現象を何というか。",
+    "answer": "スラッシング",
+    "distractors": [
+      "オーバレイ",
+      "メモリコンパクション",
+      "ロールアウト"
+    ],
+    "explanation": "実行中の処理が必要とするページを主記憶に保ちきれないと、ページの入替えが頻発する。入替えに時間を取られ、応答が大きく悪化する現象がスラッシングである。",
+    "sourceLabel": "出典：令和8年度 基本情報技術者試験 公開問題 科目A 問5（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_qs.pdf#page=6",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2026-a-09",
+    "groupId": "security",
+    "groupName": "情報セキュリティ",
+    "topic": "二要素認証",
+    "question": "2 要素認証に該当する組みはどれか。",
+    "answer": "パスワード認証，静脈認証",
+    "distractors": [
+      "クライアント証明書，ハードウェアトークン",
+      "静脈認証，指紋認証",
+      "パスワード認証，秘密の質問の答え"
+    ],
+    "explanation": "パスワードは知識、静脈認証は生体という異なる要素を組み合わせている。知識同士や生体同士では、手段が二つあっても二要素にはならない。",
+    "sourceLabel": "出典：令和8年度 基本情報技術者試験 公開問題 科目A 問9（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_qs.pdf#page=8",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2026-a-10",
+    "groupId": "security",
+    "groupName": "情報セキュリティ",
+    "topic": "CSIRTの役割",
+    "question": "情報セキュリティに関する専門組織の説明のうち，CSIRT の説明として，最も適切なものはどれか。",
+    "answer": "発生したセキュリティインシデントに対し，インシデント対応を行う組織",
+    "distractors": [
+      "自社が顧客に提供する製品又はサービスの脆弱性に起因するリスクに対応する組織",
+      "セキュリティインシデント検知のために，システム監視，ログ分析などのセキュリティ運用を担う組織",
+      "標的型サイバー攻撃特別相談窓口をもち，相談をもち込んだ組織の被害の低減と攻撃の連鎖の遮断を支援する組織"
+    ],
+    "explanation": "CSIRTは発生したセキュリティインシデントへの対応を担う。監視・検知を主とするSOCや、製品の脆弱性対応を担うPSIRTとは主な役割が異なる。",
+    "sourceLabel": "出典：令和8年度 基本情報技術者試験 公開問題 科目A 問10（表示用に改行・空白・抽出ルビを整理、選択肢順を変更。解説：Jev）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_a_qs.pdf#page=8",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  }
+]
