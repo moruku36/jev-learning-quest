@@ -11,10 +11,13 @@
 | GCP | 基礎AI | Generative AI Leader | 30 | [試験ガイド](https://services.google.com/fh/files/misc/generative_ai_leader_exam_guide_english.pdf) |
 | GCP | 基礎 | Cloud Digital Leader | 30 | [標準試験ガイド](https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf) |
 | GCP | 管理・中級 | Associate Cloud Engineer | 30 | [標準試験ガイド](https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf) |
+| GCP | データ・中級 | Associate Data Practitioner | 20 | [試験ガイド](https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf) |
 | GCP | 設計・上級 | Professional Cloud Architect | 30 | [標準試験ガイド](https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf) |
 
 Google Cloud の資格ページは [Generative AI Leader](https://cloud.google.com/learn/certification/generative-ai-leader)、[Cloud Digital Leader](https://cloud.google.com/learn/certification/cloud-digital-leader)、[Associate Cloud Engineer](https://cloud.google.com/learn/certification/cloud-engineer)、[Professional Cloud Architect](https://cloud.google.com/learn/certification/cloud-architect)。GCP はアプリの分野名として用い、資格の公式名称はコースカードに表示します。Google Cloud の一部ガイドでは旧称 Vertex AI に対応する製品が **Gemini Enterprise Agent Platform** などの名称で記載されています。問題文は確認時点のガイド表記を使います。
 
 AWS AI Practitioner は公開ガイドの5領域（AI/MLの基礎、生成AIの基礎、基盤モデルの応用、責任あるAI、AIのセキュリティ・コンプライアンス・ガバナンス）に対応します。Google Cloud の基礎AIは4領域（生成AIの基礎、Google Cloudの製品、出力改善、導入戦略）です。Cloud Digital Leader は6領域、Associate Cloud Engineer は4領域、Professional Cloud Architect は標準試験の6領域に対応します。上級の30問は用語と短い状況判断であり、Professional Cloud Architect の実試験に含まれるケーススタディは再現しません。
+
+[Associate Data Practitioner](https://cloud.google.com/learn/certification/data-practitioner) は2026-11-22に公式ガイドを確認しました。データ準備と取り込み6問、分析と提示5問、パイプラインのオーケストレーション4問、データ管理5問の計20問です。
 
 問題IDは一度公開したら変更しない前提です。進捗は問題IDごとに保存され、AWS・GCP・IPAの集計を分けています。クラウド資格の問題は端末のオフライン用問題キャッシュには入れず、オンライン時に出題します。「答えを見る」までは回答を隠し、自己判定後に次問へ進みます。設問や根拠に誤りを見つけた場合はアプリの「この問題おかしい？」から報告できます。

@@ -60,6 +60,7 @@ const GCP_COURSE_UI = [
   { id: 'gai', exam: 'gcp-gai', label: '基礎AI Generative AI Leader' },
   { id: 'cdl', exam: 'gcp-cdl', label: '基礎 Cloud Digital Leader' },
   { id: 'ace', exam: 'gcp-ace', label: '管理・中級 Associate Cloud Engineer' },
+  { id: 'adp', exam: 'gcp-adp', label: 'データ・中級 Associate Data Practitioner' },
   { id: 'pca', exam: 'gcp-pca', label: '設計・上級 Professional Cloud Architect' }
 ];
 

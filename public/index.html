@@ -90,7 +90,7 @@
             <span class="filter-label">分野</span>
             <div class="pill-group" id="catPills">
               <button class="pill active" data-val="all">すべて</button>
-              <button class="pill" data-val="nw">ネットワーク</button><button class="pill" data-val="sc">情報処理安全確保支援士</button>
+              <button class="pill" data-val="nw">ネットワークスペシャリスト</button><button class="pill" data-val="sc">情報処理安全確保支援士</button>
               <button class="pill" data-val="aws">AWS</button>
               <button class="pill" data-val="gcp">GCP</button>
               <button class="pill" data-val="claude">Claude</button>
@@ -115,6 +115,7 @@
               <button class="pill" data-val="gai">基礎AI Gen AI Leader</button>
               <button class="pill" data-val="cdl">基礎 Digital Leader</button>
               <button class="pill" data-val="ace">管理・中級 Cloud Engineer</button>
+              <button class="pill" data-val="adp">データ・中級 Data Practitioner</button>
               <button class="pill" data-val="pca">設計・上級 Cloud Architect</button>
             </div>
           </div>
@@ -356,7 +357,7 @@
         </div>
 
         <div class="library-toolbar">
-          <div><label class="input-label" for="librarySection">分野・一覧</label><select id="librarySection" class="simple-input"><option value="aws">AWS</option><option value="gcp">GCP</option><option value="claude">Claude</option><option value="nw">ネットワーク</option><option value="ipa">支援士・応用情報 一問一答</option><option value="written">支援士 記述式</option><option value="stats">分野別の正答率</option><option value="reports">報告した問題</option><option value="info">公式の試験案内</option></select></div>
+          <div><label class="input-label" for="librarySection">分野・一覧</label><select id="librarySection" class="simple-input"><option value="aws">AWS</option><option value="gcp">GCP</option><option value="claude">Claude</option><option value="nw">ネットワークスペシャリスト</option><option value="ipa">支援士・応用情報 一問一答</option><option value="written">支援士 記述式</option><option value="stats">分野別の正答率</option><option value="reports">報告した問題</option><option value="info">公式の試験案内</option></select></div>
           <div><label class="input-label" for="libraryCount">問題数</label><select id="libraryCount" class="simple-input"><option value="5">5問</option><option value="10">10問</option><option value="20" selected>20問</option><option value="30">30問</option><option value="50">50問</option><option value="100">100問</option></select></div>
         </div>
         <div data-library-section="claude" hidden>
@@ -381,7 +382,7 @@
             <div><label class="input-label" for="nwPart">時間区分</label><select id="nwPart" class="simple-input"><option value="am2">午前Ⅱ（専門・25問）</option><option value="am1">午前Ⅰ（共通・30問）</option><option value="pm1">午後Ⅰ（3大問）</option><option value="pm2">午後Ⅱ（2大問）</option></select></div>
           </div>
           <div class="pill-group reading-filter" id="nwFilterPills"><button class="pill active" data-val="all">すべて</button><button class="pill" data-val="todo">未着手</button><button class="pill" data-val="review">要復習</button><button class="pill" data-val="done">できた</button></div>
-          <div class="library-page-heading" id="nwPageStatus" role="status" tabindex="-1"></div><div class="reading-list" id="nwList"></div><nav class="library-pager" aria-label="ネットワーク問題のページ"><button type="button" class="btn btn-secondary btn-sm" id="nwPrev">前のページ</button><button type="button" class="btn btn-secondary btn-sm" id="nwNext">次のページ</button></nav>
+          <div class="library-page-heading" id="nwPageStatus" role="status" tabindex="-1"></div><div class="reading-list" id="nwList"></div><nav class="library-pager" aria-label="ネットワークスペシャリスト問題のページ"><button type="button" class="btn btn-secondary btn-sm" id="nwPrev">前のページ</button><button type="button" class="btn btn-secondary btn-sm" id="nwNext">次のページ</button></nav>
         </div>
         </div>
         <div data-library-section="ipa" hidden>
@@ -462,7 +463,7 @@
         <div data-library-section="gcp" hidden>
         <div class="card aws-card" id="gcpCard">
           <div class="card-title-row">
-            <h3 class="card-heading">☁️ GCP 一問一答（基礎AI・基礎・管理 中級・設計 上級）</h3>
+            <h3 class="card-heading">☁️ GCP 一問一答</h3>
             <span class="count-label" id="gcpCount"></span>
           </div>
           <details class="library-details"><summary>教材について</summary><p class="text-desc">Google Cloudの公開試験ガイドに沿った日本語のオリジナル問題です。公式試験問題ではなく、試験の形式や合格を保証するものではありません。「答えを見る」で確認し、自分で判定します。<strong>オンライン接続が必要です。</strong></p></details>
@@ -537,7 +538,7 @@
 
         <div class="card">
           <h3 class="card-heading">📈 学習の進み具合</h3>
-          <p class="text-desc">ネットワーク・支援士・AWSの進み具合を、コース・試験区分ごとに表示します。</p>
+          <p class="text-desc">ネットワークスペシャリスト・支援士・AWSの進み具合を、コース・試験区分ごとに表示します。</p>
           <div class="learning-lanes" id="learningLanes"><p class="text-muted">読み込み中...</p></div>
         </div>
 
