@@ -7,7 +7,7 @@ assert.equal(courses.length,10);
 assert.equal(new Set(QUIZ_CARDS.map(c=>c.id)).size,QUIZ_CARDS.length);
 for(const course of courses){
  const cards=QUIZ_CARDS.filter(c=>c.exam===course.exam);
- const courseSize=course.exam==='gcp-adp' ? 20 : 100;
+ const courseSize=100;
  assert.equal(cards.length,courseSize,course.exam+' size');
  assert.equal(new Set(cards.map(c=>c.question.normalize('NFKC').replace(/\s/g,''))).size,courseSize,course.exam+' duplicate question');
  for(const card of cards){

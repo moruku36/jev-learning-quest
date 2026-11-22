@@ -26,7 +26,7 @@ const blank = () => ({items:[],history:[],quizProgress:{},quizReports:[]});
    assert(c.sources.every(u=>/^https:\/\/(platform.claude.com|code.claude.com|www.anthropic.com|modelcontextprotocol.io|everpath-course-content.s3-accelerate.amazonaws.com)\//.test(u)));
  }
  const store=blank();
- assert.deepEqual(['all','aws','gcp','claude'].map(e=>quizStats(store)[e].total),[1050,400,420,100]);
+ assert.deepEqual(['all','aws','gcp','claude'].map(e=>quizStats(store)[e].total),[1050,400,500,100]);
  const deck=buildDeck(store,{exam:'claude',count:20,format:'choice'});
  assert.equal(deck.length,20);
  assert(deck.every(c=>c.choices.length===4 && c.choices.includes(c.answer)));

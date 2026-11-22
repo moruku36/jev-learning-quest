@@ -19,7 +19,9 @@ const {QUIZ_CARDS}=require('./lib/content');
   try {
     for(const width of [375,1280]) {
       const legacyNw={id:'prior-nw-attempt',itemId:'exam:nw-07_haru-am2-1',category:'nw',title:'旧ネットワーク演習',isCorrect:true,completedAt:'2025-07-01T00:00:00Z'};
-      await storage.save(null,{items:[],history:[legacyNw],quizProgress:{},quizReports:[]});
+      const legacyAdpId='gcp-adp-d1-01';
+      const legacyAdpProgress={box:3,correct:3,wrong:0,last:'2026-01-01T00:00:00Z',due:'2099-01-01T00:00:00Z',lastConfidence:null};
+      await storage.save(null,{items:[],history:[legacyNw],quizProgress:{[legacyAdpId]:legacyAdpProgress},quizReports:[]});
       const page=await browser.newPage({viewport:{width,height:900}});
       let quizSaves=0,nwSaves=0;
       page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/api/quiz/answers'))quizSaves++;if(r.method()==='POST'&&r.url().endsWith('/api/history'))nwSaves++;});
@@ -299,17 +301,58 @@ const {QUIZ_CARDS}=require('./lib/content');
       assert.equal(await page.locator('#gcpCourseGrid .aws-course').count(),1);
       await page.locator('#gcpLibraryCourse').selectOption({label:'Associate Data Practitioner · データ・中級'});
       const adpCourse = page.locator('#gcpCourseGrid [data-course="adp"]');
-      assert.match(await adpCourse.locator('.count-label').textContent(),/0 \/ 20問/);
+      assert.match(await adpCourse.locator('.count-label').textContent(),/1 \/ 100問/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No page-wide overflow on the GCP course card');
       await page.locator('#libraryCount').selectOption('20');
+      await adpCourse.getByRole('button',{name:'▶ はじめる',exact:true}).click();
+      await page.waitForFunction(()=>STATE.quiz?.cards.length === 20);
+      assert.equal(await page.locator('#quizChoices .quiz-choice').count(),0,'ADP still defaults to recall without choices');
+      const recallIds = new Set(await page.evaluate(()=>STATE.quiz.cards.map(c=>c.id)));
+      assert.equal(recallIds.size,20);
+      for (const id of recallIds) {
+        assert.match(id,/^gcp-adp-/);
+        await page.locator('#btnQuizReveal').click();
+        await page.locator('#btnQuizRight').click();
+        await page.locator('#btnQuizNext').click();
+      }
+      await page.waitForFunction(()=>STATE.quiz===null);
+      await page.getByRole('button',{name:'📝 試験問題',exact:true}).click();
+      await page.locator('#librarySection').selectOption('ipa');
+      await page.locator('#libFormat').selectOption('choice');
+      await page.locator('#librarySection').selectOption('gcp');
+      await page.locator('#gcpLibraryCourse').selectOption({label:'Associate Data Practitioner · データ・中級'});
+      const adpSavesBefore=quizSaves;
       await adpCourse.getByRole('button',{name:'▶ はじめる',exact:true}).click();
       await page.waitForFunction(()=>STATE.quiz?.cards.length === 20);
       const adpCards = await page.evaluate(()=>STATE.quiz.cards);
       assert.equal(new Set(adpCards.map(c=>c.id)).size,20);
       assert(adpCards.every(c=>c.exam==='gcp-adp'&&c.family==='gcp'&&c.course==='adp'));
-      await page.locator('#btnQuizReveal').click();
-      assert.equal(await page.locator('#quizAnswer').textContent(),adpCards[0].answer);
-      await page.locator('#btnQuizQuit').click();
+      assert(adpCards.every(c=>!recallIds.has(c.id)),'The next starting deck uses fresh cards before previously completed cards');
+      assert(adpCards.some(c=>c.distractors),'Exercise authored choices in the sampled drill');
+      for (const [index,card] of adpCards.entries()) {
+        assert.equal(await page.locator('#quizAnswerBox').isVisible(),false);
+        assert.equal(await page.locator('#quizChoices .quiz-choice').count(),4);
+        assert.equal(new Set(card.choices).size,4);
+        await page.locator('#btnQuizReveal').click();
+        assert.equal(await page.locator('#quizAnswer').textContent(),card.answer);
+        assert.equal(await page.locator('#quizChoices .quiz-choice.correct').count(),1);
+        await page.locator(index === 0 ? '#btnQuizWrong' : '#btnQuizRight').click();
+        await page.locator('#btnQuizNext').click();
+      }
+      await page.waitForFunction(()=>STATE.quiz===null);
+      assert.equal(quizSaves-adpSavesBefore,1);
+      const adpSaved=await storage.load();
+      assert.deepEqual(adpSaved.quizProgress[legacyAdpId],legacyAdpProgress);
+      for (const [index,card] of adpCards.entries()) {
+        const progress=adpSaved.quizProgress[card.id];
+        assert.equal(progress.correct,index === 0 ? 0 : 1);
+        assert.equal(progress.wrong,index === 0 ? 1 : 0);
+      }
+      assert.equal(adpSaved.history.filter(h=>h.category==='gcp' && h.title.includes('Associate Data Practitioner')).length,2);
+      console.log(`ADP 100 eligible; two disjoint 20-card runs (recall and choices), 19/1 saved on the latter; legacy progress retained (${width}px)`);
+      await page.getByRole('button',{name:'📝 試験問題',exact:true}).click();
+      await page.locator('#librarySection').selectOption('ipa');
+      await page.locator('#libFormat').selectOption('self');
       await page.evaluate(()=>switchTab('quest'));
       // Real keys: Space/Y/N, held (repeat:true) keys, and Enter on a focused link must not skip or double-judge.
       await page.evaluate(()=>{STATE.quiz=null;document.getElementById('quizRunCard').hidden=true;document.getElementById('completionBanner').hidden=true;});
