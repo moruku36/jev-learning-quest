@@ -2158,5 +2158,545 @@
     "url": "https://www.jdla.org/certificate/general/#general_No03",
     "sourceKind": "original",
     "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-dqn",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "経験再生の役割",
+    "question": "掃除ロボットのDQN学習で、連続する状態遷移をそのまま学習に使うと、直前の行動と次の行動が強く相関して学習が不安定になることがある。経験再生バッファから無作為にミニバッチを抽出する主な目的は何か。",
+    "answer": "連続する経験の時間的相関を弱め、学習を安定させること",
+    "distractors": [
+      "報酬の符号を反転して探索を促進すること",
+      "行動の探索率を自動的に大きくすること",
+      "経験の時間順序を厳密に保つこと"
+    ],
+    "explanation": "連続して得た遷移の順序どおりではなく、バッファから無作為に取り出すことで、ミニバッチ内の時間的な相関を弱められる。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-target-network",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "ターゲットネットワーク",
+    "question": "ロボット制御を学ぶDQNで、学習中のQネットワークとは別に、そこから一定間隔で重みをコピーするターゲットネットワークを用いる。その目的は何か。",
+    "answer": "目標値計算に使うネットワークを一定期間固定し、学習目標の揺らぎを抑えること",
+    "distractors": [
+      "報酬の定義を見直して、実際に観測した即時報酬を置き換えること。",
+      "行動選択時の探索率を固定し、ランダム行動の割合を保つこと。",
+      "経験再生バッファの遷移を取得時刻順に並べ直すこと。"
+    ],
+    "explanation": "目標値計算側を短期固定することで、更新対象と目標が同時に大きく変わる不安定性を軽減する。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-ppo",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "PPOのクリップ",
+    "question": "対戦ゲームAIを更新する際、PPOのクリップ付き目的関数は、同じ行動を選ぶ新方策と旧方策の確率比を使う。この目的関数を使う主な理由は何か。",
+    "answer": "確率比が1から大きく離れる方向への過度な更新を抑えること。",
+    "distractors": [
+      "方策の更新幅を数学的に厳密に一定値以下へ保証すること",
+      "報酬モデルの予測誤差を必ずゼロにすること",
+      "経験再生バッファから古いデータを強制的に削除すること"
+    ],
+    "explanation": "確率比の変化による目的関数の改善に歯止めをかけ、過度な更新を誘いにくくする。方策の変化を厳密に上限内へ収める制約ではない。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-sim-to-real",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "ドメインランダム化",
+    "question": "倉庫ロボットをシミュレータで学習させて実機へ移す際、シミュレータの摩擦係数、床の傾き、モータ応答遅れなどを訓練中にランダムに変える手法がある。この手法の主な目的は何か。",
+    "answer": "シミュレータと実機の物理条件の差に頑健な方策を得ること",
+    "distractors": [
+      "実機側の摩擦や傾きを測らず、学習時の設定に物理的に固定すること。",
+      "推論中にモータの応答遅れをランダム化して動作の種類を増やすこと。",
+      "シミュレータ内の最適な一条件だけに合わせて報酬を最大化すること。"
+    ],
+    "explanation": "訓練時に物理条件を多様化することで、実機側の未知の条件差に対する頑健性を高める。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-rlhf",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "選好データと正答",
+    "question": "文章生成モデルにRLHFを適用する際、報酬モデルは人間の選好データから学習されることがある。教師あり正答データと選好データの主な違いとして最も適切なものは何か。",
+    "answer": "選好データは出力同士の相対評価を示し、正答データは望ましい出力そのものを示す。",
+    "distractors": [
+      "選好データは各出力に必ず絶対評価の点数を付け、正答データは出力同士の順位だけを与える。",
+      "選好データはモデルが選んだトークンを並べ、正答データは方策の勾配を直接与える。",
+      "選好データは入力の出現頻度を示し、正答データは複数出力が選ばれた回数だけを示す。"
+    ],
+    "explanation": "選好データは出力の相対比較から報酬を学ぶのに対し、正答データは望ましい出力そのものを教師として与える。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-bellman",
+    "groupId": "ml",
+    "groupName": "機械学習の概要",
+    "topic": "ベルマン更新の計算",
+    "question": "ある状態sで指定の行動を取ると、決定論的に次状態s'へ遷移し、即時報酬3を得る。割引率が0.9で次状態の推定価値が10のとき、この行動の1ステップ先読みの価値はどれか。",
+    "answer": "12.0",
+    "distractors": [
+      "13.0",
+      "9.0",
+      "30.0"
+    ],
+    "explanation": "決定論的遷移では即時報酬と割引された次状態価値を足すため、3+0.9×10=12.0となる。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-mobilenet",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "深さ方向分離畳み込み",
+    "question": "入力・出力とも256チャネルの3×3畳み込みを、MobileNet型の深さ方向畳み込みと1×1畳み込みの組合せに置き換える。各段の役割として適切なものはどれか。",
+    "answer": "深さ方向畳み込みは各チャネル内で空間特徴を作り、1×1点ごとの畳み込みはチャネル間の情報合成を担う。",
+    "distractors": [
+      "深さ方向畳み込みがチャネル間の重み和を作り、1×1点ごとの畳み込みが空間的な3×3領域を参照する。",
+      "深さ方向畳み込みと1×1点ごとの畳み込みは同じ役割で、演算削減は単にチャネル数を減らすことだけで説明できる。",
+      "1×1点ごとの畳み込みは受容野を3×3に広げ、深さ方向畳み込みは出力チャネル数を1に固定する。"
+    ],
+    "explanation": "深さ方向畳み込みはチャネルごとに空間フィルタを適用し、1×1畳み込みがチャネル方向の線形結合で特徴を混ぜるため、通常の3×3畳み込みより演算を減らしやすい。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-vit",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "ViTのパッチトークン化",
+    "question": "224×224の画像を16×16のパッチに分割し、各パッチを線形射影してトークン列を作るViTの前処理を考える。パッチをトークンとして扱う趣旨として最も適切なものはどれか。",
+    "answer": "画像を局所領域の系列に変換し、Transformerがテキストトークンと同じように各領域を処理できるようにする。",
+    "distractors": [
+      "画像全体を1本のベクトルに変換し、領域を区別せずに1トークンとして処理する。",
+      "パッチごとに独立した分類器を学習し、パッチ間の情報交換を行わない。",
+      "パッチを色別に並べ替え、同じ色のピクセルだけを1トークンとして扱う。"
+    ],
+    "explanation": "ViTでは、画像を分割した各領域をベクトル化してトークン列にする。Transformerはその系列を受け取り、離れたパッチ間の関係も扱える。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-pruning",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "ゼロ化と密行列速度",
+    "question": "密行列で実装された全結合層の重み半分をゼロに置いた。推論速度が改善しない主な理由として最も適切なものはどれか。",
+    "answer": "密行列実装ではゼロ要素でも演算とメモリ読み出しが実行されるため、ゼロ化だけでは高速化が保証されない。",
+    "distractors": [
+      "ゼロにした重みは自動的に削除され、密行列でも計算回数は必ず半分になる。",
+      "ゼロ化すると行列が疎になるため、どの実装でもメモリ帯域幅が自動的に半分になる。",
+      "ゼロ重みは勾配計算にだけ影響し、推論時の演算には関係しない。"
+    ],
+    "explanation": "重みがゼロでも、密な表現と同じ計算処理を使う限り演算数は減らない。疎な演算に対応する実装や、計算するチャネル自体を減らす構造化枝刈りなどが候補になる。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-quantization",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "FP32からINT8の実測",
+    "question": "あるFP32モデルの重みをINT8に量子化して配備する。補助情報を除き、重みの個数は同じとする。重みの容量とタスク精度について適切な説明はどれか。",
+    "answer": "重みだけの容量は元の4分の1。タスク精度は量子化方式や評価データに応じて確認する。",
+    "distractors": [
+      "INT8にすれば重みメモリは必ず1/8になり、精度も必ず向上する。",
+      "INT8は整数表現なので、どのモデルでも精度は完全に保存される。",
+      "重みメモリは変わらないが、INT8は常に推論速度を2倍にする。"
+    ],
+    "explanation": "FP32は1要素4バイト、INT8は1要素1バイトだが、精度は量子化誤差や較正条件で変わるため実測で確認する必要がある。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-dilated-conv",
+    "groupId": "dl-tech",
+    "groupName": "ディープラーニングの要素技術",
+    "topic": "間隔2の1次元畳み込み",
+    "question": "パディングなしで位置0から始め、間隔（dilation）2、カーネル幅3の1次元畳み込みを適用する。最初の出力が直接参照する入力位置と、それらを含む最小の連続区間の幅はどれか。",
+    "answer": "位置0、2、4を参照し、実効受容野は5である。",
+    "distractors": [
+      "位置0、1、2を参照し、実効受容野は3である。",
+      "位置0、2、4を参照し、実効受容野は3である。",
+      "位置0、1、2、3、4を参照し、実効受容野は5である。"
+    ],
+    "explanation": "間隔2・幅3のカーネルは0,2,4の3位置を参照し、端から端までの入力範囲は5になる。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-binomial",
+    "groupId": "math-stats",
+    "groupName": "AIに必要な数理・統計知識",
+    "topic": "3試行でちょうど2成功",
+    "question": "同じゲームを独立に3回行い、各回の成功確率は1/4とする。ちょうど2回成功する確率はどれか。",
+    "answer": "9/64",
+    "distractors": [
+      "3/64",
+      "1/16",
+      "27/64"
+    ],
+    "explanation": "二項分布の確率式 C(3,2)(1/4)^2(3/4)^1 を計算すると 9/64 になる。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-stratified",
+    "groupId": "ml",
+    "groupName": "機械学習の概要",
+    "topic": "層化分割の目的",
+    "question": "少数クラスを含む二値分類で交差検証を行うとき、層化分割を使う主な目的として最も適切なのはどれか。",
+    "answer": "各foldのクラス比率を全体の比率に近づける",
+    "distractors": [
+      "訓練データとテストデータの件数を完全に等しくする",
+      "少数クラスのサンプルをすべて訓練から除く",
+      "モデルの予測確率を必ず0.5に揃える"
+    ],
+    "explanation": "層化交差検証ではクラスの構成比を各分割で元のデータに近づける。3%の陽性を50%に増やすような再標本化とは異なる。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-group-kfold",
+    "groupId": "ml",
+    "groupName": "機械学習の概要",
+    "topic": "患者単位の分割",
+    "question": "同じ患者から複数枚の画像が得られているデータで、学習データと検証データに同じ患者が混ざらないように分割したい。最も適切な手法はどれか。",
+    "answer": "GroupKFold",
+    "distractors": [
+      "StratifiedKFold",
+      "ShuffleSplit",
+      "TimeSeriesSplit"
+    ],
+    "explanation": "患者IDをグループに使えば、各回で同一患者の全画像が学習側か検証側のどちらか一方に入る。単にクラス比をそろえる層化では保証できない。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-bootstrap",
+    "groupId": "math-stats",
+    "groupName": "AIに必要な数理・統計知識",
+    "topic": "中央値の標本変動",
+    "question": "互いに独立とみなせる標本から、元の標本と同じ件数を復元抽出する操作を繰り返し、各再標本の中央値を求める。このように中央値の標本変動を近似する手法はどれか。",
+    "answer": "ブートストラップ",
+    "distractors": [
+      "k平均法",
+      "主成分分析",
+      "交差検証"
+    ],
+    "explanation": "ブートストラップは復元抽出を繰り返して統計量の標本分布を近似する手法である。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-brier",
+    "groupId": "ml",
+    "groupName": "機械学習の概要",
+    "topic": "Brier scoreの計算",
+    "question": "2件について実際の二値ラベルが順に1、0で、ラベルが1である予測確率が順に0.8、0.4である。二値分類でのBrierスコア（確率とラベルの平均二乗誤差）はいくつか。",
+    "answer": "0.10",
+    "distractors": [
+      "0.20",
+      "0.30",
+      "0.40"
+    ],
+    "explanation": "各サンプルの (正解ラベル - 予測確率)^2 を平均すると (0.2^2 + 0.4^2)/2 = 0.10 になる。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-perplexity",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "パープレキシティ",
+    "question": "次トークンを予測する言語モデルを評価したところ、正解トークンの負の対数確率（自然対数）の1トークン当たりの平均が ln(4) だった。このときのパープレキシティはいくつか。",
+    "answer": "4",
+    "distractors": [
+      "ln(4)",
+      "2",
+      "16"
+    ],
+    "explanation": "自然対数を使った平均負対数確率を指数関数に入れる。exp(ln(4))=4。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-translation",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "BLEUと意味一致",
+    "question": "参考訳が「猫は椅子に座っている」、候補訳が「猫は椅子に腰掛けている」であるとき、BLEUのn-gram一致に基づく評価として最も適切なものはどれか。",
+    "answer": "意味は近くても、字面のn-gramが一致しない言い換えはBLEUでは低く評価されやすい。",
+    "distractors": [
+      "意味が同じなら、BLEUは必ず満点になる。",
+      "BLEUは同義語の言い換えを自動的に高評価する。",
+      "BLEUは参考訳との意味一致だけを数える。"
+    ],
+    "explanation": "BLEUは候補訳と参照訳のn-gramの一致を基に、候補が短すぎる場合の補正などを行う。意味が近くても語句の一致が少ない言い換えは低く評価され得る。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-super-resolution",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "超解像と失われた画像情報",
+    "question": "粗い解像度で保存された古い街並みの写真を超解像で拡大したところ、看板の文字が読めるように見えた。拡大後の細部を扱う説明として最も適切なものはどれか。",
+    "answer": "複数の細部が同じ低解像度画像に対応し得るので、生成した文字が元の文字と一致するとは限らない。",
+    "distractors": [
+      "出力の解像度が元の写真と等しければ、看板の文字も元の文字と一致する。",
+      "生成結果が自然に見えれば、看板の文字が元の写真に実在したことを確認できたといえる。",
+      "解像度を上げる処理なら、補間でも超解像でも看板の文字を必ず元どおりに復元できる。"
+    ],
+    "explanation": "低解像度化で失われた細部には一意な逆変換がない。画質の向上や文字らしさは史料としての正確さを保証しない。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-vae-kl",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "VAEのKL項",
+    "question": "変分オートエンコーダの損失関数において、再構成項とKL項の役割として最も適切なものはどれか。",
+    "answer": "再構成項は入力と出力の一致を促し、KL項は近似事後分布を事前分布に近づける。",
+    "distractors": [
+      "再構成項が潜在変数の分布を制御し、KL項が入力と出力の一致を促す。",
+      "KL項は画像の画素誤差を直接減らすために使われる。",
+      "再構成項とKL項は同じ役割を持ち、どちらか一方だけでよい。"
+    ],
+    "explanation": "標準的なVAEの負の変分下限では、再構成項が観測データの再現を促し、KL項が潜在変数の近似事後分布を事前分布から離れすぎないようにする。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-masked-language",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "BERTと次トークン予測",
+    "question": "BERTのマスク言語モデリングと、左から右へ次トークンを予測する言語モデルの違いとして最も適切なものはどれか。",
+    "answer": "BERTではマスク位置の左右にある文脈を利用し、左から右への次トークン予測では予測位置より前だけを利用する。",
+    "distractors": [
+      "BERTは左側の文脈だけを使い、次トークン予測は両側の文脈を使う。",
+      "BERTも次トークン予測も、常に右側の文脈だけを使う。",
+      "BERTはマスクを使わず、次トークン予測はマスクされた語を予測する。"
+    ],
+    "explanation": "BERTのマスク言語モデリングは文脈の両側を使うが、次トークン予測は左側の文脈だけを使う。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-object-iou",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "IoUの計算",
+    "question": "予測領域の面積が40、正解領域の面積が30、共通部分の面積が20であるときのIoUとして最も適切な値はどれか。",
+    "answer": "20/50",
+    "distractors": [
+      "20/40",
+      "20/30",
+      "40/30"
+    ],
+    "explanation": "IoUは共通部分の面積を和集合の面積で割るため、共通部分20を和集合40+30-20=50で割る。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-hard-soft-law",
+    "groupId": "ethics-governance",
+    "groupName": "AI倫理・AIガバナンス",
+    "topic": "拘束力の違い",
+    "question": "ある架空の国で、AI開発企業に事故報告を義務づける法令Aと、望ましい対応として事故報告を勧める業界の自主指針Bがある。両者の位置づけとして適切なものはどれか。",
+    "answer": "A は法的拘束力のある規制であり、B は自主的な指針である。",
+    "distractors": [
+      "AとBはいずれも法的拘束力を持ち、違反時の処分の重さだけが異なる。",
+      "Bは自主指針だが、各社が社内規程に転記するだけで国の法令と同じ効力を持つ。",
+      "Aは行政が定めても自主指針であり、Bは企業が参加する業界で作るため法令となる。"
+    ],
+    "explanation": "法令に基づく法的強制と、自主指針による行動の誘導を区別する。自主指針も実務上の行動基準になり得るが、それ自体が国の法令になるわけではない。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-opt-out-vs-consent",
+    "groupId": "ethics-governance",
+    "groupName": "AI倫理・AIガバナンス",
+    "topic": "同意と除外",
+    "question": "あるAIサービスが利用者の回答を機能改善に使うことを検討している。方式Xは開始前に目的と期間を示し、本人から個別に同意を得た場合だけ始める。方式Yは本人が後から利用停止を選べるようにする。適法性ではなく、両者の手順の違いとして適切なのはどれか。",
+    "answer": "Xは同意を得てから開始する手順で、Yは本人が後から除外を選べる手順である。",
+    "distractors": [
+      "X と Y はどちらも同意取得であり、違いは同意の文字数だけである。",
+      "Y はオプトアウトであるため、X よりも常に本人の選択機会が広い。",
+      "X は同意取得だが、Y は同意取得ではなく、本人への通知も不要である。"
+    ],
+    "explanation": "Xは明示の同意を開始の条件にする。Yは後から拒否や停止を申し出られる設計で、この違いだけでどちらの手順が適法かは決まらない。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-incident-accountability",
+    "groupId": "ethics-governance",
+    "groupName": "AI倫理・AIガバナンス",
+    "topic": "事故時の責任",
+    "question": "企業がAI面接評価を導入し、開発ベンダー、社内AI推進室、採用部門、法務部門が関わる。事故につながる誤判定に備え、組織として事故対応を設計するときに適切なのはどれか。",
+    "answer": "役割ごとに責任者を決め、事故報告から是正までの連絡経路と意思決定者を事前に文書化する。",
+    "distractors": [
+      "事故が起きた時点で関係者が集まり、その場の合意で責任者を決定すればよい。",
+      "開発ベンダーが技術的原因を調べるため、すべての責任はベンダーに帰属させる。",
+      "社内 AI 推進室が全体を統括するため、採用部門や法務部門は事故報告に関与しない。"
+    ],
+    "explanation": "事故発生時に誰が報告し、誰が停止や是正を判断するかを先に定めておく。これにより、関係者が複数でも初動や連絡が滞りにくい。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-human-review",
+    "groupId": "ethics-governance",
+    "groupName": "AI倫理・AIガバナンス",
+    "topic": "実質的な再審査",
+    "question": "AI が融資可否を自動判定する。高影響の判断に対して、担当者が異議申立てを受け付ける仕組みを作る。実質的な異議申立てとして最も適切なのはどれか。",
+    "answer": "担当者が AI の根拠資料を確認し、必要に応じて判断を変更できる権限と手順を持つ。",
+    "distractors": [
+      "担当者はAIの結論の理由だけを伝え、判断自体は変えられない。",
+      "申立ての件数は記録するが、個別の判断はモデル更新まで見直さない。",
+      "利用者に同じ入力で再申請してもらい、同じ判定が出ればそこで確定する。"
+    ],
+    "explanation": "実質的な異議申立てには、根拠の確認と判断変更ができる権限と手順が必要である。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-model-card",
+    "groupId": "ethics-governance",
+    "groupName": "AI倫理・AIガバナンス",
+    "topic": "モデルカードの役割",
+    "question": "ある画像認識モデルについて、モデルカードを作成する。モデルカードに含める内容として最も適切なのはどれか。",
+    "answer": "想定利用範囲、想定外利用、既知の限界、性能評価の条件を記載する。",
+    "distractors": [
+      "学習データの収集方法とラベル付け要領だけを記録し、モデルの適用先は記載しない。",
+      "日々の予測件数とAPIの稼働率だけを時系列で表示する。",
+      "運用部門の当番表と障害連絡先だけを一覧にする。"
+    ],
+    "explanation": "モデルカードはモデルの利用範囲、制約、限界、評価条件を伝える文書であり、生データ公開や監視運用そのものとは異なる。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-confusion-cost",
+    "groupId": "implementation",
+    "groupName": "AIの社会実装に向けて",
+    "topic": "誤検知と見逃しの対応工数",
+    "question": "AIによる不正検知で、誤検知の確認には1件当たり2人時、見逃しの後続調査には1件当たり20人時がかかる。運用後の監査で今月の誤検知が100件、見逃しが5件と分かった。この2種類の誤りへの対応工数の合計は何人時か。",
+    "answer": "300人時",
+    "distractors": [
+      "105人時",
+      "200人時",
+      "100人時"
+    ],
+    "explanation": "誤検知は100×2=200人時、見逃しは5×20=100人時。両方を合わせると300人時。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-label-smoothing",
+    "groupId": "dl",
+    "groupName": "ディープラーニングの概要",
+    "topic": "ラベルスムージングの目的",
+    "question": "3クラスの分類で、正解クラスの教師値を0.90、不正解クラス二つの教師値をそれぞれ0.05にした。この設定の主な狙いはどれか。",
+    "answer": "モデルの過剰な確信を抑制し、汎化性能の向上を期待する。",
+    "distractors": [
+      "学習率を自動的に大きくして収束を速くする。",
+      "クラス数を増やして多クラス分類へ拡張する。",
+      "入力特徴量のスケールを正規化する。"
+    ],
+    "explanation": "one-hotの代わりに正解以外にも少し確率を配った教師分布を使い、モデルの過剰な確信を抑える。精度の改善が保証されるわけではない。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "g-kentei-v14-r-temperature",
+    "groupId": "dl-use",
+    "groupName": "ディープラーニングの応用例",
+    "topic": "生成温度の影響",
+    "question": "少なくとも二つのlogitが異なる言語モデルで、logitを温度で割ってからソフトマックスを計算し、その確率で次トークンをサンプリングする。温度を1から2に上げたときの変化として適切なのはどれか。",
+    "answer": "確率分布が平らになり、最大logitのトークンに集中しにくくなる。",
+    "distractors": [
+      "確率分布が一般に先鋭化し、最大logitのトークンが選ばれやすくなる。",
+      "logitの大小関係が反転し、最小logitのトークンが必ず選ばれる。",
+      "確率の合計値が1を超えて、複数のトークンを同時に確定できる。"
+    ],
+    "explanation": "温度を上げるとlogit間の差を小さくしてから指数化することになる。大きい確率と小さい確率の比は1に近づき、順位は変わらない。",
+    "sourceLabel": "G検定シラバス参照（第1.4版）／Jevオリジナル練習問題",
+    "url": "https://www.jdla.org/certificate/general/#general_No03",
+    "sourceKind": "original",
+    "checkedAt": "2026-11-22"
   }
 ]

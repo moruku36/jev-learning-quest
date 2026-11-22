@@ -1924,5 +1924,1733 @@
     "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_fe_kamoku_b_qs.pdf#page=12",
     "sourceKind": "official",
     "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-02",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "ビットマスクによるパリティ除外",
+    "question": "最上位をパリティビットとする 8ビット符号において、パリティビット以外の下位7ビットを得るためのビット演算はどれか。",
+    "answer": "16進数 7FとのANDをとる。",
+    "distractors": [
+      "16進数 0FとのANDをとる。",
+      "16進数 0FとのORをとる。",
+      "16進数 FFとのXOR(排他的論理和)をとる。"
+    ],
+    "explanation": "7Fは2進数01111111。ANDで最上位だけを0にし、下位を保つ。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問2（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=3",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-04",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "教師あり学習",
+    "question": "機械学習における教師あり学習の説明として、最も適切なものはどれか。",
+    "answer": "正解のデータを提示したり、データが誤りであることを指摘したりすることによって、未知のデータに対して正誤を得ることを助ける。",
+    "distractors": [
+      "個々の行動に対しての善しあしを得点として与えることによって、得点が最も多く得られるような方策を学習する。",
+      "コンピュータ利用者の挙動データを蓄積し、挙動データの出現頻度に従って次の挙動を推論する。",
+      "正解のデータを提示せずに、統計的性質や，ある種の条件によって入力パターンを判定したり、クラスタリングしたりする。"
+    ],
+    "explanation": "正解ラベルのあるデータから入力と望ましい出力の関係を学び、未知の入力に対して予測する。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問4（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=4",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-08",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "再入可能なプログラム",
+    "question": "複数のプロセスから同時に呼び出されたときに、互いに干渉することなく並行して動作することができるプログラムの性質を表すものはどれか。",
+    "answer": "リエントラント",
+    "distractors": [
+      "リカーシブ",
+      "リユーザブル",
+      "リロケータブル"
+    ],
+    "explanation": "同じ処理を並行に呼び出しても実行状態を互いに壊さない性質をリエントラントという。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問8（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=6",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-11",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "DPIと字体のドット数",
+    "question": "96 dpi のディスプレイに12ポイントの文字をビットマップで表示したい。正方フォントの縦は何ドットになるか。ここで、1ポイントは1/72インチとする。",
+    "answer": "16",
+    "distractors": [
+      "8",
+      "9",
+      "12"
+    ],
+    "explanation": "12ポイントは1/6インチ。96ドット/インチの解像度では縦16ドット。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問11（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=7",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-12",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "3Dプリンタ",
+    "question": "3Dプリンタの機能の説明として、適切なものはどれか。",
+    "answer": "熱溶解積層方式などによって、立体物を造形する。",
+    "distractors": [
+      "高温の印字ヘッドのピンを感熱紙に押し付けることによって印刷を行う。",
+      "コンピュータグラフィックスを建物、家具など凹凸のある立体物に投影する。",
+      "立体物の形状を感知して、3Dデータとして出力する。"
+    ],
+    "explanation": "材料を層ごとに積み上げる方法などで物体を造形する。立体を読み取る装置とは異なる。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問12（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=7",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-13",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "冗長構成のデュアルシステム",
+    "question": "冗長構成におけるデュアルシステムの説明として、適切なものはどれか。",
+    "answer": "一つの処理を2系統のシステムで独立に行い，結果を照合する方式である。",
+    "distractors": [
+      "2系統のシステムで並列処理をすることによって性能を上げる方式である。",
+      "2系統のシステムの負荷が均等になるように、処理を分散する方式である。",
+      "現用系と待機系の2系統のシステムで構成され、現用系に障害が生じたときに、 待機系が処理を受け継ぐ方式である。"
+    ],
+    "explanation": "同じ処理を二重に実行して結果を突き合わせる。片方を待機系とするデュプレックス構成とは異なる。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問13（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=8",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-16",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "タスクのディスパッチ",
+    "question": "タスクのディスパッチの説明として，適切なものはどれか。",
+    "answer": "実行可能なタスクに対してプロセッサの使用権を割り当てること",
+    "distractors": [
+      "各タスクの実行順序を決定すること",
+      "タスクの実行に必要な情報であるコンテキストのこと",
+      "一つのプロセッサで複数のタスクを同時に実行しているかのように見せかける機能のこと"
+    ],
+    "explanation": "スケジューラが選んだ実行可能タスクにCPUの使用権を割り当てる。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問16（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=9",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-17",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "デバイスドライバ",
+    "question": "デバイスドライバの説明として、適切なものはどれか。",
+    "answer": "PCに接続された周辺機器を制御するソフトウェア",
+    "distractors": [
+      "アプリケーションプログラムをPCに導入するソフトウェア",
+      "キーボードなどの操作手順を登録して、その操作を自動化するソフトウェア",
+      "他のPCに入り込んで不利益をもたらすソフトウェア"
+    ],
+    "explanation": "周辺機器を制御し、OSやアプリケーションから機器を利用できるようにする。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問17（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=10",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-21",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "SRAMの記憶セル",
+    "question": "メモリセルにフリップフロップ回路を利用したものはどれか。",
+    "answer": "SRAM",
+    "distractors": [
+      "DRAM",
+      "EEPROM",
+      "SDRAM"
+    ],
+    "explanation": "SRAMはフリップフロップなどで値を保持し、通電中にDRAMのような周期的リフレッシュを必要としない。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問21（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=11",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-23",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "直流給電の利点",
+    "question": "データセンタなどで採用されているサーバ，ネットワーク機器に対する直流給電の利点として、適切なものはどれか。",
+    "answer": "交流から直流への変換、直流から交流への変換で生じる電力損失を低減できる。",
+    "distractors": [
+      "受電設備からCPUなどのLSIまで、同じ電圧のまま給電できる。",
+      "停電の危険がないので、電源バックアップ用のバッテリを不要にできる。",
+      "トランスを用いて容易に昇圧、降圧ができる。"
+    ],
+    "explanation": "電力経路での交流と直流の変換段数を減らせれば、変換に伴う損失を減らせる。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問23（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=12",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-24",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "ラジオボタン",
+    "question": "GUIの部品の一つであるラジオボタンの用途として、適切なものはどれか。",
+    "answer": "互いに排他的な幾つかの選択項目から一つを選ぶ。",
+    "distractors": [
+      "幾つかの項目について、それぞれの項目を選択するかどうかを指定する。",
+      "幾つかの選択項目から一つを選ぶときに、選択項目にないものはテキストボックスに入力する。",
+      "特定の項目を選択することによって表示される一覧形式の項目から一つを選ぶ。"
+    ],
+    "explanation": "互いに排他的な選択肢のうち一つを指定する。独立した複数選択にはチェックボックスが適する。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問24（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=12",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-25",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "音声の標本化と記録時間",
+    "question": "音声のサンプリングを 1秒間に11,000回行い、サンプリングした値をそれぞれ8 ビットのデータとして記録する。このとき、512×10⁶バイトの容量をもつフラッシュメモリに記録できる音声の長さは，最大何分か。",
+    "answer": "775",
+    "distractors": [
+      "77",
+      "96",
+      "969"
+    ],
+    "explanation": "毎秒11,000バイトを使う。512×10の6乗を11,000×60で割ると約775.76分で、775分まで記録できる。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問25（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=12",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-27",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "SQLのグループ化と並替え",
+    "question": "“中間テスト”表からクラスごと，教科ごとの平均点を求め，クラス名，教科名の昇順に表示するSQL文中のaに入れる字句はどれか。\n中間テスト（クラス名，教科名，学生番号，名前，点数）\n〔SQL文〕\nSELECT クラス名, 教科名, AVG(点数) AS 平均点\nFROM 中間テスト\na",
+    "answer": "GROUP BY クラス名, 教科名\nORDER BY クラス名, 教科名",
+    "distractors": [
+      "GROUP BY クラス名, 教科名\nORDER BY クラス名, AVG(点数)",
+      "GROUP BY クラス名, 教科名, 学生番号\nORDER BY クラス名, 教科名, 平均点",
+      "GROUP BY クラス名, 平均点\nORDER BY クラス名, 教科名"
+    ],
+    "explanation": "クラス名・教科名の組で集計し、その二列で並べる。学生番号を加えると意図より細かい集計になる。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問27（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=13",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-30",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "キーバリューストア",
+    "question": "ビッグデータの処理で使われるキーバリューストアの説明として、適切なものはどれか。",
+    "answer": "任意の保存したいデータと、そのデータを一意に識別できる値を組みとして保存する。",
+    "distractors": [
+      "“ノード”、“リレーションシップ”、“プロパティ”の3要素によってノード間の関係性を表現する。",
+      "1件分のデータを“ドキュメント”と呼び、個々のドキュメントのデータ構造は自由であって、データを追加する都度変えることができる。",
+      "集合論に基づいて、行と列から成る2次元の表で表現する。"
+    ],
+    "explanation": "データを一意に識別するキーと、そのキーで取り出す値を組にして格納する。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問30（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=15",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-31",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "ゲートウェイのプロトコル変換",
+    "question": "OSI 基本参照モデルのトランスポート層以上が異なる LAN システム相互間でプロトコル変換を行う機器はどれか。",
+    "answer": "ゲートウェイ",
+    "distractors": [
+      "ブリッジ",
+      "リピータ",
+      "ルータ"
+    ],
+    "explanation": "上位の異なるプロトコルを相互変換する役割。ブリッジはデータリンク層で中継する。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問31（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=15",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-32",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "IPv4サブネットのホスト数",
+    "question": "192.168.0.0/23(サブネットマスク 255.255.254.0)のIPv4 ネットワークにおいて， ホストとして使用できるアドレスの個数の上限はどれか。",
+    "answer": "510",
+    "distractors": [
+      "23",
+      "24",
+      "254"
+    ],
+    "explanation": "ホスト部は32−23=9ビット。ネットワークとブロードキャスト用を除くので2の9乗−2=510。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問32（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=15",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-35",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "OpenFlowとSDN",
+    "question": "OpenFlow を使ったSDN (Software-Defined Networking)の説明として、適切なものはどれか。",
+    "answer": "データ転送と経路制御の機能を論理的に分離し、データ転送に特化したネットワーク機器とソフトウェアによる経路制御の組合せで実現するネットワーク技術",
+    "distractors": [
+      "RFID を用いる IoT (Internet of Things)技術の一つであり、物流ネットワークを最適化するためのソフトウェアアーキテクチャ",
+      "様々なコンテンツをインターネット経由で効率よく配信するために開発された、 ネットワーク上のサーバの最適配置手法",
+      "データフロー図やアクティビティ図などを活用し、業務プロセスの問題点を発見して改善を行うための，業務分析と可視化ソフトウェアの技術"
+    ],
+    "explanation": "転送装置のデータプレーンと、転送ルールを決める制御プレーンの役割を分ける。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問35（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=16",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-36",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "CAPTCHAの目的",
+    "question": "CAPTCHAの目的はどれか。",
+    "answer": "Web サイトなどにおいて、コンピュータではなく人間がアクセスしていることを確認する。",
+    "distractors": [
+      "公開鍵暗号と共通鍵暗号を組み合わせて，メッセージを効率よく暗号化する。",
+      "通信回線を流れるパケットをキャプチャして、パケットの内容の表示や解析， 集計を行う。",
+      "電子政府推奨暗号の安全性を評価し、暗号技術の適切な実装法，運用法を調査， 検討する。"
+    ],
+    "explanation": "人間と自動化プログラムを判別するための仕組み。通信暗号化や利用者本人の特定とは別。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問36（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=17",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-39",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "楕円曲線暗号と鍵長",
+    "question": "楕円曲線暗号の特徴はどれか。",
+    "answer": "RSA 暗号と比べて、短い鍵長で同レベルの安全性が実現できる。",
+    "distractors": [
+      "共通鍵暗号方式であり，暗号化や復号の処理を高速に行うことができる。",
+      "総当たりによる解読が不可能なことが、数学的に証明されている。",
+      "データを秘匿する目的で用いる場合，復号鍵を秘密にしておく必要がない。"
+    ],
+    "explanation": "古典計算での一般的な比較では、ECCはRSAより短い鍵で同程度の安全性強度を得る。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問39（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=18",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-40",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "リスクファイナンシング",
+    "question": "リスク対応のうち、リスクファイナンシングに該当するものはどれか。",
+    "answer": "システムが被害を受けるリスクを想定して、保険を掛ける。",
+    "distractors": [
+      "システムの被害につながるリスクの顕在化を抑える対策に資金を投入する。",
+      "リスクが大きいと評価されたシステムを廃止し、新たなセキュアなシステムの構築に資金を投入する。",
+      "リスクが顕在化した場合のシステムの被害を小さくする設備に資金を投入する。"
+    ],
+    "explanation": "事故時の損失に備える財務的手段で、保険による移転が該当する。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問40（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=18",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-42",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "不正のトライアングル",
+    "question": "不正が発生する際には“不正のトライアングル”の3要素全てが存在すると考えられている。“不正のトライアングル”の構成要素の説明として、適切なものはどれか。",
+    "answer": "“機会”とは、情報システムなどの技術や物理的な環境、組織のルールなど、 内部者による不正行為の実行を可能又は容易にする環境の存在である。",
+    "distractors": [
+      "“情報と伝達”とは，必要な情報が識別，把握及び処理され、組織内外及び関係者相互に正しく伝えられるようにすることである。",
+      "“正当化”とは、ノルマによるプレッシャなどのことである。",
+      "“動機”とは、良心のかしゃくを乗り越える都合の良い解釈や他人への責任転嫁など，内部者が不正行為を自ら納得させるための自分勝手な理由付けである。"
+    ],
+    "explanation": "動機・機会・正当化のうち、実行を容易にする環境が機会に当たる。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問42（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=19",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-43",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "IPsecのAHとESP",
+    "question": "OSI 基本参照モデルのネットワーク層で動作し、“認証ヘッダ (AH)”と“暗号ペイロード(ESP)”の二つのプロトコルを含むものはどれか。",
+    "answer": "IPsec",
+    "distractors": [
+      "S/MIME",
+      "SSH",
+      "XML 暗号"
+    ],
+    "explanation": "IPsecはIP層の保護に用いられる。AHは認証など、ESPは暗号化などを提供できる。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問43（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=19",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-46",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "UMLアクティビティ図",
+    "question": "UMLにおける振る舞い図の説明のうち、アクティビティ図のものはどれか。",
+    "answer": "ある振る舞いから次の振る舞いへの制御の流れを表現する。",
+    "distractors": [
+      "オブジェクト間の相互作用を時系列で表現する。",
+      "システムが外部に提供する機能と、それを利用する者や外部システムとの関係を表現する。",
+      "一つのオブジェクトの状態がイベントの発生や時間の経過とともにどのように変化するかを表現する。"
+    ],
+    "explanation": "動作間の制御の流れを表現する。オブジェクト間の時系列の相互作用はシーケンス図の役割。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問46（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=20",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-48",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "ソースコードの静的解析",
+    "question": "ソフトウェアのテストツールの説明のうち、静的テストを支援する静的解析ツールのものはどれか。",
+    "answer": "プログラム中に文法上の誤りや論理的な誤りなどがあるかどうかを，ソースコードを分析して調べる。",
+    "distractors": [
+      "指定された条件のテストデータや、プログラムの入力ファイルを自動的に生成する。",
+      "テストの実行結果を基に、命令の網羅率や分岐の網羅率を自動的に計測し、分析する。",
+      "モジュールの呼出し回数や実行時間，実行文の実行回数などの，プログラム実行時の動作特性に関するデータを計測する。"
+    ],
+    "explanation": "対象プログラムを実行せずにソースを調べる。実行時の網羅率や処理時間の計測は動的な手法。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問48（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=21",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-50",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "Ajaxによる部分更新",
+    "question": "JavaScriptの非同期通信の機能を使うことによって、動的なユーザインタフェースを画面全体の遷移を伴わずに実現する技術はどれか。",
+    "answer": "Ajax",
+    "distractors": [
+      "CSS",
+      "RSS",
+      "SNS"
+    ],
+    "explanation": "JavaScriptがサーバと非同期通信を行い、ページ全体を遷移させずに内容を更新する。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問50（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=22",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-52",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "PDMの開始‐終了関係",
+    "question": "ある会場で資格試験を実施する際のアクティビティである“受付”と“試験”の依存関係のうち、プレシデンスダイアグラム法(PDM)の開始-終了関係はどれか。",
+    "answer": "試験の開始から 20分経過したら，受付を終了する。",
+    "distractors": [
+      "受付の開始から 30分経過したら，試験を開始する。",
+      "受付の終了から 10分経過したら、試験を開始する。",
+      "受付の終了から 45分経過したら、試験を終了する。"
+    ],
+    "explanation": "ある作業の開始が、別の作業の終了を可能にする依存関係。試験の開始が受付の終了条件に当たる。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問52（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=23",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-61",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "アプリケーションアーキテクチャ",
+    "question": "エンタープライズアーキテクチャを構成するアプリケーションアーキテクチャについて説明したものはどれか。",
+    "answer": "業務プロセスを支援するシステムの機能や構成などを体系的に示したもの",
+    "distractors": [
+      "業務に必要なデータの内容，データ間の関連や構造などを体系的に示したもの",
+      "情報システムの構築・運用に必要な技術的構成要素を体系的に示したもの",
+      "ビジネス戦略に必要な業務プロセスや情報の流れを体系的に示したもの"
+    ],
+    "explanation": "業務を支えるアプリケーション群の機能や構成を整理する。データや基盤技術は別の観点。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問61（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=27",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-68",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "ニッチ戦略",
+    "question": "特定顧客，特定製品のセグメントに資源を集中し、専門化を図る戦略はどれか。",
+    "answer": "ニッチ戦略",
+    "distractors": [
+      "チャレンジャ戦略",
+      "フォロワ戦略",
+      "リーダ戦略"
+    ],
+    "explanation": "限定した顧客層や製品領域に経営資源を集中させ、その領域で専門性を強める。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問68（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=30",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-73",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "シェアリングエコノミー",
+    "question": "シェアリングエコノミーの説明はどれか。",
+    "answer": "ソーシャルメディアのコミュニティ機能などを活用して、主に個人同士で，個人が保有している遊休資産を共有したり、貸し借りしたりする仕組みである。",
+    "distractors": [
+      "ITの活用によって経済全体の生産性が高まり、更に SCMの進展によって需給ギャップが解消されるので，インフレなき成長が持続するという概念である。",
+      "ITを用いて、再生可能エネルギーや都市基盤の効率的な管理・運営を行い， 人々の生活の質を高め、継続的な経済発展を実現するという概念である。",
+      "商取引において、実店舗販売とインターネット販売を組み合わせ、それぞれの長所を生かして連携させることによって，全体の売上を拡大する仕組みである。"
+    ],
+    "explanation": "個人などが保有する使っていない資産を、仲介サービスなどを通じて貸し借りする。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問73（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=32",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-74",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "ディジタルサイネージ",
+    "question": "ディジタルサイネージの説明として、適切なものはどれか。",
+    "answer": "ディスプレイに映像，文字などの情報を表示する電子看板",
+    "distractors": [
+      "情報技術を利用する機会又は能力によって、地域間又は個人間に生じる経済又は社会的な格差",
+      "情報の正当性を保証するために使用される電子的な署名",
+      "不正利用を防止するためにデータに識別情報を埋め込む技術"
+    ],
+    "explanation": "ディスプレイに映像や文字を出す電子看板。電子署名や電子透かしとは別の概念。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問74（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=33",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-78",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "品切れによる利益の機会損失",
+    "question": "表の条件でA~Eの商品を販売したときの機会損失は何千円か。\n（商品1個当たり利益〔千円〕／需要数〔個〕／仕入数〔個〕）\nA：1／1,500／1,400\nB：2／900／1,000\nC：3／800／1,000\nD：4／700／500\nE：5／500／200",
+    "answer": "2,400",
+    "distractors": [
+      "800",
+      "1,500",
+      "1,600"
+    ],
+    "explanation": "品切れ分はAが100個、Dが200個、Eが300個。それぞれの単位利益を掛けると100+800+1,500=2,400千円。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問78（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=34",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-spring-80",
+    "groupId": "fe-2019-spring",
+    "groupName": "2019年度 春期 午前",
+    "topic": "IETFとRFC",
+    "question": "インターネットで利用される技術の標準化を図り，技術仕様をRFCとして策定している組織はどれか。",
+    "answer": "IETF",
+    "distractors": [
+      "ANSI",
+      "IEEE",
+      "NIST"
+    ],
+    "explanation": "IETFはインターネット技術の標準化を担い，成果をRFCとして公開する。すべてのRFCが標準ではない。",
+    "sourceLabel": "出典：平成31年度 春期 基本情報技術者試験 午前 問80（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000ddiw-att/2019h31h_fe_am_qs.pdf#page=35",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-06",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "乱数の一致確率",
+    "question": "Random(n) は，0 以上 n 未満の整数を一様な確率で返す関数である。整数型の変数 A, B 及び C に対して次の一連の手続を実行したとき，C の値が 0 になる確率はどれか。\n\nA = Random(10)\nB = Random(10)\nC = A − B",
+    "answer": "1/10",
+    "distractors": [
+      "1/100",
+      "1/20",
+      "1/5"
+    ],
+    "explanation": "C が 0 になるのは A と B が等しい場合。独立な 2 回の抽選では全 100 通りのうち一致する組は 10 通りなので，確率は 1/10。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問6（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=6",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-07",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "BNFによる構文定義",
+    "question": "次の BNF で定義される ＜変数名＞ に合致するものはどれか。\n\n＜数字＞ ::= 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9\n＜英字＞ ::= A | B | C | D | E | F\n＜英数字＞ ::= ＜英字＞ | ＜数字＞ | _\n＜変数名＞ ::= ＜英字＞ | ＜変数名＞＜英数字＞",
+    "answer": "F5_1",
+    "distractors": [
+      "_B39",
+      "246",
+      "3E5"
+    ],
+    "explanation": "再帰規則を展開すると，先頭は A〜F の英字で，後ろに英字・数字・下線を任意個並べられる。先頭の条件を満たすのは F5_1 だけ。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問7（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=6",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-12",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "クロック周波数と命令実行速度",
+    "question": "1 GHz のクロックで動作する CPU がある。この CPU は，機械語の 1 命令を平均 0.8 クロックで実行できることが分かっている。この CPU は 1 秒間に平均何万命令を実行できるか。",
+    "answer": "125,000",
+    "distractors": [
+      "125",
+      "250",
+      "80,000"
+    ],
+    "explanation": "1 GHz は毎秒 10 億クロック。これを 1 命令当たりの 0.8 で割ると毎秒 12.5 億命令，すなわち 125,000 万命令となる。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問12（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=8",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-15",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "RAIDのミラーリング",
+    "question": "RAID の分類において，ミラーリングを用いることで信頼性を高め，障害発生時には冗長ディスクを用いてデータ復元を行う方式はどれか。",
+    "answer": "RAID1",
+    "distractors": [
+      "RAID2",
+      "RAID3",
+      "RAID4"
+    ],
+    "explanation": "RAID1 は同じデータを複数のディスクに書く。1 台が故障しても，正常なディスクに残ったコピーからデータを復元できる。誤削除などへの備えとなるバックアップとは別の仕組み。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問15（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=10",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-16",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "直列・並列構成の稼働率",
+    "question": "2 台の処理装置から成るシステムがある。少なくともいずれか一方が正常に動作すればよいときの稼働率と，2 台とも正常に動作しなければならないときの稼働率の差は幾らか。ここで，処理装置の稼働率はいずれも 0.9 とし，処理装置以外の要因は考慮しないものとする。",
+    "answer": "0.18",
+    "distractors": [
+      "0.09",
+      "0.10",
+      "0.19"
+    ],
+    "explanation": "各装置を独立とすると，少なくとも一方が正常な確率は 1 − 0.1² = 0.99。両方が正常な確率は 0.9² = 0.81。その差は 0.18。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問16（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=10",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-18",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "優先度によるプリエンプション",
+    "question": "優先度に基づくプリエンプティブなスケジューリングを行うリアルタイム OS で，二つのタスク A, B をスケジューリングする。A の方が B よりも優先度が高い場合にリアルタイム OS が行う動作のうち，適切なものはどれか。",
+    "answer": "B の実行中に A に起動がかかると，B を実行可能状態にして A を実行する。",
+    "distractors": [
+      "A の実行中に B に起動がかかると，A を実行可能状態にして B を実行する。",
+      "A の実行中に B に起動がかかると，A を待ち状態にして B を実行する。",
+      "B の実行中に A に起動がかかると，B を待ち状態にして A を実行する。"
+    ],
+    "explanation": "優先度の高い A が実行可能になると，OS は B を中断して A に CPU を渡す。B は入出力などを待っているのではないので，待ち状態ではなく実行可能状態に戻る。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問18（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=11",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-19",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "増分バックアップの更新情報",
+    "question": "バックアップ方式の説明のうち，増分バックアップはどれか。ここで，最初のバックアップでは，全てのファイルのバックアップを取得し，OS が管理しているファイル更新を示す情報はリセットされるものとする。",
+    "answer": "直前に行ったバックアップの後，ファイル更新を示す情報があるファイルだけをバックアップし，ファイル更新を示す情報はリセットする。",
+    "distractors": [
+      "最初のバックアップの後，ファイル更新を示す情報があるファイルだけをバックアップし，ファイル更新を示す情報は変更しないでそのまま残しておく。",
+      "最初のバックアップの後，ファイル更新を示す情報にかかわらず，全てのファイルをバックアップし，ファイル更新を示す情報はリセットする。",
+      "直前に行ったバックアップの後，ファイル更新を示す情報にかかわらず，全てのファイルをバックアップし，ファイル更新を示す情報は変更しないでそのまま残しておく。"
+    ],
+    "explanation": "増分方式は直前のバックアップ以降に変更されたファイルだけを保存する。取得後に更新情報をリセットするので，次回は今回以降の変更だけが対象となる。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問19（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=11",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-24",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "H.264/AVCの用途",
+    "question": "H.264/MPEG-4 AVC の説明として，適切なものはどれか。",
+    "answer": "ワンセグ放送で使用されている動画圧縮技術",
+    "distractors": [
+      "5.1 チャンネルサラウンドシステムで使用されている音声圧縮技術",
+      "携帯電話で使用されている音声圧縮技術",
+      "ディジタルカメラで使用されている静止画圧縮技術"
+    ],
+    "explanation": "H.264 と MPEG-4 AVC は同じ動画符号化規格を指す。ワンセグはその採用例であり，音声や静止画の符号化規格ではない。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問24（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=14",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-34",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "HTTPプロキシと宛先ポート",
+    "question": "クライアント A がポート番号 8080 の HTTP プロキシサーバ B を経由してポート番号 80 の Web サーバ C にアクセスしているとき，宛先ポート番号が常に 8080 になる TCP パケットはどれか。",
+    "answer": "A から B への HTTP 要求だけ",
+    "distractors": [
+      "A から B への HTTP 要求及び C から B への HTTP 応答",
+      "B から A への HTTP 応答だけ",
+      "B から C への HTTP 要求及び C から B への HTTP 応答"
+    ],
+    "explanation": "A が B に接続する要求の宛先は，B の待受ポート 8080。B から C への要求は C の 80 が宛先で，応答はそれぞれ要求側の送信元ポートに返る。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問34（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=19",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-36",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "マルウェアの動的解析",
+    "question": "マルウェアの動的解析に該当するものはどれか。",
+    "answer": "検体をサンドボックス上で実行し，その動作や外部との通信を観測する。",
+    "distractors": [
+      "検体のハッシュ値を計算し，オンラインデータベースに登録された既知のマルウェアのハッシュ値のリストと照合してマルウェアを特定する。",
+      "検体をネットワーク上の通信データから抽出し，さらに，逆コンパイルして取得したコードから検体の機能を調べる。",
+      "ハードディスク内のファイルの拡張子とファイルヘッダの内容を基に，拡張子が偽装された不正なプログラムファイルを検出する。"
+    ],
+    "explanation": "動的解析では，隔離された環境で検体を実行し，実行時の挙動を観察する。実行せずにハッシュやコードを調べる方法とは異なる。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問36（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=20",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-37",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "WPA3の対象",
+    "question": "WPA3 はどれか。",
+    "answer": "無線 LAN のセキュリティ規格",
+    "distractors": [
+      "HTTP 通信の暗号化規格",
+      "TCP/IP 通信の暗号化規格",
+      "Web サーバで使用するディジタル証明書の規格"
+    ],
+    "explanation": "WPA3 は Wi-Fi 接続を保護するセキュリティ規格。無線 LAN 上の認証や暗号化を扱い，HTTP などの上位プロトコルに固有の規格ではない。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問37（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=20",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-38",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "RSA署名の検証鍵",
+    "question": "メッセージに RSA 方式のディジタル署名を付与して 2 者間で送受信する。そのときのディジタル署名の検証鍵と使用方法はどれか。",
+    "answer": "送信者の公開鍵であり，受信者がディジタル署名からメッセージダイジェストを算出する際に使用する。",
+    "distractors": [
+      "受信者の公開鍵であり，送信者がメッセージダイジェストからディジタル署名を作成する際に使用する。",
+      "受信者の秘密鍵であり，受信者がディジタル署名からメッセージダイジェストを算出する際に使用する。",
+      "送信者の秘密鍵であり，送信者がメッセージダイジェストからディジタル署名を作成する際に使用する。"
+    ],
+    "explanation": "署名には送信者の秘密鍵，検証には対になる送信者の公開鍵を用いる。RSA 署名の具体的な検証手順は方式によって異なり，常に署名からダイジェストを直接取り出せるわけではない。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問38（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=21",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-40",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "SHA-256による完全性の確認",
+    "question": "ファイルの提供者は，ファイルの作成者が作成したファイル A を受け取り，ファイル A と，ファイル A に SHA-256 を適用して算出した値 B とを利用者に送信する。そのとき，利用者が情報セキュリティ上実現できることはどれか。ここで，利用者が受信した値 B はファイルの提供者から事前に電話で直接伝えられた値と同じであり，改ざんされていないことが確認できているものとする。",
+    "answer": "ファイル A に SHA-256 を適用して値を算出し，その値と値 B を比較することによって，ファイル A の内容が改ざんされていないかどうかを検証できる。",
+    "distractors": [
+      "値 B に SHA-256 を適用して値 B からディジタル署名を算出し，そのディジタル署名を検証することによって，ファイル A の作成者を確認できる。",
+      "値 B に SHA-256 を適用して値 B からディジタル署名を算出し，そのディジタル署名を検証することによって，ファイル A の提供者がファイル A の作成者であるかどうかを確認できる。",
+      "ファイル A の内容が改ざんされていても，ファイル A に SHA-256 を適用して値を算出し，その値と値 B の差分を確認することによって，ファイル A の内容のうち改ざんされている部分を修復できる。"
+    ],
+    "explanation": "受信したファイルのハッシュ値を，信頼できる経路で確認済みの値 B と比較する。ハッシュ値だけでは作成者を特定したり，変更箇所を復元したりできない。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問40（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=22",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-42",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "DMZとデータベースの配置",
+    "question": "1 台のファイアウォールによって，外部セグメント，DMZ，内部セグメントの三つのセグメントに分割されたネットワークがあり，このネットワークにおいて，Web サーバと，重要なデータをもつデータベースサーバから成るシステムを使って，利用者向けの Web サービスをインターネットに公開する。インターネットからの不正アクセスから重要なデータを保護するためのサーバの設置方法のうち，最も適切なものはどれか。ここで，Web サーバでは，データベースサーバのフロントエンド処理を行い，ファイアウォールでは，外部セグメントと DMZ との間，及び DMZ と内部セグメントとの間の通信は特定のプロトコルだけを許可し，外部セグメントと内部セグメントとの間の直接の通信は許可しないものとする。",
+    "answer": "Web サーバを DMZ に，データベースサーバを内部セグメントに設置する。",
+    "distractors": [
+      "Web サーバとデータベースサーバを DMZ に設置する。",
+      "Web サーバとデータベースサーバを内部セグメントに設置する。",
+      "Web サーバを外部セグメントに，データベースサーバを DMZ に設置する。"
+    ],
+    "explanation": "公開する Web サーバは DMZ に，重要なデータを保管する DB サーバは内部に置く。外部から DB に直接接続させず，Web サーバからの必要な通信だけを許可する。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問42（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=23",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-43",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "SIEMによるログ分析",
+    "question": "SIEM（Security Information and Event Management）の機能はどれか。",
+    "answer": "様々な機器から集められたログを総合的に分析し，管理者による分析と対応を支援する。",
+    "distractors": [
+      "隔離された仮想環境でファイルを実行して，C&C サーバへの通信などの振る舞いを監視する。",
+      "ネットワーク上の様々な通信機器を集中的に制御し，ネットワーク構成やセキュリティ設定などを変更する。",
+      "パケットのヘッダ情報の検査だけではなく，通信先のアプリケーションプログラムを識別して通信を制御する。"
+    ],
+    "explanation": "SIEM は複数の機器やシステムからイベントやログを集約し，相関を分析する。個々の機器のログだけでは見えにくい兆候の検知と調査を支援する。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問43（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=23",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-46",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "データ結合とモジュール結合度",
+    "question": "モジュール結合度が最も弱くなるものはどれか。",
+    "answer": "二つのモジュール間で必要なデータ項目だけを引数として渡す。",
+    "distractors": [
+      "一つのモジュールで，できるだけ多くの機能を実現する。",
+      "他のモジュールとデータ項目を共有するためにグローバルな領域を使用する。",
+      "他のモジュールを呼び出すときに，呼び出したモジュールの論理を制御するための引数を渡す。"
+    ],
+    "explanation": "必要な値だけを引数で渡すデータ結合なら，呼出し側は相手の内部状態や処理の分岐に依存しない。大域領域の共有や制御情報を渡す方式よりも結合が弱い。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問46（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=24",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-47",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "エラー埋込法による欠陥推定",
+    "question": "エラー埋込法において，埋め込まれたエラー数を S，埋め込まれたエラーのうち発見されたエラー数を m，埋め込まれたエラーを含まないテスト開始前の潜在エラー数を T，発見された総エラー数を n としたとき，S, T, m, n の関係を表す式はどれか。",
+    "answer": "m/S = (n − m)/T",
+    "distractors": [
+      "m/S = T/(n − m)",
+      "m/S = n/T",
+      "m/S = T/n"
+    ],
+    "explanation": "埋め込んだエラーの発見割合 m/S と，元からあったエラーの発見割合 (n − m)/T が等しいと仮定する。発見総数 n から埋込み分 m を引くのが要点。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問47（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=25",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-50",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "XPのペアプログラミング",
+    "question": "XP（eXtreme Programming）において，プラクティスとして提唱されているものはどれか。",
+    "answer": "ペアプログラミング",
+    "distractors": [
+      "インスペクション",
+      "構造化設計",
+      "ユースケースの活用"
+    ],
+    "explanation": "XP では，二人が同じ作業を担当し，一人がコードを書き，もう一人がその場で確認するペアプログラミングを実践する。役割を交代しながら設計やコードへの理解を共有する。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問50（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=26",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-54",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "増員による連絡経路の増加",
+    "question": "10 人のメンバで構成されているプロジェクトチームにメンバ 2 人を増員する。次の条件でメンバ同士が打合せを行う場合，打合せの回数は何回増えるか。\n\n〔条件〕\n・打合せは 1 対 1 で行う。\n・各メンバが，他の全てのメンバと 1 回ずつ打合せを行う。",
+    "answer": "21",
+    "distractors": [
+      "12",
+      "22",
+      "42"
+    ],
+    "explanation": "1 対 1 の組合せは 10 人で 10 × 9 ÷ 2 = 45，12 人で 12 × 11 ÷ 2 = 66。増加は 21 回。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問54（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=27",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-55",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "サービス管理におけるPDCA",
+    "question": "サービスマネジメントシステムに PDCA 方法論を適用するとき，Act に該当するものはどれか。",
+    "answer": "サービスマネジメントシステム及びサービスのパフォーマンスを継続的に改善するための処置を実施する。",
+    "distractors": [
+      "サービスの設計，移行，提供及び改善のためにサービスマネジメントシステムを導入し，運用する。",
+      "サービスマネジメントシステムを確立し，文書化し，合意する。",
+      "方針，目的，計画及びサービスの要求事項について，サービスマネジメントシステム及びサービスを監視，測定及びレビューし，それらの結果を報告する。"
+    ],
+    "explanation": "Act は Check で得た結果を踏まえて改善のための処置を取る段階。導入・運用は Do，監視・測定は Check に当たる。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問55（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=28",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-56",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "システム移行の切戻し基準",
+    "question": "システムの移行計画に関する記述のうち，適切なものはどれか。",
+    "answer": "移行計画書には，移行作業が失敗した場合に旧システムに戻す際の判断基準が必要である。",
+    "distractors": [
+      "移行するデータ量が多いほど，切替え直前に一括してデータの移行作業を実施すべきである。",
+      "新旧両システムで環境の一部を共有することによって，移行の確認が容易になる。",
+      "新旧両システムを並行運用することによって，移行に必要な費用が低減できる。"
+    ],
+    "explanation": "切替え時の障害で業務の中断が長引かないよう，どの条件なら移行を中止して旧システムに戻すかを事前に定めておく。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問56（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=28",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-58",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "システムテストの監査",
+    "question": "システムテストの監査におけるチェックポイントのうち，最も適切なものはどれか。",
+    "answer": "テストケースが網羅的に想定されていること",
+    "distractors": [
+      "テスト計画は利用者側の責任者だけで承認されていること",
+      "テストは実際に業務が行われている環境で実施されていること",
+      "テストは利用者側の担当者だけで行われていること"
+    ],
+    "explanation": "システム全体が要件を満たすか確認できるよう，通常処理だけでなく異常系などの必要なケースも計画されているかを監査する。本番環境での実施は必須ではない。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問58（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=29",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-60",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "アクセス制御の監査証拠",
+    "question": "アクセス制御を監査するシステム監査人の行為のうち，適切なものはどれか。",
+    "answer": "データに関するアクセス制御の管理規程を閲覧した。",
+    "distractors": [
+      "ソフトウェアに関するアクセス制御の管理台帳を作成し，保管した。",
+      "ネットワークに関するアクセス制御の管理方針を制定した。",
+      "ハードウェアに関するアクセス制御の運用手続を実施した。"
+    ],
+    "explanation": "管理規程の閲覧は，監査対象の管理ルールを把握するための証拠収集。台帳の作成や方針の制定，運用の実施は被監査部門が担う。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問60（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=30",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-61",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "ITポートフォリオ",
+    "question": "情報化投資において，リスクや投資価値の類似性でカテゴリ分けし，最適な資源配分を行う際に用いる手法はどれか。",
+    "answer": "IT ポートフォリオ",
+    "distractors": [
+      "3C 分析",
+      "エンタープライズアーキテクチャ",
+      "ベンチマーキング"
+    ],
+    "explanation": "IT ポートフォリオでは，個々の投資候補をリスクと価値などで分類し，全体のバランスを見ながら資金や人員の配分を決める。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問61（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=30",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-62",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "RPAによる事務処理の自動化",
+    "question": "自社の経営課題である人手不足の解消などを目標とした業務革新を進めるために活用する，RPA の事例はどれか。",
+    "answer": "業務システムなどのデータ入力，照合のような標準化された定型作業を，事務職員の代わりにソフトウェアで自動的に処理する。",
+    "distractors": [
+      "製造ラインで部品の組立てに従事していた作業員の代わりに組立作業用ロボットを配置する。",
+      "人が接客して販売を行っていた店舗を，IC タグ，画像解析のためのカメラ，電子決済システムによる無人店舗に置き換える。",
+      "フォークリフトなどを用いて人の操作で保管商品を搬入・搬出していたものを，コンピュータ制御で無人化した自動倉庫システムに置き換える。"
+    ],
+    "explanation": "RPA のロボットはソフトウェアであり，データ入力や照合など，人が繰り返す規則的な操作を代行する。部品を組み立てるような物理ロボットとは異なる。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問62（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=31",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-63",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "ビッグデータのリアルタイム性",
+    "question": "企業がマーケティング活動に活用するビッグデータの特徴に沿った取扱いとして，適切なものはどれか。",
+    "answer": "蓄積した静的なデータだけでなく，Web サイトのアクセス履歴などリアルタイム性の高いデータも含めて処理の対象とする。",
+    "distractors": [
+      "ソーシャルメディアで個人が発信する商品のクレーム情報などの，不特定多数によるデータは処理の対象にすべきではない。",
+      "データ全体から無作為にデータをサンプリングして，それらを分析することによって全体の傾向を推し量る。",
+      "データの正規化が難しい非構造化データである音声データや画像データは，処理の対象にすべきではない。"
+    ],
+    "explanation": "ビッグデータは量や多様性だけでなく，生成・更新の速さも特徴。継続して発生するアクセス履歴などを対象に含めることで，状況の変化を捉えられる。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問63（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=31",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-66",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "リレーションシップマーケティング",
+    "question": "リレーションシップマーケティングの説明はどれか。",
+    "answer": "顧客との良好な関係を維持することで個々の顧客から長期間にわたって安定した売上を獲得することを目指すマーケティング手法",
+    "distractors": [
+      "数時間から数日間程度の短期間の時間制限を設け，その時間内だけネット上で商品を販売するマーケティング手法",
+      "スマートフォンの GPS 機能を利用し，現在地に近い店舗の広告を配信するマーケティング手法",
+      "テレビ，新聞，雑誌などの複数のメディアを併用し，消費者への多角的なアプローチを目指すマーケティング手法"
+    ],
+    "explanation": "短期的な販売促進より，顧客との継続的な関係を重視する。再購入や継続利用につながる関係を育て，長期の売上を目指す。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問66（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=32",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-67",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "バランススコアカードの内部プロセス",
+    "question": "バランススコアカードの内部ビジネスプロセスの視点における戦略目標と業績評価指標の例はどれか。",
+    "answer": "製品の製造の生産性向上が目標であるので，製造期間短縮日数を指標とする。",
+    "distractors": [
+      "持続的成長が目標であるので，受注残を指標とする。",
+      "主要顧客との継続的な関係構築が目標であるので，クレーム件数を指標とする。",
+      "製品開発力の向上が目標であるので，製品開発領域の研修受講時間を指標とする。"
+    ],
+    "explanation": "製造期間は社内の製造工程がどれだけ効率的になったかを測る指標。顧客からのクレームや人材育成のための研修時間とは見る対象が異なる。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問67（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=33",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-68",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "プロダクトイノベーション",
+    "question": "技術経営におけるプロダクトイノベーションの説明として，適切なものはどれか。",
+    "answer": "新たな商品や他社との差別化ができる商品を開発すること",
+    "distractors": [
+      "技術開発の成果によって事業利益を獲得すること",
+      "技術を核とするビジネスを戦略的にマネジメントすること",
+      "業務プロセスにおいて革新的な改革をすること"
+    ],
+    "explanation": "プロダクトイノベーションの対象は提供する商品やサービスそのもの。作り方や業務手順を変えるのはプロセスイノベーション。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問68（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=33",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-69",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "ディジタルディバイド",
+    "question": "ディジタルディバイドを説明したものはどれか。",
+    "answer": "情報リテラシの有無や IT の利用環境の相違などによって生じる，社会的又は経済的な格差のことである。",
+    "distractors": [
+      "PC などの情報通信機器の利用方法が分からなかったり，情報通信機器を所有していなかったりして，情報の入手が困難な人々のことである。",
+      "高齢者や障害者の情報通信の利用面での困難が，社会的又は経済的な格差につながらないように，誰もが情報通信を利活用できるように整備された環境のことである。",
+      "情報通信機器やソフトウェア，情報サービスなどを，高齢者・障害者を含む全ての人が利用可能であるか，利用しやすくなっているかの度合いのことである。"
+    ],
+    "explanation": "端末や通信環境へのアクセス，利用技能などの違いにより，情報やサービスから得られる機会に差が生じる。ディバイドはその格差を指す。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問69（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=33",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-70",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "生産管理のかんばん方式",
+    "question": "“かんばん方式”を説明したものはどれか。",
+    "answer": "中間在庫を極力減らすために，生産ラインにおいて，後工程の生産に必要な部品だけを前工程から調達する。",
+    "distractors": [
+      "各作業の効率を向上させるために，仕様が統一された部品，半製品を調達する。",
+      "効率よく部品調達を行うために，関連会社から部品を調達する。",
+      "より品質が高い部品を調達するために，部品の納入指定業者を複数定め，競争入札で部品を調達する。"
+    ],
+    "explanation": "後工程の引取りを合図に，前工程が使われた分だけ補充する。後工程の需要に合わせて生産するので，中間在庫を抑えられる。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問70（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=34",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-72",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "クラウドファンディング",
+    "question": "インターネットを活用した仕組みのうち，クラウドファンディングを説明したものはどれか。",
+    "answer": "Web サイトに公表されたプロジェクトの事業計画に協賛して，そのリターンとなる製品や権利の入手を期待する不特定多数の個人から小口資金を調達すること",
+    "distractors": [
+      "Web サイトの閲覧者が掲載広告からリンク先の EC サイトで商品を購入した場合，広告主からその Web サイト運営者に成果報酬を支払うこと",
+      "企業などが，委託したい業務内容を，Web サイトで不特定多数の人に告知して募集し，適任と判断した人々に当該業務を発注すること",
+      "複数のアカウント情報をあらかじめ登録しておくことによって，一度の認証で複数の金融機関の口座取引情報を一括して表示する個人向け Web サービスのこと"
+    ],
+    "explanation": "クラウドファンディングは多数の人から資金を集める方法。正答は製品などのリターンがある例で，寄付型のようにリターンを前提としない形態もある。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問72（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=34",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-74",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "事業継続計画の対象リスク",
+    "question": "BCP（事業継続計画）の策定，運用に関する記述として，適切なものはどれか。",
+    "answer": "自然災害に加え，情報システムの機器故障やマルウェア感染も検討範囲に含める。",
+    "distractors": [
+      "IT に依存する業務の復旧は，技術的に容易であることを基準に優先付けする。",
+      "計画の内容は，経営戦略上の重要事項となるので，上級管理者だけに周知する。",
+      "計画の内容は，自社組織が行う範囲に限定する。"
+    ],
+    "explanation": "BCP の対象は自然災害に限らない。重要業務が止まる原因には機器故障やマルウェア感染もあり，事業への影響を基に復旧の優先度を決める。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問74（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=35",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2019-autumn-80",
+    "groupId": "fe-2019-autumn",
+    "groupName": "2019年度 秋期 午前",
+    "topic": "組込み機器と製造物責任",
+    "question": "ソフトウェアやデータに瑕疵がある場合に，製造物責任法の対象となるものはどれか。",
+    "answer": "ROM 化したソフトウェアを内蔵した組込み機器",
+    "distractors": [
+      "アプリケーションソフトウェアパッケージ",
+      "利用者が PC にインストールした OS",
+      "利用者によってネットワークからダウンロードされたデータ"
+    ],
+    "explanation": "製造物責任法の製造物は製造又は加工された動産。ソフトウェア単体ではなく，組込みソフトウェアに起因して安全性を欠く場合の機器そのものが対象となり得る。",
+    "sourceLabel": "出典：令和元年度 秋期 基本情報技術者試験 午前 問80（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000dict-att/2019r01a_fe_am_qs.pdf#page=37",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-03",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "命題の真理値",
+    "question": "P，Q，R はいずれも命題である。命題 P の真理値は真であり，命題 (not P ) or Q 及び命題 (not Q ) or R のいずれの真理値も真であることが分かっている。Q，R の真理値はどれか。ここで，X or Y は X とY の論理和，not X はX の否定を表す。\n（選択肢はQ、Rの順）",
+    "answer": "真真",
+    "distractors": [
+      "偽偽",
+      "偽真",
+      "真偽"
+    ],
+    "explanation": "Pが真なので最初の論理和が真となるにはQが真。Qが真なら同様にRも真。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問3（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=5",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-08",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "再帰関数の展開",
+    "question": "自然数 n に対して，次のとおり再帰的に定義される関数 f (n) を考える。f (5) の値はどれか。 f (n): if n≦1 then return 1 else return n + f (n-1)",
+    "answer": "15",
+    "distractors": [
+      "6",
+      "9",
+      "25"
+    ],
+    "explanation": "f(1)=1から順に足すと、f(5)=5+4+3+2+1=15。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問8（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=8",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-10",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "外部割込み",
+    "question": "外部割込みの原因となるものはどれか。",
+    "answer": "タイマーによる時間経過の通知",
+    "distractors": [
+      "ゼロによる除算命令の実行",
+      "存在しない命令コードの実行",
+      "ページフォールトの発生"
+    ],
+    "explanation": "タイマーはCPUで実行中の命令とは独立した割込み源。ゼロ除算などは命令実行に起因する。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問10（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=9",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-11",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "ECCの冗長ビット",
+    "question": "メモリのエラー検出及び訂正に ECC を利用している。データバス幅 2ⁿ ビットに対して冗長ビットが n + 2 ビット必要なとき，128 ビットのデータバス幅に必要な冗長ビットは何ビットか。",
+    "answer": "9",
+    "distractors": [
+      "7",
+      "8",
+      "10"
+    ],
+    "explanation": "128=2の7乗なのでn=7。指定式n+2に代入すると9ビット。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問11（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=9",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-13",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "仮想環境の縮退運転",
+    "question": "仮想化マシン環境を物理マシン 20 台で運用しているシステムがある。次の運用条件のとき，物理マシンが最低何台停止すると縮退運転になるか。\n〔運用条件〕\n(1) 物理マシンが停止すると，そこで稼働していた仮想マシンは他の全ての物理マシンで均等に稼働させ，使用していた資源も同様に配分する。\n(2) 物理マシンが 20 台のときに使用する資源は，全ての物理マシンにおいて 70% である。\n(3) 1 台の物理マシンで使用している資源が 90%を超えた場合，システム全体が縮退運転となる。\n(4) (1) ~ (3) 以外の条件は考慮しなくてよい。",
+    "answer": "5",
+    "distractors": [
+      "2",
+      "3",
+      "4"
+    ],
+    "explanation": "使用資源は物理マシン14台分。4台停止で14÷16=87.5％、5台停止で14÷15が90％を超える。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問13（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=10",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-15",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "バッファの必要容量",
+    "question": "送信タスクから受信タスクに T 秒間連続してデータを送信する。1 秒当たりの送信量を S，1 秒当たりの受信量を R としたとき，バッファがオーバフローしないバッファサイズ L を表す関係式として適切なものはどれか。ここで，受信タスクよりも送信タスクの方が転送速度は速く，次の転送開始までの時間間隔は十分にあるものとする。",
+    "answer": "L ≧( S - R )× T",
+    "distractors": [
+      "L <( R - S )× T",
+      "L <( S - R )× T",
+      "L ≧( R - S )× T"
+    ],
+    "explanation": "毎秒S−Rだけ滞留し、それがT秒続く。最大滞留量以上の容量が必要。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問15（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=12",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-16",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "インタプリタ",
+    "question": "インタプリタの説明として，適切なものはどれか。",
+    "answer": "原始プログラムを，解釈しながら実行するプログラムである。",
+    "distractors": [
+      "原始プログラムを，推論しながら翻訳するプログラムである。",
+      "原始プログラムを，目的プログラムに翻訳するプログラムである。",
+      "実行可能なプログラムを，主記憶装置にロードするプログラムである。"
+    ],
+    "explanation": "原始プログラムを解釈しながら処理する。目的プログラムへの翻訳を説明する選択肢とは異なる。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問16（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=12",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-18",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "絶対パス",
+    "question": "ファイルシステムの絶対パス名を説明したものはどれか。",
+    "answer": "ルートディレクトリから対象ファイルに至るパス名",
+    "distractors": [
+      "あるディレクトリから対象ファイルに至る幾つかのパス名のうち，最短のパス名",
+      "カレントディレクトリから対象ファイルに至るパス名",
+      "ホームディレクトリから対象ファイルに至るパス名"
+    ],
+    "explanation": "ルートを起点に対象の場所を指定する。カレントディレクトリを起点にするのは相対パス。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問18（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=13",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-20",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "入力の論理チェック",
+    "question": "次のような注文データが入力されたとき，注文日が入力日以前の営業日かどうかを検査するチェックはどれか。\n注文データ：伝票番号（文字）、注文日（文字）、商品コード（文字）、数量（数値）、顧客コード（文字）",
+    "answer": "論理チェック",
+    "distractors": [
+      "シーケンスチェック",
+      "重複チェック",
+      "フォーマットチェック"
+    ],
+    "explanation": "日付の書式ではなく、入力日との大小関係や営業日かどうかを確かめる。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問20（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=14",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-21",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "RDBMSのビュー",
+    "question": "RDBMS におけるビューに関する記述のうち，適切なものはどれか。",
+    "answer": "ビューとは，名前を付けた導出表のことである。",
+    "distractors": [
+      "ビューに対して，ビューを定義することはできない。",
+      "ビューの定義を行ってから，必要があれば，その基底表を定義する。",
+      "ビューは一つの基底表に対して一つだけ定義できる。"
+    ],
+    "explanation": "ビューは問い合わせで定義された名前付きの導出表。基底表に複数のビューを定義できる。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問21（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=14",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-22",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "UMLの多重度",
+    "question": "UML を用いて表した図の概念データモデルの解釈として，適切なものはどれか。\n所属する関係の多重度：部署側 1..*、従業員側 0..*",
+    "answer": "従業員は，同時に複数の部署に所属してもよい。",
+    "distractors": [
+      "従業員の総数と部署の総数は一致する。",
+      "所属する従業員がいない部署の存在は許されない。",
+      "どの部署にも所属しない従業員が存在してもよい。"
+    ],
+    "explanation": "従業員に対応する部署の多重度は1以上。従業員が複数の部署に所属できる。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問22（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=14",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-23",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "データレイク",
+    "question": "ビッグデータのデータ貯蔵場所であるデータレイクの特徴として，適切なものはどれか。",
+    "answer": "あらゆるデータをそのままの形式や構造で格納しておく。",
+    "distractors": [
+      "データ量を抑えるために，データの記述情報であるメタデータは格納しない。",
+      "データを格納する前にデータ利用方法を設計し，それに沿ってスキーマをあらかじめ定義しておく。",
+      "テキストファイルやバイナリデータなど，格納するデータの形式に応じてリポジトリを使い分ける。"
+    ],
+    "explanation": "異なる種類のデータを原形式のまま格納できる。利用目的に応じて後から構造を解釈できる。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問23（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=15",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-24",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "関係モデルの射影",
+    "question": "関係モデルにおいて表 X から表 Y を得る関係演算はどれか。\nX（商品番号、商品名、価格、数量）：\nA01／カメラ／13,000／20\nA02／テレビ／58,000／15\nB01／冷蔵庫／65,000／8\nB05／洗濯機／48,000／10\nB06／乾燥機／35,000／5\nY（商品番号、数量）：\nA01／20\nA02／15\nB01／8\nB05／10\nB06／5",
+    "answer": "射影(projection)",
+    "distractors": [
+      "結合(join)",
+      "選択(selection)",
+      "併合(merge)"
+    ],
+    "explanation": "行を条件で選ぶのではなく、必要な列だけを抜き出す関係演算は射影。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問24（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=15",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-25",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "BLEと無線PAN",
+    "question": "IoT で用いられる無線通信技術であり，近距離の IT 機器同士が通信する無線 PAN (Personal Area Network)と呼ばれるネットワークに利用されるものはどれか。",
+    "answer": "BLE(Bluetooth Low Energy)",
+    "distractors": [
+      "LTE(Long Term Evolution)",
+      "PLC(Power Line Communication)",
+      "PPP(Point-to-Point Protocol)"
+    ],
+    "explanation": "BLEは近距離・低消費電力の無線通信技術で、機器同士の無線PANに利用される。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問25（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=16",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-27",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "メール添付とMIME",
+    "question": "TCP/IP を利用している環境で，電子メールに画像データなどを添付するための規格はどれか。",
+    "answer": "MIME",
+    "distractors": [
+      "JPEG",
+      "MPEG",
+      "SMTP"
+    ],
+    "explanation": "MIMEは本文形式や添付データの扱いを記述する。SMTPはメール配送のプロトコル。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問27（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=16",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-28",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "UDPの用途",
+    "question": "トランスポート層のプロトコルであり，信頼性よりもリアルタイム性が重視される場合に用いられるものはどれか。",
+    "answer": "UDP",
+    "distractors": [
+      "HTTP",
+      "IP",
+      "TCP"
+    ],
+    "explanation": "UDP自体は到達や順序を保証しない。再送による待ち時間が問題になる用途で選ばれることがある。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問28（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=16",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-30",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "ソーシャルエンジニアリング",
+    "question": "緊急事態を装って組織内部の人間からパスワードや機密情報を入手する不正な行為は，どれに分類されるか。",
+    "answer": "ソーシャルエンジニアリング",
+    "distractors": [
+      "トロイの木馬",
+      "踏み台攻撃",
+      "ブルートフォース攻撃"
+    ],
+    "explanation": "システム上の欠陥ではなく、人の判断につけ込んで情報を得ようとする分類。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問30（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=17",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-32",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "メッセージ認証符号の目的",
+    "question": "メッセージ認証符号の利用目的に該当するものはどれか。",
+    "answer": "メッセージが改ざんされていないことを確認する。",
+    "distractors": [
+      "メッセージの暗号化方式を確認する。",
+      "メッセージの概要を確認する。",
+      "メッセージの秘匿性を確保する。"
+    ],
+    "explanation": "送受信側が共有鍵を使って値を検証し、改ざんを検知できる。本文の秘匿は別の機能。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問32（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=18",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-33",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "UPSによる瞬断対策",
+    "question": "UPS の導入によって期待できる情報セキュリティ対策としての効果はどれか。",
+    "answer": "電源の瞬断に起因するデータの破損を防ぐ。",
+    "distractors": [
+      "PC が電力線通信(PLC)からマルウェアに感染することを防ぐ。",
+      "サーバと端末間の通信における情報漏えいを防ぐ。",
+      "電子メールの内容が改ざんされることを防ぐ。"
+    ],
+    "explanation": "UPSが一時的に電力を供給し、瞬断による処理中断や書込み中のデータ破損を抑える。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問33（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=18",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-40",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "ブラックボックステスト",
+    "question": "モジュールの内部構造を考慮することなく，仕様書どおりに機能するかどうかをテストする手法はどれか。",
+    "answer": "ブラックボックステスト",
+    "distractors": [
+      "トップダウンテスト",
+      "ボトムアップテスト",
+      "ホワイトボックステスト"
+    ],
+    "explanation": "内部の分岐や構造ではなく、仕様から入力と期待される出力を決めて評価する。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問40（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=21",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-43",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "ファンクションポイント法",
+    "question": "ソフトウェア開発の見積方法の一つであるファンクションポイント法の説明として， 適切なものはどれか。",
+    "answer": "ソフトウェアの機能を入出力データ数やファイル数などによって定量的に計測し， 複雑さによる調整を行って，ソフトウェア規模を見積もる方法である。",
+    "distractors": [
+      "開発規模が分かっていることを前提として，工数と工期を見積もる方法である。 ビジネス分野に限らず，全分野に適用可能である。",
+      "過去に経験した類似のソフトウェアについてのデータを基にして，ソフトウェアの相違点を調べ，同じ部分については過去のデータを使い，異なった部分は経験に基づいて，規模と工数を見積もる方法である。",
+      "単位作業項目に適用する作業量の基準値を決めておき，作業項目を単位作業項目まで分解し，基準値を適用して算出した作業量の積算で全体の作業量を見積もる方法である。"
+    ],
+    "explanation": "利用者に提供する入出力やファイルなどの機能を計測し、ソフトウェアの規模を見積もる。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問43（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=22",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-45",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "サービス改善のベンチマーキング",
+    "question": "サービスマネジメントのプロセス改善におけるベンチマーキングはどれか。",
+    "answer": "業界内外の優れた業務方法(ベストプラクティス)と比較して，サービス品質及びパフォーマンスのレベルを評価する。",
+    "distractors": [
+      "IT サービスのパフォーマンスを財務，顧客，内部プロセス，学習と成長の観点から測定し，戦略的な活動をサポートする。",
+      "サービスのレベルで可用性，信頼性，パフォーマンスを測定し，顧客に報告する。",
+      "強み，弱み，機会，脅威の観点から IT サービスマネジメントの現状を分析する。"
+    ],
+    "explanation": "優れた業務方法や水準を比較対象にして、自組織の改善余地を調べる。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問45（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=23",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-46",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "データベースのロールフォワード",
+    "question": "ディスク障害時に，フルバックアップを取得してあるテープからディスクにデータを復元した後，フルバックアップ取得時以降の更新後コピーをログから反映させてデータベースを回復する方法はどれか。",
+    "answer": "ロールフォワード",
+    "distractors": [
+      "チェックポイントリスタート",
+      "リブート",
+      "ロールバック"
+    ],
+    "explanation": "バックアップから戻した後、更新ログを順に適用して、復元時点より後の状態へ進める。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問46（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=23",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-48",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "可用性の監査",
+    "question": "情報セキュリティ監査において，可用性を確認するチェック項目はどれか。",
+    "answer": "中断時間を定めた SLA の水準が保たれるように管理されていること",
+    "distractors": [
+      "外部記憶媒体の無断持出しが禁止されていること",
+      "データ入力時のエラーチェックが適切に行われていること",
+      "データベースが暗号化されていること"
+    ],
+    "explanation": "可用性は必要なときにサービスを利用できること。中断時間に関するSLAはその確認に直結する。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問48（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=24",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-49",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "VDIの仕組み",
+    "question": "テレワークで活用している VDI に関する記述として，適切なものはどれか。",
+    "answer": "PC 環境を仮想化してサーバ上に置くことで，社外から端末の種類を選ばず自分のデスクトップ PC 環境として利用できるシステム",
+    "distractors": [
+      "インターネット上に仮想の専用線を設定し，特定の人だけが利用できる専用ネットワーク",
+      "紙で保管されている資料を，ネットワークを介して遠隔地からでも参照可能な電子書類に変換・保存することができるツール",
+      "対面での会議開催が困難な場合に，ネットワークを介して対面と同じようなコミュニケーションができるツール"
+    ],
+    "explanation": "サーバ側で動く仮想デスクトップへ端末から接続する。専用通信経路だけを提供するVPNとは別の仕組み。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問49（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=24",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-50",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "投資利益率の比較",
+    "question": "投資案件において，5 年間の投資効果を ROI(Return On Investment)で評価した場合，四つの案件 a~d のうち，最も ROI が高いものはどれか。ここで，割引率は考慮しなくてもよいものとする。\n（利益を1～5年目の順に記載）\na：利益 15、30、45、30、15／投資額 100\nb：利益 105、75、45、15、0／投資額 200\nc：利益 60、75、90、75、60／投資額 300\nd：利益 105、105、105、105、105／投資額 400",
+    "answer": "a",
+    "distractors": [
+      "b",
+      "c",
+      "d"
+    ],
+    "explanation": "利益合計÷投資額は順に135％、120％、120％、131.25％。最も高いのは案件a。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問50（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=25",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-53",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "リーンスタートアップ",
+    "question": "新しい事業に取り組む際の手法として，E.リースが提唱したリーンスタートアップの説明はどれか。",
+    "answer": "実用最小限の製品・サービスを短期間で作り，構築・計測・学習というフィードバックループで改良や方向転換をして，継続的にイノベーションを行う手法",
+    "distractors": [
+      "国・地方公共団体など，公共機関の補助金・助成金の交付を前提とし，事前に詳細な事業計画を検討・立案した上で，公共性のある事業を立ち上げる手法",
+      "市場環境の変化によって競争力を喪失した事業分野に対して，経営資源を大規模に追加投入し，リニューアルすることによって，基幹事業として再出発を期す手法",
+      "持続可能な事業を迅速に構築し，展開するために，あらかじめ詳細に立案された事業計画を厳格に遂行して，成果の検証や計画の変更を最小限にとどめる手法"
+    ],
+    "explanation": "最小限の製品を作り、利用状況を計測して仮説を検証し、改善や方向転換を繰り返す。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問53（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=26",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-54",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "HEMS",
+    "question": "IoT の応用事例のうち，HEMS の説明はどれか。",
+    "answer": "太陽光発電装置などのエネルギー機器，家電機器，センサ類などを家庭内通信ネットワークに接続して，エネルギーの可視化と消費の最適制御を行う。",
+    "distractors": [
+      "工場内の機械に取り付けたセンサで振動，温度，音などを常時計測し，収集したデータを基に機械の劣化状態を分析して，適切なタイミングで部品を交換する。",
+      "自動車に取り付けたセンサで車両の状態，路面状況などのデータを計測し，ネットワークを介して保存し分析することによって，効率的な運転を支援する。",
+      "情報通信技術や環境技術を駆使して，街灯などの公共設備や交通システムをはじめとする都市基盤のエネルギーの可視化と消費の最適制御を行う。"
+    ],
+    "explanation": "家庭の機器をつないでエネルギー使用状況を把握し、制御する仕組み。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問54（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=27",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-57",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "生産計画の利益最大化",
+    "question": "製品 X 及び Y を生産するために 2 種類の原料 A，B が必要である。製品 1 個の生産に必要となる原料の量と調達可能量は表に示すとおりである。製品 X と Y の 1 個当たりの販売利益が，それぞれ 100 円，150 円であるとき，最大利益は何円か。\n（製品X 1個当たりの必要量／製品Y 1個当たりの必要量／調達可能量）\n原料A：2／1／100\n原料B：1／2／80",
+    "answer": "7,000",
+    "distractors": [
+      "5,000",
+      "6,000",
+      "8,000"
+    ],
+    "explanation": "生産数をx、yとすると2x+y≤100、x+2y≤80。交点x=40、y=20で7,000円となり、各軸上の上限点より大きい。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問57（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=28",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
+  },
+  {
+    "id": "fe-2022-sample-a-58",
+    "groupId": "fe-2022-sample-a",
+    "groupName": "2022年 公式サンプル 科目A",
+    "topic": "定額法と固定資産売却損",
+    "question": "令和 2 年 4 月に 30 万円で購入した PC を 3 年後に 1 万円で売却するとき，固定資産売却損は何万円か。ここで，耐用年数は 4 年，減価償却は定額法，定額法の償却率は 0.250，残存価額は 0 円とする。",
+    "answer": "6.5",
+    "distractors": [
+      "6.0",
+      "7.0",
+      "7.5"
+    ],
+    "explanation": "帳簿価額は30−30×0.25×3=7.5万円。売却額1万円を引くと6.5万円の損失。",
+    "sourceLabel": "出典：基本情報技術者試験（科目A試験） サンプル問題セット 問58（表示用に空白・改行・数式・図表を適宜テキスト整形、出題時に選択肢を並べ替え。解説：Jev作成）",
+    "url": "https://www.ipa.go.jp/shiken/syllabus/henkou/2022/ssf7ph000000h5tb-att/fe_kamoku_a_set_sample_qs.pdf#page=28",
+    "sourceKind": "official",
+    "checkedAt": "2026-11-22"
   }
 ]
