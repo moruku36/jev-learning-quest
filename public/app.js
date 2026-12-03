@@ -61,7 +61,10 @@ const GCP_COURSE_UI = [
   { id: 'cdl', exam: 'gcp-cdl', label: '基礎 Cloud Digital Leader' },
   { id: 'ace', exam: 'gcp-ace', label: '管理・中級 Associate Cloud Engineer' },
   { id: 'adp', exam: 'gcp-adp', label: 'データ・中級 Associate Data Practitioner' },
-  { id: 'pca', exam: 'gcp-pca', label: '設計・上級 Professional Cloud Architect' }
+  { id: 'pca', exam: 'gcp-pca', label: '設計・上級 Professional Cloud Architect' },
+  { id: 'pcse', exam: 'gcp-pcse', label: 'Professional Cloud Security Engineer' },
+  { id: 'psoe', exam: 'gcp-psoe', label: 'Professional Security Operations Engineer' },
+  { id: 'pmle', exam: 'gcp-pmle', label: 'Professional Machine Learning Engineer' }
 ];
 
 const SCORE_LABELS = ['-', '基礎から見直し', '要復習', '概ね理解', 'しっかり理解'];

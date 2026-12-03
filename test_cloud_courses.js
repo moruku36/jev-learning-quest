@@ -9,16 +9,26 @@ const { createFileStorage } = require('./lib/storage-file');
 const { AWS_COURSES, GCP_COURSES, AWS_CARDS, GCP_CARDS, QUIZ_CARD_MAP } = require('./lib/content');
 const { quizStats } = require('./lib/quiz');
 
+const gcpIds = ['gai','cdl','ace','adp','pca','pcse','psoe','pmle'];
+const newDomains = {
+  pcse:[50,44,46,38,22], psoe:[26,40,36,40,36,22], pmle:[26,32,42,40,36,24]
+};
+const normalized = s => s.normalize('NFKC').replace(/[\s\p{P}]/gu, '');
 assert.deepEqual(AWS_COURSES.map(c => c.id), ['aif','clf','saa','sap']);
-assert.deepEqual(GCP_COURSES.map(c => c.id), ['gai','cdl','ace','adp','pca']);
-assert.deepEqual(GCP_COURSES.map(c => c.rows.length), [100,100,100,100,100]);
+assert.deepEqual(GCP_COURSES.map(c => c.id), gcpIds);
+assert.deepEqual(GCP_COURSES.map(c => c.rows.length), [100,100,100,100,100,200,200,200]);
 assert.equal(AWS_CARDS.filter(c => c.course === 'aif').length, 100);
-assert.equal(GCP_CARDS.length, 500);
-assert.equal([...QUIZ_CARD_MAP.values()].filter(c => ['ipa', 'aws', 'gcp'].includes(c.family)).length, 1950);
-assert.deepEqual(GCP_COURSES.map(c => c.domains.reduce((n,d) => n+d.weight,0)), [100,100,100,100,100]);
+assert.equal(GCP_CARDS.length, 1100);
+assert.equal([...QUIZ_CARD_MAP.values()].filter(c => ['ipa', 'aws', 'gcp'].includes(c.family)).length, 2550);
+assert.deepEqual(GCP_COURSES.map(c => c.domains.reduce((n,d) => n+d.weight,0)), [100,100,100,100,100,100,100,101]);
 for (const course of [...GCP_COURSES, AWS_COURSES[0]]) {
   const cards = (course.exam.startsWith('gcp-') ? GCP_CARDS : AWS_CARDS).filter(c => c.exam === course.exam);
-  assert.equal(cards.length, 100);
+  assert.equal(cards.length, course.rows.length);
+  if (newDomains[course.id]) {
+    assert.deepEqual(course.domains.map(d => cards.filter(c => c.domain === d.id).length), newDomains[course.id]);
+    assert(cards.every(c => c.distractors?.length === 3 && new Set([c.answer,...c.distractors].map(normalized)).size === 4));
+    assert.equal(new Set(cards.map(c => normalized(c.question))).size, 200);
+  }
   assert(cards.every(c => c.question && c.answer && c.explanation && c.url && c.checkedAt && !c.choices));
   assert(cards.every(c => course.domains.some(d => d.id === c.domain) && c.group === `${course.exam}-${c.domain}`));
   assert(course.domains.every(d => cards.some(c => c.domain === d.id)));
@@ -28,12 +38,12 @@ for (const course of [...GCP_COURSES, AWS_COURSES[0]]) {
 }
 assert.equal(quizStats({quizProgress:{}}).all.total,1050,'IPA問題数は変わらない');
 assert.equal(quizStats({quizProgress:{}}).aws.total,400);
-assert.equal(quizStats({quizProgress:{}}).gcp.total,500);
+assert.equal(quizStats({quizProgress:{}}).gcp.total,1100);
 
 const html = fs.readFileSync(path.join(__dirname,'public/index.html'),'utf8');
 for (const [pill, values] of [
   ['awsCoursePills',['aif','clf','saa','sap']],
-  ['gcpCoursePills',['gai','cdl','ace','adp','pca']]
+  ['gcpCoursePills',gcpIds]
 ]) {
   const area = new RegExp(`id="${pill}">([\\s\\S]*?)<\\/div>`).exec(html)?.[1];
   assert(area, pill);
@@ -54,8 +64,8 @@ assert(/id="catPills">[\s\S]*?data-val="gcp"/.test(html));
   };
   try {
     const content = (await call('/api/content')).data;
-    assert.deepEqual(content.gcp.courses.map(c => c.id),['gai','cdl','ace','adp','pca']);
-    assert.equal(content.gcp.stats.total,500);
+    assert.deepEqual(content.gcp.courses.map(c => c.id),gcpIds);
+    assert.equal(content.gcp.stats.total,1100);
     assert.equal(content.aws.stats.total,400);
     assert.equal(content.quiz.stats.all.total,1050);
     for (const exam of ['aws-aif',...GCP_COURSES.map(c => c.exam)]) {
@@ -64,6 +74,17 @@ assert(/id="catPills">[\s\S]*?data-val="gcp"/.test(html));
       assert(deck.every(c => c.exam === exam && c.question && c.answer && c.explanation));
       const choices = (await call(`/api/quiz/deck?exam=${exam}&count=5&format=choice`)).data.cards;
       assert(choices.every(c => c.choices.length === 4 && new Set(c.choices).size === 4 && c.choices.includes(c.answer)));
+    }
+    for (const [id, counts] of Object.entries(newDomains)) {
+      const exam = 'gcp-' + id;
+      const course = content.gcp.courses.find(c => c.id === id);
+      assert.deepEqual(course.fields.map(f => f.total), counts);
+      const {data} = await call('/api/quest/recommend',{minutes:20,category:'gcp',gcpCourse:id,goal:'balance'});
+      assert(data.allCandidates.length > 0 && data.allCandidates.every(c => c.quiz?.exam === exam));
+      const recall = (await call(`/api/quiz/deck?exam=${exam}&count=100&format=self`)).data.cards;
+      assert.equal(recall.length, 100);
+      assert.equal(new Set(recall.map(c => c.id)).size, 100);
+      assert(recall.every(c => c.exam === exam && !c.choices));
     }
     assert(new Set((await call('/api/quiz/deck?exam=gcp&count=30')).data.cards.map(c => c.exam)).size > 1);
     const card = (await call('/api/quiz/deck?exam=gcp-gai&count=1')).data.cards[0];
@@ -90,7 +111,6 @@ assert(/id="catPills">[\s\S]*?data-val="gcp"/.test(html));
     const adpCards = GCP_CARDS.filter(c => c.exam === 'gcp-adp');
     assert(adpCards.slice(0,20).every(c => !c.distractors));
     assert(adpCards.slice(20).every(c => c.distractors?.length === 3 && new Set([c.answer,...c.distractors]).size === 4));
-    const normalized = s => s.normalize('NFKC').replace(/[\s\p{P}]/gu, '');
     assert.equal(new Set(adpCards.map(c => normalized(c.question))).size,100);
     for (const count of [100,20]) {
       const deck = (await call(`/api/quiz/deck?exam=gcp-adp&count=${count}&mode=practice&format=choice`)).data.cards;

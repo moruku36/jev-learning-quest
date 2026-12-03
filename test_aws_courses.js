@@ -101,7 +101,7 @@ const sapSource = fs.readFileSync(path.join(__dirname, 'lib/content/aws/sap-c02.
 assert(!/トレードオフを(問う|答える)/.test(sapSource));
 
 // 旧IPA問題IDと衝突しない
-assert.equal(QUIZ_CARDS.filter(c => ['ipa', 'aws', 'gcp'].includes(c.family)).length, 1050 + 400 + 500);
+assert.equal(QUIZ_CARDS.filter(c => ['ipa', 'aws', 'gcp'].includes(c.family)).length, 1050 + 400 + 1100);
 assert.equal(QUIZ_CARD_MAP.size, QUIZ_CARDS.length);
 assert(AWS_CARDS.every(c => !/^(sc|ap)-/.test(c.id)));
 
