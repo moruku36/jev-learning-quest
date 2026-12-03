@@ -269,7 +269,17 @@ const {QUIZ_CARDS}=require('./lib/content');
       await page.locator('#gcpCourseGroup').waitFor({state:'visible'});
       assert.equal(await page.locator('#awsCourseGroup').isVisible(),false);
       assert.deepEqual(await page.locator('#gcpCoursePills .pill').allTextContents(),
-        ['すべて','基礎AI Gen AI Leader','基礎 Digital Leader','管理・中級 Cloud Engineer','データ・中級 Data Practitioner','設計・上級 Cloud Architect']);
+        ['すべて','基礎AI Gen AI Leader','基礎 Digital Leader','管理・中級 Cloud Engineer','データ・中級 Data Practitioner','設計・上級 Cloud Architect','Professional Cloud Security Engineer','Professional Security Operations Engineer','Professional Machine Learning Engineer']);
+      for (const course of ['pcse','psoe','pmle']) {
+        await page.locator(`#gcpCoursePills [data-val="${course}"]`).click();
+        await page.waitForFunction(exam=>STATE.currentQuest?.quiz?.exam===exam,'gcp-'+course);
+        await page.locator('#btnStartHero').click();
+        await page.waitForFunction(exam=>STATE.quiz?.cards.length>0 && STATE.quiz.cards.every(c=>c.exam===exam),'gcp-'+course);
+        await page.locator('#btnQuizReveal').click();
+        assert.equal(await page.locator('#quizAnswerBox').isVisible(),true);
+        await page.locator('#btnQuizQuit').click();
+        await page.waitForFunction(()=>STATE.quiz===null);
+      }
       await page.locator('#gcpCoursePills').getByRole('button',{name:'データ・中級 Data Practitioner',exact:true}).click();
       await page.waitForFunction(()=>STATE.currentQuest?.category==='gcp' && STATE.currentQuest?.quiz?.exam==='gcp-adp');
       await page.locator('#gcpCoursePills [data-val="gai"]').click();
@@ -300,6 +310,12 @@ const {QUIZ_CARDS}=require('./lib/content');
       await page.locator('#gcpCourseGrid .aws-course').first().waitFor();
       assert.equal(await page.locator('#gcpCourseGrid .aws-course').count(),1);
       await page.locator('#gcpLibraryCourse').selectOption({label:'Associate Data Practitioner · データ・中級'});
+      for (const id of ['pcse','psoe','pmle']) {
+        await page.locator('#gcpLibraryCourse').selectOption(id);
+        assert.match(await page.locator(`#gcpCourseGrid [data-course="${id}"] .count-label`).textContent(),/0 \/ 200問/);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      }
+      await page.locator('#gcpLibraryCourse').selectOption('adp');
       const adpCourse = page.locator('#gcpCourseGrid [data-course="adp"]');
       assert.match(await adpCourse.locator('.count-label').textContent(),/1 \/ 100問/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No page-wide overflow on the GCP course card');

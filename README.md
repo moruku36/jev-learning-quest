@@ -27,7 +27,7 @@ Details, scope and validation: [memorization UI notes](docs/memorization-ui.md).
 | --- | --- |
 | Network Specialist (2021–2025 spring) | 275 morning questions marked automatically; 25 complete afternoon questions with per-subquestion answers and self-assessment. Original IPA text, choices and diagrams are shown as attributed scans. See [implementation and sources](docs/network-exam-learning.md) and [content QA](docs/nw-content-qa.md). |
 | Information Security Specialist | Morning I/II one-question-one-answer decks (original questions from past-exam themes) and afternoon / Subject B links to the official IPA PDFs, with keyword matching and optional Claude feedback. |
-| AWS and GCP | Original Japanese flashcards grounded in official exam guides: AWS AI Practitioner (35), CLF-C02 (39), SAA-C03 (34), SAP-C02 (30); GCP Generative AI Leader, Cloud Digital Leader, Associate Cloud Engineer and Professional Cloud Architect (30 each). Each card has domain, explanation, source URL and check date. Not official exam questions. See [certification courses](docs/cloud-courses.md) and [AWS courses](docs/aws-courses.md). |
+| AWS and GCP | Japanese flashcards grounded in public exam guides. The GCP picker includes 200 each for Professional Cloud Security Engineer, Professional Security Operations Engineer, and Professional Machine Learning Engineer. Each card includes an explanation and a source link. These are not official exam questions. See [certification courses](docs/cloud-courses.md). |
 
 Explanations missing from the source materials are labelled as unavailable; answers are never guessed. AP/SC practice choices are generated from other cards' answers, not IPA's original choices.
 
