@@ -31,7 +31,9 @@ const STATE = {
   libraryPromise: null,
   jevChecked: false,
   badgeAt: 0,
-  reviewLoadedAt: 0
+  reviewLoadedAt: 0,
+  historyData: null,
+  historyAt: 0
 };
 
 // 旧分野（AI・クラウド・セキュリティ）は、学習履歴などのデータには残すが画面・おすすめ・集計には出さない。
@@ -123,7 +125,7 @@ async function startApp() {
   STATE.offline = false;
   updateOfflineUi();
   // ヒーロー（今日のクエスト）を最優先し、独立した取得は並列に行う
-  await Promise.all([checkJevStatus(), loadRecommendedQuest(), updateReviewBadge()]);
+  await Promise.all([checkJevStatus(), loadRecommendedQuest(), updateReviewBadge(), loadActivityGrass()]);
   // オフラインで解いた結果を送り、次のオフラインに備えて問題を取っておく
   await flushPendingQuizResults();
   // 教材一覧（大きな /api/content）はヒーロー表示後に裏で温める。タブを開けば即表示できる
@@ -799,6 +801,7 @@ async function handleCompleteQuest() {
     renderCompletion(data);
     invalidateLibrary();
     updateReviewBadge({ force: true });
+    loadActivityGrass({ force: true });
   } catch (err) {
     showToast('保存中に通信エラーが発生しました', 'error');
   } finally {
@@ -1104,11 +1107,19 @@ function renderHistoryList(history) {
   }).join('');
 }
 
+async function fetchHistory({ force = false } = {}) {
+  if (!force && STATE.historyData && Date.now() - STATE.historyAt < 30000) return STATE.historyData;
+  const data = await api('/api/history');
+  STATE.historyData = data;
+  STATE.historyAt = Date.now();
+  return data;
+}
+
 async function updateReviewBadge({ force = false } = {}) {
   // 直近に取得済みなら再取得しない（タブ切替ごとの /api/history を避ける）
   if (!force && STATE.badgeAt && Date.now() - STATE.badgeAt < 30000) return;
   try {
-    const data = await api('/api/history');
+    const data = await fetchHistory({ force });
     STATE.badgeAt = Date.now();
     // 一問一答は「前回間違えて復習期限が来た問題」だけをバッジに数える
     const quizWrongDue = (data.quizStats ? data.quizStats.wrongDue : 0) + (data.awsStats ? data.awsStats.wrongDue : 0) + (data.gcpStats ? data.gcpStats.wrongDue : 0) + (data.claudeStats?.wrongDue || 0);
@@ -1117,6 +1128,78 @@ async function updateReviewBadge({ force = false } = {}) {
     badge.textContent = pendingCount;
     badge.hidden = pendingCount === 0;
   } catch (e) { /* バッジ更新失敗は無視 */ }
+}
+
+// --- 学習の草（GitHub風ヒートマップ） ---
+function localDateKey(date) {
+  const pad = n => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function solvedCountOf(historyEntry) {
+  if (historyEntry.kind === 'quiz') return Math.max(1, historyEntry.quizResult?.total || 1);
+  if (Array.isArray(historyEntry.nwAnswers) && historyEntry.nwAnswers.length) return historyEntry.nwAnswers.length;
+  return 1;
+}
+
+function grassLevel(count) {
+  if (!count) return 0;
+  if (count === 1) return 1;
+  if (count <= 5) return 2;
+  if (count <= 10) return 3;
+  if (count <= 20) return 4;
+  return 5;
+}
+
+async function loadActivityGrass({ force = false } = {}) {
+  const host = document.getElementById('activityGrass');
+  if (!host || STATE.offline) return;
+  try {
+    const data = await fetchHistory({ force });
+    renderActivityGrass(host, data.history || []);
+  } catch (e) { /* 草の取得失敗は学習の邪魔をしない */ }
+}
+
+function renderActivityGrass(host, history) {
+  const counts = new Map();
+  for (const h of history) {
+    if (!h.completedAt || isArchivedCategory(h.category)) continue;
+    const date = new Date(h.completedAt);
+    if (Number.isNaN(date.getTime())) continue;
+    const key = localDateKey(date);
+    counts.set(key, (counts.get(key) || 0) + solvedCountOf(h));
+  }
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const start = new Date(today);
+  start.setDate(start.getDate() - today.getDay() - 51 * 7); // 直近52週・日曜始まり
+
+  let totalQuestions = 0;
+  let activeDays = 0;
+  let prevMonth = null;
+  const weeks = [];
+  for (let w = 0; w < 52; w++) {
+    const weekStart = new Date(start);
+    weekStart.setDate(start.getDate() + w * 7);
+    const month = weekStart.getMonth();
+    const isMonthStart = prevMonth !== null && month !== prevMonth;
+    prevMonth = month;
+    const cells = [];
+    for (let d = 0; d < 7; d++) {
+      const date = new Date(weekStart);
+      date.setDate(weekStart.getDate() + d);
+      const future = date > today;
+      const count = future ? 0 : counts.get(localDateKey(date)) || 0;
+      if (!future && count > 0) { totalQuestions += count; activeDays++; }
+      cells.push(`<span class="grass-cell lv${grassLevel(count)}${future ? ' future' : ''}" title="${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日: ${count}問"></span>`);
+    }
+    weeks.push(`<div class="grass-week${isMonthStart ? ' month-start' : ''}"><span class="grass-month">${month + 1}月</span>${cells.join('')}</div>`);
+  }
+  host.innerHTML = weeks.join('');
+  const todayCount = counts.get(localDateKey(today)) || 0;
+  document.getElementById('activitySummary').textContent =
+    `直近1年で ${totalQuestions}問・${activeDays}日学習（今日 ${todayCount}問）`;
 }
 
 async function loadItemList() {
@@ -1656,6 +1739,7 @@ async function finishQuiz() {
     renderQuizCompletion(data,quiz);
     invalidateLibrary();
     updateReviewBadge({ force: true });
+    loadActivityGrass({ force: true });
   } catch (err) {
     // 通信が切れていたら、あとで送る
     enterOfflineMode();
@@ -1813,6 +1897,9 @@ function invalidateLibrary() {
   STATE.libraryRendered = false;
   STATE.libraryPromise = null;
   STATE.reviewLoadedAt = 0;
+  STATE.historyData = null;
+  STATE.historyAt = 0;
+  STATE.badgeAt = 0;
 }
 
 async function loadLibrary({ force = false } = {}) {

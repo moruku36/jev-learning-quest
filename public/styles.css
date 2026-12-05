@@ -2322,3 +2322,19 @@ button:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px
   .library-details[open] { max-height:none; }
   #view-library [data-library-section="stats"], #view-library [data-library-section="reports"] { max-height:none; }
 }
+
+/* 学習の草（GitHub風ヒートマップ） */
+.activity-card { margin-top: 20px; }
+.activity-scroll { overflow-x: auto; padding-bottom: 6px; }
+.grass { display: flex; gap: 3px; min-width: 640px; }
+.grass-week { display: flex; flex-direction: column; gap: 3px; }
+.grass-week.month-start { margin-left: 8px; padding-left: 8px; border-left: 1px solid var(--border); }
+.grass-month { font-size: 10px; line-height: 14px; height: 14px; color: var(--text-muted); white-space: nowrap; overflow: visible; }
+.grass-cell { width: 11px; height: 11px; border-radius: 2px; background: #161e2e; border: 1px solid #1e293b; display: inline-block; flex-shrink: 0; }
+.grass-cell.lv1 { background: #1e3a8a; border-color: #1e3a8a; }
+.grass-cell.lv2 { background: #1d4ed8; border-color: #1d4ed8; }
+.grass-cell.lv3 { background: #2563eb; border-color: #2563eb; }
+.grass-cell.lv4 { background: #3b82f6; border-color: #3b82f6; }
+.grass-cell.lv5 { background: #38bdf8; border-color: #38bdf8; }
+.grass-cell.future { visibility: hidden; }
+.grass-legend { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 11px; color: var(--text-muted); }
