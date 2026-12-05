@@ -1,243 +1,120 @@
 # Jev Learning Quest
 
-[English](README.md) | [日本語](README.ja.md)
+[English](README.md) | 日本語
 
-使える時間と気分から判断AI **Jev** が学習課題を1つ選び、理解度と復習の要否を判定するWebアプリです。ネットワークスペシャリスト・情報処理安全確保支援士の試験対策と、AWS・GCPの資格別学習（各 基礎AI・基礎・中級・上級）を、短い時間でも迷わず続けられるように作っています。旧分野のAI・クラウド・セキュリティの読み物は、データを残したまま画面・おすすめ・集計から外しました（[AWSコースと旧分野の整理](docs/aws-courses.md)）。
+使える時間と分野から、判断AI **Jev** が「今日やる1つ」を選び、理解度と復習の要否を判定する学習Webアプリです。
 
 **本番サイト:** https://todays-learning-quest.vercel.app/
 
-**目次:** [構成図](#構成図) · [セキュリティ設計](#セキュリティ設計) · [クラウド版のデプロイ手順](#クラウド版のデプロイ手順) · [ローカル版の使い方](#ローカル版の使い方) · [使い方](#使い方) · [環境変数](#環境変数) · [ディレクトリ構成](#ディレクトリ構成) · [開発・テスト](#開発テスト) · [注意事項](#注意事項) · [関連ドキュメント](#関連ドキュメント)
+## 収録内容
 
-```
-使える時間と気分を選ぶ → Jev がクエストを1つ提案 → 解いて自己採点 → Jev が理解度と復習の要否を判定
-```
-
-実行方法は2つあります。
-
-| | クラウド版（どこからでも利用） | ローカル版（このPCだけで利用） |
-| :--- | :--- | :--- |
-| 動かす場所 | Vercel + Supabase | 自分のPC (`npm start`) |
-| ログイン | GitHub ログイン + 許可リスト | なし（`127.0.0.1` のみで待ち受け） |
-| データの保存先 | Supabase Postgres（ユーザーごとに分離） | `data/store.json` |
-| Jev APIキー | Vercel の環境変数 `JEV_API_KEY` | 設定画面から保存 or 環境変数 |
-
----
-
-## 構成図
-
-ブラウザは Vercel の静的配信と `/api/*`（Vercel Function）、Supabase Auth とやり取りします。Function は本人のトークンで Postgres（RLS）に読み書きし、Jev API・Claude API はサーバー内からだけ呼びます。
-
-![システム構成（クラウド版）](docs/diagrams/system-architecture.svg)
-
-図の一覧（システム構成・コード構成・ログイン〜クエスト提案・一問一答の学習フロー・学習分野の範囲・テストとデプロイ）は [docs/architecture.md](docs/architecture.md) にあります。図の元データは `docs/diagrams/*.mmd`（Mermaid）で、[Pele](https://pele.run) で SVG にします。
-
----
-
-## セキュリティ設計
-
-| 脅威 | 対策 |
+| 分野 | 内容 |
 | :--- | :--- |
-| 他人がアプリを使う・データを見る | GitHub ログイン必須。**許可リスト (`allowed_users`) に載ったメールアドレスだけ**が利用可能。API とデータベースの両方でチェック |
-| 他のユーザーのデータを読み書きする | Postgres の **行レベルセキュリティ (RLS)** で「本人かつ許可済み」の行だけに制限。サーバーは **service_role キーを使わず**、利用者本人のトークンで DB にアクセスするため、サーバーのバグがあっても他人の行には届かない |
-| Jev APIキーの漏えい | キーは **Vercel の環境変数（Sensitive）だけ**に置き、ブラウザ・DB・ログ・バックアップには出さない。クラウド版では画面からのキー変更や、任意のキーでの外部呼び出しはできない |
-| 設定ミスで無防備に公開される | Vercel 上で Supabase の設定が足りない場合、ログインなしで動くのではなく **全 API を 503 で拒否**（fail closed） |
-| XSS / 改ざんされたスクリプト | 厳格な **Content-Security-Policy**、表示時の HTML エスケープ、外部ライブラリは **バージョン固定 + SRI（ハッシュ検証）** で読み込み。`javascript:` などの危険な URL は保存しない |
-| クリックジャッキング・通信の盗聴 | `X-Frame-Options: DENY` / `frame-ancestors 'none'`、HSTS で HTTPS を強制 |
-| CSRF | 認証は Cookie ではなく `Authorization: Bearer` ヘッダー。POST は `application/json` のみ受け付け、CORS は許可しない |
-| 大量リクエスト・高額請求 | Jev を呼ぶ API にユーザーごとのレート制限（30回/分）、Claude の添削はユーザーごとに20回/時、リクエストサイズ上限（2MB）、入力項目ごとの文字数上限 |
-| Claude APIキーの漏えい | `ANTHROPIC_API_KEY` は **Vercel の環境変数（Sensitive）だけ**に置き、サーバー内でのみ使う。ブラウザには「添削が使えるかどうか」だけを返す |
-| 外部サイトへの不正なリクエスト（SSRF） | 外部サイトの取得（旧「AI の新着」）は画面・APIから外した。利用者が URL を指定して取得させる口はない |
-| オフライン用キャッシュからの情報漏えい | Service Worker は画面のファイルだけをキャッシュし、`/api/*` はキャッシュしない。端末に保存するのは公開教材の一問一答と、送信待ちの採点結果（問題 ID と正誤）だけ |
-| 内部情報の漏えい | 500 エラーの詳細はクライアントに返さない。`.vercelignore` でローカルの `data/` をアップロードしない |
+| ネットワークスペシャリスト（NW） | 2021〜2025年春期の計300問題単位（午前275問は自動採点、午後25問は設問別に自己採点）。IPA原本を画像で表示 |
+| 情報処理安全確保支援士（支援士） | 午前I・IIの一問一答 1,050問（応用情報800問＋支援士250問）と、午後・科目Bの記述式45問（IPA公式PDFへのリンク） |
+| 基本情報技術者（FE） | 練習問題 200問 |
+| AWS | AIF-C01 / CLF-C02 / SAA-C03 / SAP-C02、各100問 |
+| GCP | 基礎AI・基礎・中級など5コース各100問、上級3コース（Security Engineer / Security Operations / ML Engineer）各200問 |
+| Claude | CCDV-F 練習問題 100問 |
+| G検定 | 練習問題 150問 |
 
----
+いずれも公式試験問題そのものではなく、公開資料・出題テーマをもとにしたオリジナル問題です（NWの過去問本体と支援士の記述式はIPA公式資料への案内・画像表示）。詳しくは [資格別コース](docs/cloud-courses.md) と [NW教材](docs/network-exam-learning.md) を参照してください。
 
-## クラウド版のデプロイ手順
+> 旧分野（AI・クラウド・セキュリティの読み物）は、データを残したまま画面・おすすめ・集計から外しています。
 
-所要時間: 20〜30分。Vercel と Supabase はどちらも無料プランで動きます。
+## 学習の流れ
 
-### 1. Supabase を準備する
+```
+分野と問題数を選ぶ → Jev が1つ提案 → 解いて自己採点 → Jev が理解度と復習の要否を判定
+```
 
-1. [Supabase](https://supabase.com/) で新しいプロジェクトを作る
-2. **SQL Editor** で [`supabase/schema.sql`](supabase/schema.sql) の内容を貼り付けて実行する
-3. 同じ SQL Editor で、**自分の GitHub アカウントのメールアドレス**を許可リストに追加する
-   ```sql
-   insert into public.allowed_users (email) values ('you@example.com') on conflict do nothing;
-   ```
-   （メールアドレスは小文字で入力してください）
-4. **Project Settings → API** で次の2つを控える
-   - Project URL（例: `https://xxxx.supabase.co`）→ `SUPABASE_URL`
-   - Publishable key（旧 anon key）→ `SUPABASE_ANON_KEY`
-   - ⚠️ `service_role` / Secret key は**使いません**。どこにも貼らないでください
+- **まず思い出す。** 答えは「答えを見る」まで隠れ、見ただけでは正解になりません。
+- **間隔反復で復習。** 間違えた問題は翌日、正解した問題は間をあけて再出題されます。分野ごとの正答率から弱点も出します。
+- **中断しても安全。** 未保存の答案はオフライン時も保持され、オンライン復帰時に自動で送られます（オフラインで解けるのはIPAの一問一答のみ。クラウド資格の問題はオンライン必須）。
+- **Jev の判断は3つだけ。** 候補から1つ選ぶ Choice、理解度の Score、復習要否の Noul。文章は生成しません。キー未設定でもルール選定で全機能を使えます。
 
-### 2. GitHub ログインを有効にする
+画面の仕様は [暗記UIのメモ](docs/memorization-ui.md) にあります。
 
-1. GitHub の **Settings → Developer settings → OAuth Apps → New OAuth App** で作成
-   - Homepage URL: デプロイ後の URL（あとで変更可。仮に `https://example.com` でも可）
-   - Authorization callback URL: `https://<Supabase のプロジェクト>.supabase.co/auth/v1/callback`
-2. 表示された Client ID と Client Secret を、Supabase の **Authentication → Sign In / Providers → GitHub** に貼り付けて有効化
-3. 同じ画面で **Email** プロバイダーは無効にしておく（GitHub ログインだけにする）
+## 実行方法
 
-### 3. Vercel にデプロイする
+|  | クラウド版 | ローカル版 |
+| :--- | :--- | :--- |
+| 動かす場所 | Vercel + Supabase | 自分のPC（`npm start`） |
+| ログイン | GitHub ログイン＋許可リスト | なし（`127.0.0.1` のみ） |
+| 保存先 | Supabase Postgres（ユーザー別・RLS） | `data/store.json` |
+| Jev APIキー | Vercel の環境変数 `JEV_API_KEY` | 設定画面で保存、または環境変数 |
 
-1. [Vercel](https://vercel.com/new) でこのリポジトリをインポートする（Framework Preset は **Other**、ビルド設定はそのままで OK）
-2. **Environment Variables** に次を登録する
+### ローカルで動かす
 
-   | 名前 | 値 | 備考 |
-   | :--- | :--- | :--- |
-   | `SUPABASE_URL` | Supabase の Project URL | |
-   | `SUPABASE_ANON_KEY` | Supabase の Publishable key | ブラウザにも渡る公開用のキー |
-   | `JEV_API_KEY` | Jev の APIキー | **Sensitive を有効に**する |
-   | `ANTHROPIC_API_KEY` | Claude の APIキー（任意） | 記述答案の添削に使う。**Sensitive を有効に**する。未設定なら添削ボタンが無効になるだけ |
-
-3. Deploy する（`package.json` の依存関係は Vercel が自動でインストールします）
-
-### 4. ログイン後の戻り先を登録する
-
-1. Supabase の **Authentication → URL Configuration** を開く
-2. **Site URL** と **Redirect URLs** に、Vercel の URL（例: `https://jev-learning-quest.vercel.app`）を登録する
-3. GitHub OAuth App の Homepage URL も同じ URL に更新する
-
-### 5. 動作確認
-
-1. Vercel の URL を開き「GitHub でログイン」
-2. ログイン後、右上が「Jev 有効」になっていれば完了
-3. 設定タブの「接続テスト」で Jev への接続を確認できます
-
-許可リストに載っていないアカウントでログインすると「利用を許可されていません」と表示され、データには一切アクセスできません。
-
-### ローカルのデータをクラウドへ移す
-
-ローカル版の「設定 → バックアップをダウンロード」で保存した JSON を、クラウド版の「設定 → バックアップから復元」で読み込みます。
-
----
-
-## ローカル版の使い方
-
-Node.js v18 以上（v22 推奨）があれば、`npm install` なしで起動できます。
-Claude による記述答案の添削を使う場合だけ、`npm install` をしてから環境変数 `ANTHROPIC_API_KEY` を設定して起動してください。
+Node.js 22 推奨です。通常は `npm install` なしで起動できます。
 
 ```bash
 npm start
+# http://localhost:3000 を開く
 ```
 
-ブラウザで **http://localhost:3000** を開き、設定タブで Jev の APIキーを貼り付けて「保存して接続テスト」を押します。
+設定タブで Jev の APIキーを貼ると Jev 選定になり、未設定のままならルール選定で動きます。
 
-- 無効なキー（認証エラー）は保存されません
-- キーは `data/config.json`（`.gitignore` 済み、権限 0600）に保存され、画面にはマスク表示のみ
-- **キーを入れなくても、アプリ内ルールで全機能を使えます**
+### クラウド版をデプロイする（20〜30分）
 
----
+1. **Supabase**: プロジェクトを作り、SQL Editor で [supabase/schema.sql](supabase/schema.sql) を実行し、自分のメールアドレスを `allowed_users` に追加する。Project URL と Publishable key を控える（`service_role` キーは使わない）。
+2. **GitHub ログイン**: GitHub で OAuth App を作り（コールバックは `https://<Supabase>.supabase.co/auth/v1/callback`）、Supabase の GitHub プロバイダーに Client ID / Secret を登録して有効化する。
+3. **Vercel**: このリポジトリをインポートし（Framework Preset は Other）、下表の環境変数を登録して Deploy する。
+4. **戻り先の登録**: Supabase の URL Configuration と GitHub OAuth App の Homepage URL に、Vercel の URL を登録する。
+5. **確認**: Vercel の URL で GitHub ログインし、右上が「Jev 有効」になれば完了。許可リスト外のアカウントは利用できません。
 
-## 使い方
-
-- **今日のクエスト**: 使える時間（10〜60分）・分野・今日の気分を選ぶと、Jev がクエストを1つ提案します。選定に使った条件（復習待ち・弱点・時間・選択分野）も表示します。「ほかの候補を見る」から変更もできます
-- **教材**: アプリに同梱した教材を、試験・回・分野・問題数を選んで直接始められます
-  - **一問一答（過去問5年分）**: 応用情報 午前（＝支援士の午前I）800問と支援士 午前II 250問。令和3年春期〜令和7年秋期の各問題の出題テーマから作ったオリジナル問題で、答えの下に元の過去問と解説（[応用情報技術者試験ドットコム](https://www.ap-siken.com/apkakomon.php) / [情報処理安全確保支援士試験ドットコム](https://www.sc-siken.com/sckakomon.php)）へのリンクがあります。間違えた問題は翌日、覚えた問題は3日後・7日後…と間隔をあけて再出題します
-    - **形式**: 自己採点（Space で答え、Y / N で採点）と、選択肢つき（選択肢は読み取り専用のヒント。タップしても採点せず、答えを見てから自己判定します。選択肢は同じ分野の別の問題の答えから作る）。解答前の自信度と、誤答理由（任意）も記録します。自信のない正解は3日以内に再確認します
-    - **分野別の正答率**: IPA の出題範囲の中分類（ネットワーク、データベース、セキュリティなど18分野）ごとに正答率を集計。5回以上解いて正答率7割未満の分野を「弱点」とし、弱点分野だけの集中演習ができます。弱点分野は Jev にも伝わり、今日のクエストで優先されます
-    - **「この問題おかしい？」**: 答えの下のボタンから報告できます。報告は教材タブにたまり、「まとめてコピー」で Issue や修正依頼に貼れる形になります
-  - **支援士 午後・科目B（記述式）**: 令和3年春期〜令和7年秋期の45問。問題冊子と解答例は IPA 公式サイトの PDF へリンクするので、登録なしで演習できます
-    - **キーワード照合**: 解答例のキーワードを入れると、答案に含まれているかを照合します（全角・半角の違いは吸収）。自分で登録する過去問にも採点キーワードを設定できます
-    - **Claude による添削**: `ANTHROPIC_API_KEY` を設定すると、完了画面の「Claude に添削してもらう」で、総合評価・良い点・改善点・書き方の例を返します（モデルは `claude-opus-5`。安全性の理由で断られた場合はサーバー側で推奨モデルに切り替えて再実行）
-  - **AWS・GCP 資格別一問一答**: AWSは基礎AI 35問・基礎39問・中級34問・上級30問、GCPは基礎AI・基礎・管理中級・設計上級を各30問収録。公式の公開試験ガイドに沿ったオリジナル問題で、公式問題ではありません。「答えを見る→覚えていた／覚えていない」の自己判定で記録し、復習・弱点・進捗をコース別に集計します。**クラウド資格の問題はオンライン接続が必要です。** 現行資格名、範囲、根拠は [資格別一問一答](docs/cloud-courses.md) と [docs/aws-courses.md](docs/aws-courses.md) を参照してください
-  - **2026年度の試験準備**: 2026-09-26時点のIPA公式情報に基づき、支援士試験のCBT申込期間・実施期間と、2027年度の新試験制度サンプル問題を案内します
-- **スマホ・オフライン**: ホーム画面に追加してアプリのように使えます（PWA）。オンラインのときに一問一答（IPA）を最大60問端末に保存しておき、電波がないときはそれを解けます（AWS・GCPの問題は対象外）。結果は次にオンラインになったとき自動で保存されます
-- **復習**: できなかった問題は数日後に再挑戦クエストとして出題されます。正解すると「克服済み」になりリストから消えます。一問一答で復習期限が来た問題もここから復習できます。進捗はネットワーク、応用情報、支援士午前、支援士記述、AWS・GCPの各コースに分けて表示します
-- **学ぶ / 試験問題 / 復習**: 登録画面を外し、学習と演習を中心にしています。既存教材・履歴と管理用APIは維持しています。
-- **ネットワークスペシャリスト**: 2021〜2025年春期の午前Ⅰ・午前Ⅱ・午後Ⅰ・午後Ⅱ、計300問題単位から選び、原本画像を画面内で拡大・縮小して読めます。午前はIPA公式正解で自動採点し、午後は設問別の答案・自己採点・復習を保存できます。[提供範囲とデータ保護設計](docs/network-exam-learning.md)を参照してください。
-- **設定**: Jev の接続状態、バックアップのダウンロード / 復元
-
-### Jev がやること
-
-Jev は文章を生成せず、次の **判断だけ** を行います。
-
-| 判断 | タイミング | 内容 |
-| :--- | :--- | :--- |
-| **Choice** | クエスト提案時 | 候補の中から今日のクエストを1つ選ぶ |
-| **Score** | 結果の保存時 | 答案とメモから理解度を4段階で判定 |
-| **Noul** | 結果の保存時 | 数日後に復習すべきかを判定（確率 0.5 以上で要復習） |
-
-画面上のバッジで判断した主体が分かります: 🧠 **Jev が選定** / 📋 **ルールで選定** / ⚠️ **Jev 接続失敗 → ルールで選定**
-
----
+ローカルの学習データは「設定 → バックアップ」で書き出し、クラウド版の「設定 → バックアップから復元」で移せます。
 
 ## 環境変数
 
 | 変数 | 既定値 | 説明 |
 | :--- | :--- | :--- |
-| `SUPABASE_URL` | なし | 設定するとクラウド版（ログイン + Supabase）で動く |
-| `SUPABASE_ANON_KEY` | なし | Supabase の Publishable key（公開用） |
-| `JEV_API_KEY` | なし | Jev APIキー。ローカル版では画面からの保存より優先 |
-| `ANTHROPIC_API_KEY` | なし | Claude の APIキー。設定すると記述答案の添削が使える（任意） |
+| `SUPABASE_URL` | なし | 設定するとクラウド版（ログイン＋Supabase）で動く |
+| `SUPABASE_ANON_KEY` | なし | Supabase の Publishable key（ブラウザにも渡る公開用キー） |
+| `JEV_API_KEY` | なし | Jev APIキー（Sensitive で登録。ローカルでは画面保存より優先） |
+| `ANTHROPIC_API_KEY` | なし | Claude APIキー（任意）。記述答案の添削に使う |
 | `PORT` | `3000` | ローカル版の待ち受けポート |
 | `HOST` | `127.0.0.1` | ローカル版の待ち受けアドレス |
 | `LQ_DATA_DIR` | `./data` | ローカル版のデータ保存先 |
 | `JEV_API_URL` | `https://api.typesafe.ai/v1/systemone` | Jev API のエンドポイント（テスト用） |
 
-## ディレクトリ構成
+## セキュリティの要点
 
-```
-.
-├── api/index.js           # Vercel Function（/api/* をすべて受ける）
-├── lib/
-│   ├── app.js             # API ルーティング・入力検証・レート制限
-│   ├── bootstrap.js       # 環境変数から local / cloud を判定
-│   ├── quest-engine.js    # Jev クライアントとルールによる選定
-│   ├── quiz.js            # 一問一答の出題・4択・分野別の正答率・間隔反復・報告
-│   ├── nw-grading.js      # ネットワークスペシャリスト午前の採点
-│   ├── review.js          # 記述答案のキーワード照合と Claude による添削
-│   ├── categories.js      # 分野の定義（有効: nw / sc / aws / gcp、旧分野: ai / cloud / security は非表示・データ保持）
-│   ├── feeds.js           # 旧「AI の新着」の取得部品（画面・APIには出していない）
-│   ├── content/
-│   │   ├── index.js       # 同梱教材の読み込み
-│   │   ├── quiz/*.json    # 一問一答 [番号, テーマ, 問題, 答え, 分野]（ap_07_aki.json = 応用情報 令和7年秋期 など）
-│   │   ├── fields.js      # 分野（小分類 → 中分類）の対応表
-│   │   ├── nw-exams.js, nw-content.json, nw-sources.json  # ネットワークスペシャリスト過去問（原本画像は public/nw-assets）
-│   │   ├── sc-written.js  # 支援士 午後/科目B の過去問リスト（IPA の PDF へのリンク）
-│   │   ├── aws/           # AWS コース別の一問一答（aif-c01.js / clf-c02.js / saa-c03.js / sap-c02.js）とコース・領域の定義（index.js）
-│   │   ├── gcp/           # GCP コース別の一問一答とコース・領域の定義
-│   │   └── ai-readings.js ほか  # 旧分野の読み物データと週次更新の部品（画面・おすすめには出さない）
-│   ├── security.js        # セキュリティヘッダー
-│   ├── storage-file.js    # ローカル保存 (data/*.json)
-│   ├── supabase.js        # 認証・許可リスト・Postgres 保存
-│   └── initial-data.js    # 学習データの初期状態（空）と、旧バージョンのサンプルの除去
-├── public/                # 画面（Vercel では CDN から配信）。sw.js / manifest.webmanifest / icon-*.png は PWA 用
-├── scripts/               # update-readings.js（旧分野データの更新。週次実行は停止、手動のみ）、nw-import/（NW 教材の取り込み）、render-diagrams.mjs（図の SVG 化）
-├── docs/                  # ドキュメント（一覧は docs/README.md）。図の元データは docs/diagrams/*.mmd
-├── .github/workflows/     # 自動テスト (test.yml) と旧分野データ更新 (update-content.yml、手動実行のみ)
-├── supabase/schema.sql    # テーブル・RLS ポリシー
-├── server.js              # ローカル実行用
-├── vercel.json            # ルーティングとセキュリティヘッダー
-└── test_*.js              # 自動テスト（npm test が7本を順に実行）
-```
+- 未許可アカウントの遮断は、GitHub ログイン＋許可リストと、Postgres の行レベルセキュリティ（RLS）の両方で実施。サーバーは `service_role` キーを使わず、本人のトークンでのみ DB に触ります。
+- APIキーは環境変数（Sensitive）だけに置き、ブラウザ・DB・ログ・バックアップに出しません。
+- Supabase の設定が足りない Vercel 環境では、全 API を 503 で拒否します（fail closed）。
+- 厳格な CSP、表示時の HTML エスケープ、外部スクリプトのバージョン固定＋SRI、HSTS、`Authorization: Bearer` 認証（Cookie・CORS なし）で守ります。
+- Jev は30回/分、Claude 添削は20回/時のレート制限があります。Service Worker は `/api/*` をキャッシュしません。
 
-## 開発・テスト
+全体像は次の構成図と [docs/architecture.md](docs/architecture.md) にあります。
+
+![システム構成](docs/diagrams/system-architecture.svg)
+
+## 開発
 
 ```bash
 npm run check   # 構文チェック
-npm test        # test_*.js 7本（Jev・Supabase・Claude・RSS はモック）
+npm test        # test_*.js 10本（Jev / Supabase / Claude / RSS はモック、本番データには触れない）
 ```
 
-モックの Jev API・Supabase・Claude API・RSS を使って、ローカル版とクラウド版の両方を自動検証します（実データや本物の API、外部サイトには触れません）。PR を作ると GitHub Actions でも自動で実行されます。
+ビルドや lint はありません。CI（`.github/workflows/test.yml`）が PR と `main` への push で check と test を実行し、Playwright による実画面テスト（`test_learning_ui.js`）も別ジョブで回します。
 
-- ローカル版: 素材登録、クエスト推薦、再挑戦と克服済み、一問一答の出題・採点・復習・4択・弱点分野・報告、午後/科目B の演習とキーワード照合、AWS コース別の出題・自己判定・復習・弱点・進捗、旧分野の非表示とデータ保持、PWA のファイル、APIキーの保存・マスク・削除、Jev の応答形式
-- Claude 添削: モデル・フォールバック設定・送信内容（`@anthropic-ai/sdk` がインストールされている環境でのみ実行。CI では `npm install` 後に実行）
-- クラウド版: 未ログイン / 偽トークン → 401、許可リスト外 → 403、本人の行への保存、Jev キーをブラウザに渡さないこと、画面からキーを変更できないこと
-- 設定不足の Vercel 環境で全 API が 503 になること
-- セキュリティヘッダーがローカルと `vercel.json` で一致していること
+| ディレクトリ | 役割 |
+| :--- | :--- |
+| [api/](api) | Vercel Function の入り口（`/api/*`） |
+| [lib/](lib) | API・クエスト選定・一問一答・保存・セキュリティ。同梱教材は [lib/content/](lib/content) |
+| [public/](public) | 画面、PWA、NW の原本画像 |
+| [supabase/](supabase) | テーブルと RLS ポリシー |
+| [docs/](docs) | ドキュメントと図の元データ（[一覧](docs/README.md)） |
+| [scripts/](scripts) | NW 取り込み、図の描画、旧分野データの手動更新 |
 
 ## 注意事項
 
-- 応用情報・支援士の一問一答は出題テーマをもとにした独自の問題で、元の問題本文・解説はリンク先で確認してください。支援士の午後/科目B は IPA 公式PDFへのリンクです。NWはIPA原本を画像化して同梱しています。未収録の解説は「未収録」と表示し、推測で補いません。通常の四択は他カードの答えから作る練習選択肢で、IPA公式選択肢ではありません
-- 学習データは空の状態から始まります（以前のバージョンで入っていた【サンプル】のデータは、読み込み時に自動で取り除かれます）
-- Jev の確信度は内部の判断材料としてのみ使い、正解率としては表示しません
+- 未収録の解説は「未収録」と表示し、推測で補いません。一問一答の通常の選択肢は他カードの答えから作る練習用で、IPA の公式選択肢ではありません。
+- 学習データは空の状態から始まります（旧バージョンのサンプルデータは読み込み時に自動で除去）。
 
 ## 関連ドキュメント
 
-- [docs/README.md](docs/README.md): ドキュメント一覧
-- [docs/architecture.md](docs/architecture.md): 構成図・学習フロー
-- [docs/network-exam-learning.md](docs/network-exam-learning.md) / [docs/nw-content-qa.md](docs/nw-content-qa.md): ネットワークスペシャリスト過去問の提供範囲・データ保護・資料照合
-- [docs/memorization-ui.md](docs/memorization-ui.md): 暗記画面の改善範囲・検証・制限（[PR #13](https://github.com/moruku36/jev-learning-quest/pull/13) / [PR #15](https://github.com/moruku36/jev-learning-quest/pull/15)）
-- [docs/cloud-courses.md](docs/cloud-courses.md): AWS・GCP の資格別一問一答（現行資格・公式ガイド）
-- [docs/aws-courses.md](docs/aws-courses.md): AWSコースと旧分野の整理
+- [ドキュメント一覧](docs/README.md) — 目的別の入口
+- [構成図](docs/architecture.md) ／ [資格別コース](docs/cloud-courses.md) ／ [AWSコースと旧分野の整理](docs/aws-courses.md)
+- [暗記UIのメモ](docs/memorization-ui.md) ／ [NW過去問の提供範囲](docs/network-exam-learning.md) ／ [NW教材の資料照合](docs/nw-content-qa.md)
