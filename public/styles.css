@@ -117,6 +117,7 @@ body {
   font-family: inherit;
   font-size: 13.5px;
   font-weight: 700;
+  min-height: 40px;
   padding: 8px 14px;
   border-radius: 8px;
   cursor: pointer;
@@ -209,6 +210,7 @@ body {
   font-family: inherit;
   font-size: 13px;
   font-weight: 600;
+  min-height: 36px;
   padding: 6px 14px;
   border-radius: 20px;
   cursor: pointer;
@@ -984,8 +986,30 @@ textarea.simple-input:focus, input.simple-input:focus, select.simple-input:focus
   color: #c4b5fd;
 }
 
+.quest-hero-card {
+  min-height: 220px;
+}
+
 .quest-hero-card.loading {
-  opacity: 0.6;
+  opacity: 0.75;
+}
+
+.quest-hero-card.loading .quest-hero-title {
+  animation: hero-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes hero-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* 実行モード */

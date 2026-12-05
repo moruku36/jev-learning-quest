@@ -1,7 +1,7 @@
 {
   "name": "jev-learning-quest",
   "version": "1.6.0",
-  "description": "判断AI Jev が「今日やる1つ」を選ぶ学習Webアプリ「Jev 学習クエスト」（Vercel + Supabase / ローカル両対応）",
+  "description": "判断AI Jev が「今日やる1つ」を選ぶ、NW・支援士・基本情報・AWS・GCP・Claude・G検定の学習Webアプリ「Jev 学習クエスト」（Vercel + Supabase / ローカル両対応）",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

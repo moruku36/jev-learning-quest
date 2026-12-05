@@ -26,7 +26,12 @@ const STATE = {
   mistakeReason: '読み落とし',
   // 一問一答の実行状態
   quiz: null,
-  library: null
+  library: null,
+  libraryRendered: false,
+  libraryPromise: null,
+  jevChecked: false,
+  badgeAt: 0,
+  reviewLoadedAt: 0
 };
 
 // 旧分野（AI・クラウド・セキュリティ）は、学習履歴などのデータには残すが画面・おすすめ・集計には出さない。
@@ -107,18 +112,22 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (ready) await startApp();
 });
 
+function scheduleIdle(fn) {
+  if ('requestIdleCallback' in window) requestIdleCallback(() => fn(), { timeout: 2000 });
+  else setTimeout(fn, 300);
+}
+
 async function startApp() {
-  loadLibrary();
   setHidden('authScreen', true);
   setHidden('appShell', false);
   STATE.offline = false;
   updateOfflineUi();
-  await checkJevStatus();
-  await loadRecommendedQuest();
-  await updateReviewBadge();
+  // ヒーロー（今日のクエスト）を最優先し、独立した取得は並列に行う
+  await Promise.all([checkJevStatus(), loadRecommendedQuest(), updateReviewBadge()]);
   // オフラインで解いた結果を送り、次のオフラインに備えて問題を取っておく
   await flushPendingQuizResults();
-  refreshOfflineDeck();
+  // 教材一覧（大きな /api/content）はヒーロー表示後に裏で温める。タブを開けば即表示できる
+  scheduleIdle(() => { loadLibrary(); refreshOfflineDeck(); });
 }
 
 // --- 認証 (クラウド版のみ) ---
@@ -316,7 +325,10 @@ function initTabs() {
 function switchTab(tabName) {
   STATE.activeTab = tabName;
   document.querySelectorAll('.nav-tab').forEach(t => {
-    t.classList.toggle('active', t.getAttribute('data-tab') === tabName);
+    const active = t.getAttribute('data-tab') === tabName;
+    t.classList.toggle('active', active);
+    if (active) t.setAttribute?.('aria-current', 'page');
+    else t.removeAttribute?.('aria-current');
   });
   document.querySelectorAll('.view-panel').forEach(p => {
     p.classList.toggle('active', p.id === `view-${tabName}`);
@@ -330,9 +342,9 @@ function switchTab(tabName) {
     checkJevStatus();
   } else if (tabName === 'quest') {
     updateReviewBadge();
-    loadLibrary();
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // 切替の体感遅延を避けるため、スムーズスクロールではなく即時に戻す
+  window.scrollTo(0, 0);
 }
 
 // --- 2. 条件選択 (分野 / 問題数。旧APIの時間・目的は内部互換用) ---
@@ -401,6 +413,7 @@ async function loadRecommendedQuest() {
   const heroCard = document.getElementById('questHeroCard');
   titleEl.textContent = STATE.jev.jevConfigured ? 'Jev が今日のクエストを選んでいます...' : '今日のクエストを選んでいます...';
   heroCard.classList.add('loading');
+  heroCard.setAttribute?.('aria-busy', 'true');
   document.getElementById('btnStartHero').disabled = true;
 
   try {
@@ -427,6 +440,7 @@ async function loadRecommendedQuest() {
     titleEl.textContent = 'クエストの取得に失敗しました。サーバーが起動しているか確認してください。';
   } finally {
     heroCard.classList.remove('loading');
+    heroCard.removeAttribute?.('aria-busy');
     if (requestId === STATE.questRequestId) {
       document.getElementById('btnStartHero').disabled = !STATE.currentQuest;
       if (STATE.currentQuest) titleEl.textContent = STATE.currentQuest.title;
@@ -783,7 +797,8 @@ async function handleCompleteQuest() {
       return;
     }
     renderCompletion(data);
-    updateReviewBadge();
+    invalidateLibrary();
+    updateReviewBadge({ force: true });
   } catch (err) {
     showToast('保存中に通信エラーが発生しました', 'error');
   } finally {
@@ -942,9 +957,11 @@ async function loadReviewList() {
   container.innerHTML = '<p class="text-muted">読み込み中...</p>';
 
   try {
+    // 教材データはキャッシュ済みの一覧を再利用する（タブ切替ごとの大きな再取得を避ける）
     const [histData, itemData, contentData] = await Promise.all([
-      api('/api/history'), api('/api/registered-items'), api('/api/content').catch(() => null)
+      api('/api/history'), api('/api/registered-items'), loadLibrary().catch(() => null)
     ]);
+    STATE.reviewLoadedAt = Date.now();
     // サーバーも旧分野を除いて返すが、古い画面や想定外の応答でも旧分野が復習・集計に再出現しないようここでも除く
     const history = (histData.history || []).filter(h => !isArchivedCategory(h.category));
     const items = (itemData.items || []).filter(i => !isArchivedCategory(i.category));
@@ -1087,9 +1104,12 @@ function renderHistoryList(history) {
   }).join('');
 }
 
-async function updateReviewBadge() {
+async function updateReviewBadge({ force = false } = {}) {
+  // 直近に取得済みなら再取得しない（タブ切替ごとの /api/history を避ける）
+  if (!force && STATE.badgeAt && Date.now() - STATE.badgeAt < 30000) return;
   try {
     const data = await api('/api/history');
+    STATE.badgeAt = Date.now();
     // 一問一答は「前回間違えて復習期限が来た問題」だけをバッジに数える
     const quizWrongDue = (data.quizStats ? data.quizStats.wrongDue : 0) + (data.awsStats ? data.awsStats.wrongDue : 0) + (data.gcpStats ? data.gcpStats.wrongDue : 0) + (data.claudeStats?.wrongDue || 0);
     const pendingCount = (data.history || []).filter(h => !isArchivedCategory(h.category)).filter(isPendingReview).length + quizWrongDue;
@@ -1149,7 +1169,7 @@ function initSettings() {
     const data = await api('/api/settings/jev-key', { body: { apiKey: '' } });
     showToast(data.message || data.error || '削除しました', data.success ? 'info' : 'error');
     setHidden('jevTestResult', true);
-    await checkJevStatus();
+    await checkJevStatus({ force: true });
   });
 
   document.getElementById('btnExportJson').addEventListener('click', downloadBackup);
@@ -1164,8 +1184,9 @@ function initSettings() {
       const data = await api('/api/backup', { body: json });
       showToast(data.message || data.error, data.success ? 'success' : 'error');
       if (data.success) {
+        invalidateLibrary();
         loadRecommendedQuest();
-        updateReviewBadge();
+        updateReviewBadge({ force: true });
       }
     } catch (err) {
       showToast('JSONファイルを読み込めませんでした', 'error');
@@ -1197,7 +1218,7 @@ async function saveAndTestKey() {
     showToast(test.success ? 'Jev APIキーを保存しました' : 'キーを保存しました（接続は後で再確認してください）', test.success ? 'success' : 'warn');
     keyInput.value = '';
     keyInput.type = 'password';
-    await checkJevStatus();
+    await checkJevStatus({ force: true });
     if (test.success) loadRecommendedQuest();
   } finally {
     btn.disabled = false;
@@ -1633,7 +1654,8 @@ async function finishQuiz() {
     STATE.quiz = null;
     setHidden('quizRunCard', true);
     renderQuizCompletion(data,quiz);
-    updateReviewBadge();
+    invalidateLibrary();
+    updateReviewBadge({ force: true });
   } catch (err) {
     // 通信が切れていたら、あとで送る
     enterOfflineMode();
@@ -1786,14 +1808,25 @@ function initLibrary() {
   });
 }
 
-async function loadLibrary() {
+function invalidateLibrary() {
+  STATE.library = null;
+  STATE.libraryRendered = false;
+  STATE.libraryPromise = null;
+  STATE.reviewLoadedAt = 0;
+}
+
+async function loadLibrary({ force = false } = {}) {
   if (STATE.offline) {
     showToast('オフライン中は教材の一覧を読み込めません', 'warn');
-    return;
+    return STATE.library;
   }
+  if (!force && STATE.library && STATE.libraryRendered) return STATE.library;
+  if (!force && STATE.libraryPromise) return STATE.libraryPromise;
+  STATE.libraryPromise = (async () => {
   try {
-    const data = await api('/api/content');
-    if (!data.quiz) return;
+    // NW演習などが先にデータだけ取得済みの場合は、取得を省略して描画だけ行う
+    const data = (!force && STATE.library) ? STATE.library : await api('/api/content');
+    if (!data.quiz) return STATE.library;
     STATE.library = data;
 
     const sessionSelect = document.getElementById('libSession');
@@ -1836,9 +1869,16 @@ async function loadLibrary() {
     }
     applyBarWidths();
     loadItemList();
+    STATE.libraryRendered = true;
+    return STATE.library;
   } catch (e) {
-    showToast('教材を読み込めませんでした', 'error');
+    if (!STATE.library) showToast('教材を読み込めませんでした', 'error');
+    return STATE.library;
+  } finally {
+    STATE.libraryPromise = null;
   }
+  })();
+  return STATE.libraryPromise;
 }
 
 // CSP でインライン style 属性は使えないので、棒グラフの幅は DOM から設定する
@@ -1894,7 +1934,7 @@ function renderReports(reports) {
   list.querySelectorAll('button[data-report]').forEach(btn => {
     btn.addEventListener('click', async () => {
       await api('/api/quiz/reports/delete', { body: { reportId: btn.getAttribute('data-report') } });
-      loadLibrary();
+      loadLibrary({ force: true });
     });
   });
 }
@@ -2190,7 +2230,8 @@ async function flushPendingQuizResults() {
   const sent = pending.length - rest.length;
   if (sent > 0) {
     showToast(`オフラインで解いた一問一答の結果（${sent}回分）を保存しました`, 'success');
-    updateReviewBadge();
+    invalidateLibrary();
+    updateReviewBadge({ force: true });
   }
 }
 
@@ -2226,7 +2267,8 @@ function updateOfflineUi() {
   }
 }
 
-async function checkJevStatus() {
+async function checkJevStatus({ force = false } = {}) {
+  if (!force && STATE.jevChecked) return STATE.jev;
   const tag = document.getElementById('jevStatusTag');
   const chip = document.getElementById('jevChip');
   const chipText = document.getElementById('jevChipText');
@@ -2273,6 +2315,8 @@ async function checkJevStatus() {
 
     setHidden('setupBanner', data.jevConfigured || storageGet(SETUP_DISMISS_KEY) === '1');
     document.getElementById('appVersion').textContent = `${data.appName || 'Jev 学習クエスト'} v${data.version || ''}`;
+    STATE.jevChecked = true;
+    return data;
   } catch (e) {
     tag.textContent = '状態を取得できません';
     chipText.textContent = 'Jev 不明';

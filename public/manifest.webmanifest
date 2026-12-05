@@ -1,7 +1,7 @@
 {
   "name": "Jev 学習クエスト",
   "short_name": "Jev学習",
-  "description": "判断AI Jev が「今日やる1つ」を選ぶ、支援士試験対策と AI・セキュリティのキャッチアップ",
+  "description": "判断AI Jev が「今日やる1つ」を選ぶ、NW・支援士・基本情報・AWS・GCP・Claude・G検定の学習アプリ",
   "lang": "ja",
   "start_url": "/",
   "scope": "/",
