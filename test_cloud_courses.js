@@ -17,10 +17,10 @@ const newDomains = {
 const normalized = s => s.normalize('NFKC').replace(/[\s\p{P}]/gu, '');
 assert.deepEqual(AWS_COURSES.map(c => c.id), ['aif','clf','saa','sap']);
 assert.deepEqual(GCP_COURSES.map(c => c.id), gcpIds);
-assert.deepEqual(GCP_COURSES.map(c => c.rows.length), [100,100,100,100,100,200,200,200]);
-assert.equal(AWS_CARDS.filter(c => c.course === 'aif').length, 100);
-assert.equal(GCP_CARDS.length, 1100);
-assert.equal([...QUIZ_CARD_MAP.values()].filter(c => ['ipa', 'aws', 'gcp'].includes(c.family)).length, 2550);
+assert.deepEqual(GCP_COURSES.map(c => c.rows.length), [200,200,200,200,200,200,200,200]);
+assert.equal(AWS_CARDS.filter(c => c.course === 'aif').length, 200);
+assert.equal(GCP_CARDS.length, 1600);
+assert.equal([...QUIZ_CARD_MAP.values()].filter(c => ['ipa', 'aws', 'gcp'].includes(c.family)).length, 3450);
 assert.deepEqual(GCP_COURSES.map(c => c.domains.reduce((n,d) => n+d.weight,0)), [100,100,100,100,100,100,100,101]);
 for (const course of [...GCP_COURSES, AWS_COURSES[0]]) {
   const cards = (course.exam.startsWith('gcp-') ? GCP_CARDS : AWS_CARDS).filter(c => c.exam === course.exam);
@@ -38,8 +38,8 @@ for (const course of [...GCP_COURSES, AWS_COURSES[0]]) {
   assert(cards.every(c => c.sources.every(u => /^https:\/\/(services\.google\.com|cloud\.google\.com|docs\.cloud\.google\.com|ai\.google\.dev|docs\.aws\.amazon\.com|aws\.amazon\.com)\//.test(u))));
 }
 assert.equal(quizStats({quizProgress:{}}).all.total,1050,'IPA問題数は変わらない');
-assert.equal(quizStats({quizProgress:{}}).aws.total,400);
-assert.equal(quizStats({quizProgress:{}}).gcp.total,1100);
+assert.equal(quizStats({quizProgress:{}}).aws.total,800);
+assert.equal(quizStats({quizProgress:{}}).gcp.total,1600);
 
 const html = fs.readFileSync(path.join(__dirname,'public/index.html'),'utf8');
 for (const [pill, values] of [
@@ -66,8 +66,8 @@ assert(/id="catPills">[\s\S]*?data-val="gcp"/.test(html));
   try {
     const content = (await call('/api/content')).data;
     assert.deepEqual(content.gcp.courses.map(c => c.id),gcpIds);
-    assert.equal(content.gcp.stats.total,1100);
-    assert.equal(content.aws.stats.total,400);
+    assert.equal(content.gcp.stats.total,1600);
+    assert.equal(content.aws.stats.total,800);
     assert.equal(content.quiz.stats.all.total,1050);
     for (const exam of ['aws-aif',...GCP_COURSES.map(c => c.exam)]) {
       const deck = (await call(`/api/quiz/deck?exam=${exam}&count=10`)).data.cards;
@@ -112,7 +112,7 @@ assert(/id="catPills">[\s\S]*?data-val="gcp"/.test(html));
     for (const c of GCP_COURSES) {
       assert.ok(lanesEl.innerHTML.includes(`GCP ${c.examCode}（${c.level}）`), `learningLanes に GCP ${c.examCode} がある`);
     }
-    assert.match(lanesEl.innerHTML, /GCP Generative AI Leader（基礎AI）<\/div>\s*<div class="learning-lane-progress">1 \/ 100<\/div>/);
+    assert.match(lanesEl.innerHTML, /GCP Generative AI Leader（基礎AI）<\/div>\s*<div class="learning-lane-progress">1 \/ 200<\/div>/);
     const saved = await storage.load(null);
     assert.equal(saved.quizProgress[card.id].wrong,1);
     saved.quizProgress[card.id].due = '2020-01-01T00:00:00.000Z';
@@ -123,11 +123,11 @@ assert(/id="catPills">[\s\S]*?data-val="gcp"/.test(html));
     assert.equal((await call('/api/quest/recommend',{minutes:20,category:'gcp',gcpCourse:'gai',goal:'balance'})).data.allCandidates.every(c => c.category === 'gcp'),true);
     const adp = content.gcp.courses.find(c => c.id === 'adp');
     assert.deepEqual(adp.domains.map(d => d.weight), [30,27,18,25]);
-    assert.deepEqual(adp.fields.map(f => f.total), [30,27,18,25]);
+    assert.deepEqual(adp.fields.map(f => f.total), [60,54,36,50]);
     const adpCards = GCP_CARDS.filter(c => c.exam === 'gcp-adp');
     assert(adpCards.slice(0,20).every(c => !c.distractors));
     assert(adpCards.slice(20).every(c => c.distractors?.length === 3 && new Set([c.answer,...c.distractors]).size === 4));
-    assert.equal(new Set(adpCards.map(c => normalized(c.question))).size,100);
+    assert.equal(new Set(adpCards.map(c => normalized(c.question))).size,200);
     for (const count of [100,20]) {
       const deck = (await call(`/api/quiz/deck?exam=gcp-adp&count=${count}&mode=practice&format=choice`)).data.cards;
       assert.equal(deck.length,count);

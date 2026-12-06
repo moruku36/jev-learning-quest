@@ -1,0 +1,1138 @@
+[
+  [
+    "d1",
+    "term",
+    "TCO（総所有コスト）",
+    "サーバーの購入費だけでなく、電力、冷却、保守、運用人件費まで含めて長期的な総費用を評価する考え方は？",
+    "TCO（総所有コスト）。",
+    "オンプレミスとクラウドを比べるときは、機器単価だけでなく施設維持や運用の隠れた負担も含めて評価する。",
+    [
+      "https://cloud.google.com/architecture/framework/cost-optimization",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "オンデマンドセルフサービス",
+    "利用者が人手の承認や物理作業を待たず、必要に応じて自動で計算資源を確保できるクラウドの基本特性は？",
+    "オンデマンドセルフサービス。",
+    "調達待ちを減らし、検証環境や本番リソースの立ち上げを迅速化する。",
+    [
+      "https://docs.cloud.google.com/docs/overview",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "スケーラビリティ",
+    "アクセス数やデータ量の増加に合わせてシステム全体の処理能力を拡張できる性質は？",
+    "スケーラビリティ。",
+    "需要減少時の縮小まで含めて素早く追従する性質は弾力性（Elasticity）として区別されることがある。",
+    [
+      "https://docs.cloud.google.com/docs/overview",
+      "https://cloud.google.com/architecture/framework/reliability"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "パブリッククラウド",
+    "複数の企業や利用者が同じ物理インフラを論理的に分離して共有し、従量制で利用するクラウド提供モデルは？",
+    "パブリッククラウド。",
+    "自社専用のプライベートクラウドと比べ、初期投資を抑えながら大規模な資源を利用しやすい。",
+    [
+      "https://docs.cloud.google.com/docs/overview",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "オープンソース",
+    "設計やソースコードが公開され、コミュニティによる改良と複数環境での利用がしやすいソフトウェア形態は？",
+    "オープンソース。",
+    "特定事業者の独自仕様に縛られにくくなり、将来的な環境移行の柔軟性にもつながる。",
+    [
+      "https://docs.cloud.google.com/docs/overview",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "クラウドネイティブ",
+    "既存の社内構成をそのまま再現せず、コンテナや自動化などクラウドの利点を前提にアプリを設計・運用する考え方は？",
+    "クラウドネイティブ。",
+    "環境の変化に強い拡張性や回復力を引き出しやすい一方、運用体制や設計手法の刷新も伴う。",
+    [
+      "https://cloud.google.com/architecture/framework",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "マルチリージョン",
+    "複数の地理的リージョンにまたがってデータや処理基盤を配置し、広域障害への耐性と広域アクセス性を高める構成は？",
+    "マルチリージョン。",
+    "単一リージョン内の複数ゾーン配置よりさらに広い範囲の障害に備えられるが、費用やデータ所在地要件の確認が要る。",
+    [
+      "https://docs.cloud.google.com/storage/docs/locations",
+      "https://cloud.google.com/architecture/framework/reliability"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "グローバルプライベートネットワーク",
+    "Google Cloudが世界各拠点の通信を一般インターネット任せにせず自社の専用光ファイバー網で運ぶ基盤上の主な利点は？",
+    "公衆網の通過を減らし、低遅延で安定した高品質の通信を実現できること。",
+    "エッジ拠点まで自社網を活用することで、混雑しやすい公衆網の通過区間を短くできる。",
+    [
+      "https://cloud.google.com/network-tiers/docs/overview",
+      "https://docs.cloud.google.com/docs/overview"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "Network Service Tiers",
+    "Googleの専用バックボーンで低遅延・高可用性を優先するPremium Tierと、一般的なISP経由で費用を抑えるStandard Tierを選べる機能は？",
+    "Network Service Tiers。",
+    "顧客向けのリアルタイムサービスにはPremium Tier、遅延許容度の高いバッチ転送にはStandard Tierといった使い分けができる。",
+    [
+      "https://cloud.google.com/network-tiers/docs/overview"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "Cloud CDN",
+    "世界各地からアクセスされるWebサイトの静的コンテンツをGoogleのエッジ拠点にキャッシュし、配信を高速化するサービスは？",
+    "Cloud CDN。",
+    "利用者に近い場所から応答することでレイテンシを下げ、背後のオリジンサーバー負荷と転送料も抑える。",
+    [
+      "https://cloud.google.com/cdn/docs/overview"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "リソース階層",
+    "Google Cloudで「組織」「フォルダ」「プロジェクト」の親子構造を使って資産整理とポリシー継承を行う仕組みは？",
+    "リソース階層。",
+    "組織やフォルダに設定したIAM権限や組織ポリシーを、下位のプロジェクトへ一貫して継承できる。",
+    [
+      "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "Google Cloud プロジェクト",
+    "Google Cloudにおいて、課金アカウントの紐付け、API有効化、権限付与、各種クラウド資源をまとめる基本単位は？",
+    "プロジェクト。",
+    "本番環境と開発環境を別のプロジェクトに分けることで、権限分離と費用集計が明確になる。",
+    [
+      "https://cloud.google.com/resource-manager/docs/cloud-platform-resource-hierarchy"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "Google Cloud Adoption Framework",
+    "クラウド移行の成熟度を「Learn・Lead・Scale・Secure」の4テーマで評価し、導入計画を導くGoogle Cloudの枠組みは？",
+    "Google Cloud Adoption Framework。",
+    "技術面の準備だけでなく、人材育成や経営層の支援・運用体制の成熟度まで体系的に確認できる。",
+    [
+      "https://cloud.google.com/adoption-framework"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "デジタイゼーションとDX",
+    "紙の資料を電子ファイル化する「デジタイゼーション」に対し、顧客体験や事業モデルまで再設計する段階は何と呼ばれる？",
+    "デジタルトランスフォーメーション（DX）。",
+    "単なる電子化や作業自動化にとどまらず、デジタル技術を軸に新しい価値創出と競争力を実現する。",
+    [
+      "https://cloud.google.com/adoption-framework",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "技術的負債",
+    "長年の改修が積み重なった老朽化システムが、新機能追加の遅れや保守費膨張を招いている状態を表す用語は？",
+    "技術的負債。",
+    "既存仕様の維持に予算と人手が奪われるため、モダナイズの優先順位を決めて計画的に解消する必要がある。",
+    [
+      "https://cloud.google.com/architecture/framework",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "チェンジマネジメント",
+    "クラウド刷新で技術導入と並行し、部門間の役割変更・業務手順の再設計・現場への説明を進めて定着を図る取り組みは？",
+    "チェンジマネジメント。",
+    "新しい基盤を用意しても組織の働き方や承認文化が変わらなければ、期待した変革成果は得にくい。",
+    [
+      "https://cloud.google.com/adoption-framework",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "ポータビリティとロックイン軽減",
+    "特定クラウドへの過度な依存を抑え、将来ほかの環境へも移行しやすくするポータビリティ確保に有効な技術選択は？",
+    "オープンソースやオープン標準に基づくコンテナ・API技術を採用すること。",
+    "独自機能による開発速度向上と、ポータビリティ確保のバランスを要件に応じて設計する。",
+    [
+      "https://cloud.google.com/anthos/docs/concepts/gke-editions",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "スモールスタートと反復改善",
+    "全社基幹業務を一斉刷新して大きな失敗リスクを抱える代わりに、クラウド移行の進め方として有効なアプローチは？",
+    "検証価値の高い領域から小規模に試し、評価しながら段階的に拡大すること。",
+    "短い周期で学習と軌道修正を重ねることで、投資リスクを抑えつつ確実な成果につなげられる。",
+    [
+      "https://cloud.google.com/adoption-framework",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "構造化データ",
+    "顧客番号や注文金額のように、あらかじめ定義された行と列の表形式（固定スキーマ）に収まるデータは？",
+    "構造化データ。",
+    "関係データベースやBigQueryなどの表形式で効率よく検索・集計しやすい。",
+    [
+      "https://docs.cloud.google.com/bigquery/docs/introduction",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "非構造化データ",
+    "顧客が送付した写真、通話音声、監視カメラ映像、自由記述メモのように定型の表構造を持たないデータは？",
+    "非構造化データ。",
+    "Cloud Storageなどのオブジェクトストレージへ保存し、AI解析で構造化情報を抽出して活用できる。",
+    [
+      "https://docs.cloud.google.com/storage/docs/introduction",
+      "https://cloud.google.com/document-ai/docs/overview"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "セカンド／サードパーティデータ",
+    "業務提携先から共有を受けるデータと、外部の調査・販売事業者から取得するデータをそれぞれ何と呼ぶ？",
+    "提携先はセカンドパーティデータ、外部事業者はサードパーティデータ。",
+    "自社が直接集めるファーストパーティデータと比べ、利用許諾やプライバシー規程の確認が特に重要になる。",
+    [
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf",
+      "https://docs.cloud.google.com/docs/overview"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "OLTPとOLAP",
+    "注文処理など高頻度の行更新を担うシステムと、大量データの集計分析を担うシステムをそれぞれ何と呼ぶ？",
+    "取引処理はOLTP、分析集計はOLAP。",
+    "OLTPにはCloud SQLやSpanner、OLAPにはBigQueryを使い分けると双方の性能と費用を最適化しやすい。",
+    [
+      "https://docs.cloud.google.com/sql/docs/postgres/introduction",
+      "https://docs.cloud.google.com/bigquery/docs/introduction"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Nearlineストレージ",
+    "Cloud Storageで月に1回程度しか読み出さない月次バックアップ等に適した、最小保存期間30日のクラスは？",
+    "Nearline。",
+    "Standardより保管単価を抑えられる一方、読み出し時の取り出し料金や30日未満での削除課金を考慮する。",
+    [
+      "https://docs.cloud.google.com/storage/docs/storage-classes"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Coldlineストレージ",
+    "Cloud Storageで四半期に1回程度の参照を想定した災害復旧データ等に適する、最小保存期間90日のクラスは？",
+    "Coldline。",
+    "Nearlineよりさらに保管単価が低いが、最小保存期間90日と取り出し料金を踏まえて選定する。",
+    [
+      "https://docs.cloud.google.com/storage/docs/storage-classes"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "最小保存期間",
+    "Cloud StorageのNearline（30日）・Coldline（90日）・Archive（365日）で定められる「最小保存期間」とは何の制約か？",
+    "期間未満で削除・クラス変更した場合も残日数分の保管料金が課金される料金上の制約。",
+    "期間経過後にオブジェクトが自動削除される仕組みではないため、保持ルールとは区別して理解する。",
+    [
+      "https://docs.cloud.google.com/storage/docs/storage-classes"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "オブジェクトライフサイクル管理",
+    "「作成から30日後にNearlineへ移動し、365日後に削除する」といった条件付きルールでCloud Storageを自動整理する機能は？",
+    "オブジェクトライフサイクル管理。",
+    "アクセス傾向を自動判定するAutoclassとは異なり、管理者が定めた経過日数や条件のルールに沿って動作する。",
+    [
+      "https://docs.cloud.google.com/storage/docs/lifecycle"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Datastream",
+    "Cloud SQLや外部データベースの更新履歴（CDC）をサーバーレスで取得し、低遅延でBigQueryなどへ同期するサービスは？",
+    "Datastream。",
+    "運用DBに過度な負荷をかけず、分析基盤へほぼリアルタイムで最新データを反映したい場合に適する。",
+    [
+      "https://cloud.google.com/datastream/docs/overview"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Dataproc",
+    "社内で運用してきたApache SparkやHadoopのバッチ処理資産を、Google Cloud上のマネージドクラスタで実行・拡張するサービスは？",
+    "Dataproc。",
+    "既存オープンソース資産を活かしつつ、ジョブ単位でクラスタを起動・終了して計算費を抑えられる。",
+    [
+      "https://cloud.google.com/dataproc/docs/overview"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Memorystore",
+    "ECサイトのセッション情報や頻繁に参照する商品マスタをインメモリに保持し、ミリ秒未満で応答させたい場合のサービスは？",
+    "Memorystore。",
+    "RedisやValkeyなどのキャッシュ基盤をフルマネージドで提供し、バックエンドDBの負荷を軽減する。",
+    [
+      "https://cloud.google.com/memorystore/docs/overview"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "BigLake",
+    "Cloud Storage上のParquetやIceberg等のオープン形式ファイルをコピーせず、きめ細かな権限制御付きでBigQueryから分析できる仕組みは？",
+    "BigLake。",
+    "データレイクの柔軟性とデータウェアハウスのガバナンス・SQL分析性能を両立するレイクハウス構成に役立つ。",
+    [
+      "https://cloud.google.com/bigquery/docs/biglake-intro"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Dataplex",
+    "BigQueryとCloud Storageにまたがる組織全体のデータ資産を一元的に発見・品質検証・ガバナンス管理するサービスは？",
+    "Dataplex。",
+    "部門ごとに散らばったデータのメタデータやアクセス方針を統一し、信頼できるデータ活用を支える。",
+    [
+      "https://cloud.google.com/dataplex/docs/introduction"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Looker Studio",
+    "BigQueryの集計結果をプログラミングなしでグラフやインタラクティブなレポートにまとめ、関係者へ共有できるセルフサービスBIツールは？",
+    "Looker Studio。",
+    "より厳格なデータモデル定義（LookML）やガバナンスを求める場合はLookerとの違いを踏まえて選ぶ。",
+    [
+      "https://docs.cloud.google.com/looker/docs/studio/connect-to-google-bigquery"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "データリネージ",
+    "ある分析レポートの数値がどの元データから取得され、どの変換処理を経て生成されたかの来歴を追跡する考え方は？",
+    "データリネージ（データの系譜）。",
+    "障害時の影響範囲調査や指標の根拠説明、監査対応を迅速に進めるために重要になる。",
+    [
+      "https://cloud.google.com/dataplex/docs/introduction"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "データカタログ",
+    "組織内のテーブルやファイルの定義、担当者、タグ、品質情報を整理し、利用者が目的のデータを検索・理解しやすくする仕組みは？",
+    "データカタログ。",
+    "データレイクが中身を把握できない状態（データスワンプ）に陥るのを防ぐ基盤となる。",
+    [
+      "https://cloud.google.com/dataplex/docs/introduction"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud Composer",
+    "Apache Airflowをベースに、データ抽出・変換・通知など複数サービスにまたがる複雑なパイプラインの依存関係と実行順序を管理するサービスは？",
+    "Cloud Composer。",
+    "一連の処理をスケジュール実行し、失敗時の再試行や監視も一元管理できる。",
+    [
+      "https://cloud.google.com/composer/docs/overview"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "ETLとELTの違い",
+    "取り込み前に専用基盤で変換する「ETL」と比べ、まずBigQuery等へ生データを格納してからSQL等で変換する方式は何と呼ばれる？",
+    "ELT。",
+    "クラウドDWHの高い計算能力を活かし、変換手順の変更や生データの再活用を柔軟に行いやすい。",
+    [
+      "https://docs.cloud.google.com/bigquery/docs/introduction",
+      "https://docs.cloud.google.com/dataflow/docs/overview"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "教師あり学習",
+    "過去の購買実績と「解約／継続」などの正解ラベルの組から規則を学び、未知データの予測に使う学習方式は？",
+    "教師あり学習。",
+    "分類問題や数値予測（回帰）など、目標となる正解が用意できる課題に用いられる。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "教師なし学習",
+    "正解ラベルを用意せず、データ同士の類似性や構造をモデル自身が探索してまとまりを見つける学習方式は？",
+    "教師なし学習。",
+    "顧客セグメントの発見（クラスタリング）や異常パターンの検出などで活用される。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "強化学習",
+    "エージェントが環境の中で試行錯誤し、得られた報酬を最大化する行動方針を学んでいく機械学習の枠組みは？",
+    "強化学習。",
+    "正解ラベルを1件ずつ与えるのではなく、一連の行動結果に対する報酬設計で学習を進める。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "大規模言語モデル（LLM）",
+    "膨大な文章データで学習され、文脈理解、要約、翻訳、コード生成、対話などを幅広く処理できるモデルは？",
+    "大規模言語モデル（LLM）。",
+    "汎用性が高い一方、最新情報や社内固有情報の扱いには検索連携などの工夫が要る。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "基盤モデル",
+    "幅広い汎用データで事前学習され、プロンプト調整や追加学習により多様な業務タスクへ転用できるモデルは？",
+    "基盤モデル。",
+    "用途ごとにゼロからモデルを学習する手間を減らし、開発立ち上げを早められる。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Document AI",
+    "PDFの請求書や申請書から、書式や表構造を理解して「請求金額」や「取引先名」を構造化データとして自動抽出するサービスは？",
+    "Document AI。",
+    "単なる文字起こしにとどまらず、業務システムへ取り込みやすい構造化情報へ変換する。",
+    [
+      "https://cloud.google.com/document-ai/docs/overview"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Cloud Natural Language API",
+    "大量の顧客レビューや問い合わせ本文から、感情の傾向（ポジティブ／ネガティブ）や固有名詞を自動抽出する事前構築済みAPIは？",
+    "Cloud Natural Language API。",
+    "独自モデルを学習させずに、日本語を含むテキストの感情分析やエンティティ解析を組み込める。",
+    [
+      "https://cloud.google.com/natural-language/docs",
+      "https://docs.cloud.google.com/natural-language/docs/basics"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Text-to-Speech API",
+    "案内文や回答テキストを入力として受け取り、自然な人間の音声データへ変換して読み上げる事前構築済みAPIは？",
+    "Text-to-Speech API。",
+    "音声を文字へ変換するSpeech-to-Text APIと組み合わせることで音声対話システムを構築できる。",
+    [
+      "https://docs.cloud.google.com/text-to-speech/docs/basics"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Cloud Video Intelligence API",
+    "録画された大量の動画ファイルから、映っている物体、場面の切り替わり、登場ラベルを自動検出する事前構築済みAPIは？",
+    "Cloud Video Intelligence API。",
+    "新しい動画を生成するモデルとは異なり、既存動画の内容を検索・分類しやすいメタデータへ変換する。",
+    [
+      "https://cloud.google.com/video-intelligence/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Conversational Agents",
+    "Webチャットや電話窓口で、顧客の意図を理解して自律的・計画的に応答し、予約確認などの業務連携を行う対話AI構築基盤は？",
+    "Conversational Agents（Dialogflow）。",
+    "定型の分岐フローと生成AIのプレイブックを組み合わせ、自然な顧客対応を自動化できる。",
+    [
+      "https://cloud.google.com/dialogflow/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "RAG（検索拡張生成）",
+    "生成AIのモデル自体を再学習せず、質問時に関連する最新の社内文書を検索して文脈に渡し、根拠ある回答を作らせる手法は？",
+    "検索拡張生成（RAG）。",
+    "情報の鮮度を保ちやすく、出典を示して誤情報のリスクを抑える実用設計として広く用いられる。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "ハルシネーション",
+    "生成AIが事実や根拠に基づかない誤った内容を、あたかも正しい情報のように流暢に生成してしまう現象は？",
+    "ハルシネーション。",
+    "社内の信頼できる情報源へ結び付けるグラウンディングや、人間による確認設計で影響を抑える。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "プロンプトエンジニアリング",
+    "AIモデルの重みを変更せず、指示の書き方、役割設定、出力形式の制約、少数の例示を工夫して回答品質を高める技法は？",
+    "プロンプトエンジニアリング。",
+    "追加学習より低コストかつ迅速に試せるため、生成AI活用の最初の改善手段として有効である。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "ファインチューニング",
+    "事前学習済みの基盤モデルに対し、自社特有の対話例や業務データで追加学習を行い、特定タスクへ適合させる手法は？",
+    "ファインチューニング。",
+    "プロンプトの工夫やRAGだけで望む口調・形式・専門判断が十分に得られない場合に検討する。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "Model Garden",
+    "GeminiなどのGoogle製モデルに加え、オープンモデルやパートナー製モデルを一覧で比較・検証して選べるプラットフォーム機能は？",
+    "Model Garden。",
+    "品質、コスト、モダリティ、ライセンス条件を見比べて業務に合うモデルを選びやすい。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "Googleの責任あるAI原則",
+    "社会的利益、不公平な偏りの回避、安全性試験、人への説明責任、プライバシー保護などを定めたGoogleのAI開発・運用指針は？",
+    "Googleの責任あるAI原則（AI Principles）。",
+    "AIの技術的な精度だけでなく、利用者や社会に与える影響を評価して導入判断を行う土台となる。",
+    [
+      "https://cloud.google.com/responsible-ai",
+      "https://ai.google.dev/responsible"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "Human-in-the-loop",
+    "与信審査や医療補助など誤りの影響が大きいAI業務で、自動処理の要所に人間の確認や最終判断を組み込む設計は？",
+    "Human-in-the-loop（人による介在）。",
+    "AIの自動化による効率化と、例外対応や説明責任の担保を両立させるために用いられる。",
+    [
+      "https://cloud.google.com/responsible-ai",
+      "https://ai.google.dev/responsible"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "AutoML",
+    "専門的な機械学習コードを大量に書かずに、ラベル付きの自社データを用意するだけで独自モデルを自動学習させる機能は？",
+    "AutoML。",
+    "既製APIでは対応できない固有の分類・予測が必要だが、ゼロから手書きで設計する工数を抑えたい場合に適する。",
+    [
+      "https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/image-data/classification/train-model"
+    ]
+  ],
+  [
+    "d4",
+    "term",
+    "仮想マシン（VM）",
+    "1台の物理サーバーをハイパーバイザで分割し、それぞれ独自のOSとアプリを独立稼働させる仮想化リソースは？",
+    "仮想マシン（VM）。",
+    "既存OS構成を保ったままクラウドへ移しやすい反面、OSのパッチ適用や管理責任は利用者側に残る。",
+    [
+      "https://cloud.google.com/compute/docs/instance-groups",
+      "https://docs.cloud.google.com/docs/overview"
+    ]
+  ],
+  [
+    "d4",
+    "term",
+    "コンテナオーケストレーション",
+    "多数のコンテナの配置先決定、自動増減、異常時の再起動、無停止更新を統合的に自動管理する仕組みは？",
+    "コンテナオーケストレーション（Kubernetesなど）。",
+    "コンテナ数が増えた本番環境で、手作業では困難な可用性維持と運用自動化を実現する。",
+    [
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "App Engine",
+    "WebアプリやAPIのソースコードを配備するだけで、サーバー構築やトラフィックに応じた自動スケーリングを任せられる実行基盤は？",
+    "App Engine。",
+    "コンテナイメージの細かな運用よりもアプリ開発へ集中したいチームに向くフルマネージド環境である。",
+    [
+      "https://cloud.google.com/appengine/docs"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "GKE Autopilot",
+    "Kubernetesの柔軟性を保ちつつ、ノード（VM）のプロビジョニングやサイズ調整・セキュリティ設定をGoogleに任せられるGKEの運用モードは？",
+    "GKE Autopilot。",
+    "実行中のPodが要求する計算資源に基づいて課金され、クラスタ基盤の運用負担を大幅に減らせる。",
+    [
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Google Cloud VMware Engine",
+    "オンプレミスで運用しているVMware環境（vSphereやvSAN、NSX）を、アプリや運用手順を大きく変えずに移行できる専有クラウドサービスは？",
+    "Google Cloud VMware Engine。",
+    "既存のVMware運用スキルを活かしたままデータセンター撤退や移行期間短縮を進めたい場合に適する。",
+    [
+      "https://cloud.google.com/vmware-engine/docs/overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Bare Metal Solution",
+    "Oracle Databaseなどの特殊なライセンス制約やハードウェア要件で仮想化が難しいシステムを、Google Cloud近接の物理サーバーで動かす仕組みは？",
+    "Bare Metal Solution。",
+    "低遅延でGoogle Cloudの各種分析・AIサービスと連携させながら、既存の専用ワークロードを移行できる。",
+    [
+      "https://cloud.google.com/bare-metal/docs/overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "GKE Enterprise",
+    "Google Cloud上だけでなくオンプレミスや他社クラウド上のKubernetesクラスタも一貫したポリシーと構成で統合管理する基盤は？",
+    "GKE Enterprise。",
+    "ハイブリッドクラウドやマルチクラウド環境でコンテナ運用の標準化とセキュリティ統一を図る際に活用する。",
+    [
+      "https://cloud.google.com/anthos/docs/concepts/gke-editions"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Cloud VPNとCloud Interconnect",
+    "自社拠点とGoogle CloudのVPCを結ぶ際、インターネット経由の暗号化トンネルを使う手段と、物理専用線で高帯域・安定接続を行う手段は？",
+    "暗号化トンネルはCloud VPN、専用線接続はCloud Interconnect。",
+    "試験接続や中規模帯域にはCloud VPN、大量データ転送や厳格な低遅延・SLA要件にはInterconnectを検討する。",
+    [
+      "https://cloud.google.com/vpn/docs/concepts/overview",
+      "https://cloud.google.com/interconnect/docs/concepts/overview"
+    ]
+  ],
+  [
+    "d4",
+    "term",
+    "VPC（Virtual Private Cloud）",
+    "Google Cloud上で利用者ごとに論理的に隔離された仮想ネットワークを提供し、IP範囲、サブネット、ファイアウォールを管理する基盤は？",
+    "Virtual Private Cloud（VPC）。",
+    "Google CloudのVPCはグローバルリソースとして設計され、複数リージョンのサブネットを1つのVPC内で連携できる。",
+    [
+      "https://cloud.google.com/vpc/docs/vpc"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "オートスケーリング",
+    "昼間のアクセス集中時にはCompute EngineのVM台数を自動で増やし、夜間の閑散時には減らして費用を抑える仕組みは？",
+    "オートスケーリング。",
+    "手動での台数変更なしに性能維持と過剰課金の防止を両立できる。",
+    [
+      "https://cloud.google.com/compute/docs/instance-groups"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "マネージドインスタンスグループ（MIG）",
+    "同一のインスタンステンプレートを基に複数のVMをまとめ、障害時の自動修復、複数ゾーン配置、オートスケーリングを担う機能は？",
+    "マネージドインスタンスグループ（MIG）。",
+    "VM単位の手動復旧に頼らず、均一で高可用なVM群を運用できる。",
+    [
+      "https://cloud.google.com/compute/docs/instance-groups"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Migrate to Virtual Machines",
+    "オンプレミスや他クラウドで稼働している仮想マシンを、業務停止時間を最小限に抑えながらCompute Engineへ移行するサービスは？",
+    "Migrate to Virtual Machines。",
+    "データを事前にバックグラウンド複製しておくことで、本番切替時の停止時間を短縮しやすい。",
+    [
+      "https://cloud.google.com/migrate/virtual-machines/docs"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Cloud Build",
+    "コードリポジトリへの変更を起点に、自動テストの実行やコンテナイメージのビルド・脆弱性チェックをサーバーレスで進めるCI/CDサービスは？",
+    "Cloud Build。",
+    "ビルド用サーバーを自前で常時維持することなく、安全で一貫したビルド工程を自動化できる。",
+    [
+      "https://cloud.google.com/build/docs/overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Cloud Deploy",
+    "ビルド済みのアプリを「開発→検証→本番」のパイプラインに沿って、承認を挟みながらGKEやCloud Runへ段階的に配信するサービスは？",
+    "Cloud Deploy。",
+    "デプロイ履歴や承認記録を一元管理し、問題発生時のロールバックも簡素化できる。",
+    [
+      "https://cloud.google.com/deploy/docs/overview"
+    ]
+  ],
+  [
+    "d4",
+    "term",
+    "Infrastructure as Code（IaC）",
+    "VM、ネットワーク、IAM権限などのクラウド構成をコードで定義し、バージョン管理と再現性のある自動構築を行う手法は？",
+    "Infrastructure as Code（IaC）。",
+    "コンソールでの手作業による設定漏れや環境間の差異を防ぎ、変更レビューも容易にする。",
+    [
+      "https://cloud.google.com/architecture/framework/operational-excellence"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "ストラングラーフィグパターン",
+    "巨大な既存システムを一度に作り直して失敗するリスクを避け、機能単位で新しいクラウドサービスへ順次切り出して置き換える手法は？",
+    "ストラングラーフィグパターン（段階的置き換え）。",
+    "既存システムを稼働させたまま、新機能の提供とリスク低減を並行して進められる。",
+    [
+      "https://cloud.google.com/architecture/framework",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Database Migration Service",
+    "既存のMySQL、PostgreSQL、SQL Server等を最小限のダウンタイムでCloud SQLやAlloyDBへ移行支援するサーバーレスサービスは？",
+    "Database Migration Service。",
+    "初期コピー後に継続的レプリケーションで差分を同期し、安全に本番切り替えを行える。",
+    [
+      "https://docs.cloud.google.com/database-migration/docs/postgres/migration-types"
+    ]
+  ],
+  [
+    "d4",
+    "term",
+    "モノリシックアーキテクチャ",
+    "全機能が1つの大きなコード・配備単位に密結合しており、一部の修正でも全体を再テスト・再配備する必要がある従来型設計は？",
+    "モノリシックアーキテクチャ。",
+    "初期開発は単純な反面、規模拡大に伴い開発速度の低下や部分スケーリングの難しさが課題になりやすい。",
+    [
+      "https://cloud.google.com/architecture/framework",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d5",
+    "term",
+    "機密性と可用性",
+    "情報セキュリティ3要素のうち、許可された主体だけに閲覧を許す特性と、必要な時にシステムを利用できる特性をそれぞれ何と呼ぶ？",
+    "機密性（Confidentiality）と可用性（Availability）。",
+    "データの改ざんを防ぐ完全性（Integrity）と合わせ、CIAの3要素としてセキュリティ設計の軸になる。",
+    [
+      "https://cloud.google.com/architecture/framework",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d5",
+    "term",
+    "デフォルト暗号化",
+    "Google Cloudでは、利用者が追加設定をしなくても保存データやGoogle管理経路の通信データにどのような保護が標準適用されるか？",
+    "保存時および転送時のデフォルト暗号化。",
+    "その上で鍵の制御権を自社で持ちたい場合には、Cloud KMSによるCMEKなど追加の鍵管理方式を選べる。",
+    [
+      "https://docs.cloud.google.com/storage/docs/encryption",
+      "https://docs.cloud.google.com/security/encryption-in-transit"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "CMEK（顧客管理の暗号鍵）",
+    "保存データのデフォルト暗号化に加え、暗号鍵の作成、ローテーション周期、失効操作を自社で制御したい場合に採用する方式は？",
+    "Cloud KMSを用いる顧客管理の暗号鍵（CMEK）。",
+    "規制要件で鍵の管理権限や即時無効化の統制を求められる業界でよく採用される。",
+    [
+      "https://docs.cloud.google.com/storage/docs/encryption/customer-managed-keys"
+    ]
+  ],
+  [
+    "d5",
+    "term",
+    "最小権限の原則",
+    "社員やアプリケーションにIAM権限を付与する際、業務遂行に必要な最小限の操作権限だけに限定する原則は？",
+    "最小権限の原則。",
+    "基本ロール（編集者・オーナー）を安易に渡さず、役割に応じた事前定義ロールやカスタムロールを選ぶ。",
+    [
+      "https://cloud.google.com/iam/docs/overview",
+      "https://docs.cloud.google.com/iam/docs/roles-overview"
+    ]
+  ],
+  [
+    "d5",
+    "term",
+    "サービスアカウント",
+    "人間ではなく、VM上のプログラムやCI/CDパイプラインなどがGoogle CloudのAPIを安全に呼び出すために用いる専用アカウントは？",
+    "サービスアカウント。",
+    "静的な秘密鍵ファイルの配布は漏洩リスクが高いため、環境に応じた自動認証連携を優先する。",
+    [
+      "https://cloud.google.com/iam/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Organization Policy Service",
+    "「VMへの外部IP付与を禁止する」「リソース作成を指定リージョンに限定する」など、組織全体の構成ルールを強制するサービスは？",
+    "Organization Policy Service（組織ポリシー）。",
+    "IAMが「誰が操作できるか」を決めるのに対し、組織ポリシーは「どのような構成を許すか」にガードレールを設ける。",
+    [
+      "https://cloud.google.com/resource-manager/docs/organization-policy/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "VPC Service Controls",
+    "正規の認証情報を持つ利用者であっても、BigQueryやCloud Storageからサービス境界外へデータを持ち出すのを防ぐ仕組みは？",
+    "VPC Service Controls。",
+    "境界の内外をまたぐデータ流出リスクを抑え、機密データセットの周囲に強固な論理境界を作る。",
+    [
+      "https://cloud.google.com/vpc-service-controls/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Secret Manager",
+    "DB接続パスワードやAPIキーをソースコードや環境変数へ平文保存せず、暗号化保管・バージョン管理・アクセス監査付きで扱うサービスは？",
+    "Secret Manager。",
+    "鍵や資格情報の定期更新と最小権限での参照を両立できる。",
+    [
+      "https://cloud.google.com/secret-manager/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Identity-Aware Proxy（IAP）",
+    "従来型の社内VPNに依存せず、HTTPSアプリやVMへの接続前にユーザーIDと端末条件を検証してアクセス制御するゼロトラスト基盤は？",
+    "Identity-Aware Proxy（IAP）。",
+    "境界ネットワークの内外を問わず、リクエスト単位で認可を適用できる。",
+    [
+      "https://cloud.google.com/iap/docs/concepts-overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Chrome Enterprise Premium",
+    "ブラウザとクラウドを連携させ、端末の安全性確認、情報漏洩対策（DLP）、脅威防御を統合してゼロトラストアクセスを実現する製品は？",
+    "Chrome Enterprise Premium（旧BeyondCorp Enterprise）。",
+    "管理端末・非管理端末を問わない安全な業務アクセスとシャドーIT・データ持ち出しの抑制に役立つ。",
+    [
+      "https://cloud.google.com/chrome-enterprise-premium/docs/access-protection-overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Assured Workloads",
+    "特定地域へのデータ保管、サポート担当者の属性制限、厳格な暗号鍵要件など、公的・金融分野の規制準拠環境を自動設定するサービスは？",
+    "Assured Workloads。",
+    "組織ポリシーやデータ所在地の制約を手作業で組み立てる負担を減らし、コンプライアンス境界を維持する。",
+    [
+      "https://cloud.google.com/assured-workloads/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Access TransparencyとAccess Approval",
+    "Googleの担当者が障害支援等で顧客データに触れた記録を通知する機能と、そのアクセス前に利用者側の明示的承認を必須にする機能は？",
+    "記録の可視化はAccess Transparency、事前承認の必須化はAccess Approval。",
+    "共有責任の下でもクラウド事業者側の管理操作に対する透明性と統制力を高められる。",
+    [
+      "https://cloud.google.com/access-transparency/docs/overview",
+      "https://cloud.google.com/access-transparency/docs/access-approval-overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Cloud Audit Logs",
+    "「誰が、いつ、どのプロジェクトやデータに対して、どの管理操作やアクセスを行ったか」を改ざん耐性のある監査証跡として記録する機能は？",
+    "Cloud Audit Logs。",
+    "不正アクセスの調査や、規制監査への対応に不可欠な操作履歴を提供する。",
+    [
+      "https://cloud.google.com/logging/docs/audit"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Shielded VM",
+    "セキュアブート、vTPM、整合性モニタリングを備え、Compute Engine仮想マシンの起動処理やカーネルへのルートキット改ざんを防ぐ機能は？",
+    "Shielded VM。",
+    "組織ポリシーと組み合わせて全VMで有効化することで、基盤レベルの改ざん耐性を高められる。",
+    [
+      "https://cloud.google.com/compute/docs/instances/shielded-vm/shielded-vms"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Binary Authorization",
+    "信頼されたビルド検証と暗号署名の確認を通過したコンテナイメージだけをGKEやCloud Runへ配備できるよう強制する機能は？",
+    "Binary Authorization。",
+    "未検証または改ざんされたコンテナイメージの本番環境混入を防ぐソフトウェアサプライチェーン対策である。",
+    [
+      "https://cloud.google.com/binary-authorization/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Google Security Operations",
+    "膨大なセキュリティログや脅威インテリジェンスをクラウド規模で高速検索・相関分析し、脅威検知と対応自動化を担うSIEM/SOAR基盤は？",
+    "Google Security Operations（旧Chronicle）。",
+    "長期のセキュリティテレメトリを保持しながら、過去の侵害兆候を短時間で調査できる。",
+    [
+      "https://cloud.google.com/chronicle/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Model Armor",
+    "生成AIアプリに対するプロンプトインジェクション、脱獄（ジェイルブレイク）試行、機密情報漏洩や有害出力を検査して防ぐ製品は？",
+    "Model Armor。",
+    "モデルへの入力と出力の両面を保護し、組織のAI利用方針に沿った安全境界を設ける。",
+    [
+      "https://cloud.google.com/model-armor/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "term",
+    "コンプライアンスの共有責任",
+    "Google CloudがISO 27001やSOC 2などの外部認証を取得していても、利用企業側に残るコンプライアンス上の責任は？",
+    "自社データの分類、アクセス権限設計、業務固有の法令順守などの設定と運用。",
+    "事業者の基盤認証を土台にしつつ、その上でどう設定・運用するかの監査説明責任は利用者側に残る。",
+    [
+      "https://cloud.google.com/assured-workloads/docs/overview",
+      "https://services.google.com/fh/files/misc/cloud_digital_leader_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d6",
+    "term",
+    "FinOps",
+    "財務・エンジニア・事業部門が連携し、クラウド利用費の可視化、予測、最適化を通じて投資対効果を高める運用文化と実践は？",
+    "FinOps。",
+    "単に費用を削るのではなく、必要な性能・事業成長と利用コストのバランスを継続的に最適化する。",
+    [
+      "https://cloud.google.com/architecture/framework/cost-optimization",
+      "https://cloud.google.com/billing/docs/how-to/finops-hub"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "FinOps Hub",
+    "Cloud Billing内で、プロジェクト全体のコスト削減候補、遊休リソース、確約利用割引（CUD）の適用状況を一元把握できる管理画面は？",
+    "FinOps Hub。",
+    "節約可能な見積額と推奨アクションをまとめて確認でき、部門横断のコスト改善に使える。",
+    [
+      "https://cloud.google.com/billing/docs/how-to/finops-hub"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "Google Cloud 料金計算ツール",
+    "新しいシステムをクラウドへ移行または構築する前に、予定しているVM構成やストレージ容量・通信量から月額概算を見積もる公式ツールは？",
+    "Google Cloud Pricing Calculator（料金計算ツール）。",
+    "事前見積もりを予算計画に活かし、導入後は実績データや予算アラートで差異を追跡する。",
+    [
+      "https://cloud.google.com/products/calculator"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "Active Assist / Recommender",
+    "過去の使用状況を自動分析し、使われていないVM、過剰なマシンサイズ、不要権限、休止プロジェクトを検出して改善案を示す機能群は？",
+    "Active Assist（Recommender）。",
+    "運用担当者が手動で全リソースを点検しなくても、費用削減やセキュリティ強化の具体策を把握できる。",
+    [
+      "https://cloud.google.com/recommender/docs/overview"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "課金データのBigQueryエクスポート",
+    "標準の課金画面だけでなく、組織の詳細な日次コスト・使用量・ラベル別内訳を独自のSQLやBIダッシュボードで分析したいときの方法は？",
+    "Cloud Billingの課金データをBigQueryへ自動エクスポートする。",
+    "LookerやLooker Studioと連携することで、部署別・サービス別の細かなチャージバックや傾向分析を行える。",
+    [
+      "https://cloud.google.com/billing/docs/how-to/export-data-bigquery"
+    ]
+  ],
+  [
+    "d6",
+    "term",
+    "DevOpsとSRE",
+    "開発と運用の協働で迅速なリリースを目指す文化（DevOps）に対し、SLI/SLOや自動化など工学手法で信頼性を管理する実践は？",
+    "SRE（サイト信頼性エンジニアリング）。",
+    "手作業の定型運用（トイル）をコードで減らし、サービスの安定性と変化の速さを両立する。",
+    [
+      "https://cloud.google.com/sre"
+    ]
+  ],
+  [
+    "d6",
+    "term",
+    "エラーバジェット",
+    "目標稼働率（SLO）から算出される「許容できる障害・不安定さの枠」であり、新機能投入と安定化作業の判断基準に使う指標は？",
+    "エラーバジェット。",
+    "バジェットに余裕があればリリース速度を優先し、使い切った場合は信頼性改善に開発力を振り向ける。",
+    [
+      "https://cloud.google.com/sre"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "Cloud TraceとCloud Profiler",
+    "マイクロサービス間のリクエスト遅延箇所を追うツールと、本番コード内でCPUやメモリを多く使う関数を特定するツールはそれぞれ何か？",
+    "遅延追跡はCloud Trace、資源消費箇所の特定はCloud Profiler。",
+    "ログやメトリクスと併せて使うことで、アプリ内部の性能ボトルネックを素早く切り分けられる。",
+    [
+      "https://cloud.google.com/trace/docs/overview",
+      "https://cloud.google.com/profiler/docs/overview"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "Carbon Footprint",
+    "Google Cloudの利用に伴う温室効果ガス排出量（Scope 1・2・3）をプロジェクトやサービス単位で計測・報告する公式機能は？",
+    "Carbon Footprint。",
+    "不要資源の削減効果やサステナビリティ報告に必要な排出量データをBigQueryへ書き出すこともできる。",
+    [
+      "https://cloud.google.com/carbon-footprint/docs/overview"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "クリーンリージョン選定",
+    "遅延や法令要件を満たす範囲で、クラウド運用による間接的な排出負荷をさらに下げるためにリージョン選定で確認すべき指標は？",
+    "カーボンフリーエネルギー比率（CFE%）やLow CO2表示。",
+    "同じ処理量でもクリーン電力の割合が高いリージョンへ配置することで、環境負荷の低減につなげられる。",
+    [
+      "https://cloud.google.com/carbon-footprint/docs/overview",
+      "https://cloud.google.com/architecture/framework"
+    ]
+  ]
+]

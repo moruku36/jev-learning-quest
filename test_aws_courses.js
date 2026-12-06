@@ -27,11 +27,11 @@ for (const course of AWS_COURSES.filter(c => c.id !== 'aif')) {
   for (const d of course.domains) {
     assert(cards.filter(c => c.domain === d.id).length >= exp.counts[d.id], `${course.id} ${d.id} の問題数`);
   }
-  assert.equal(cards.length, 100, `${course.id}: 実際に学べる規模`);
+  assert.equal(cards.length, 200, `${course.id}: 実際に学べる規模`);
   assert(cards.every(c => c.sources.length >= 1 && c.sources[0] === c.url));
   assert(/^https:\/\/docs\.aws\.amazon\.com\/aws-certification\/latest\//.test(course.guideUrl), '試験ガイドはAWS公式');
 }
-assert.equal(AWS_CARDS.length, 400);
+assert.equal(AWS_CARDS.length, 800);
 assert.match(AWS_COURSES.find(c => c.id === 'sap').notice, /SAP-C03/, '次期試験は注記にとどめ、現行コードで作る');
 assert(!AWS_COURSES.some(c => /C03/.test(c.examCode) && c.id === 'sap'));
 
@@ -101,7 +101,7 @@ const sapSource = fs.readFileSync(path.join(__dirname, 'lib/content/aws/sap-c02.
 assert(!/トレードオフを(問う|答える)/.test(sapSource));
 
 // 旧IPA問題IDと衝突しない
-assert.equal(QUIZ_CARDS.filter(c => ['ipa', 'aws', 'gcp'].includes(c.family)).length, 1050 + 400 + 1100);
+assert.equal(QUIZ_CARDS.filter(c => ['ipa', 'aws', 'gcp'].includes(c.family)).length, 1050 + 800 + 1600);
 assert.equal(QUIZ_CARD_MAP.size, QUIZ_CARDS.length);
 assert(AWS_CARDS.every(c => !/^(sc|ap)-/.test(c.id)));
 
@@ -158,8 +158,8 @@ assert(pills.length > 0);
     assert.equal(c0.quiz.stats.all.total, 1050, '従来の集計（IPA）は変わらない');
     assert.equal(c0.quiz.stats.all.studied, 1);
     assert.equal(c0.aws.courses.length, 4);
-    assert.deepEqual(c0.aws.courses.map(c => c.stats.total), [100, 100, 100, 100]);
-    assert.equal(c0.aws.stats.total, 400);
+    assert.deepEqual(c0.aws.courses.map(c => c.stats.total), [200, 200, 200, 200]);
+    assert.equal(c0.aws.stats.total, 800);
     assert(c0.aws.courses.every(c => c.fields.length === c.domains.length));
     const h0 = (await call('/api/history')).data;
     assert(!h0.history.some(h => ARCHIVED_CATEGORIES.includes(h.category)), '履歴一覧に旧分野は出ない');

@@ -1,0 +1,1202 @@
+[
+  [
+    "d1",
+    "scenario",
+    "Spannerの選定",
+    "複数大陸の利用者から強一貫性のトランザクション更新を受け付け、水平スケールと99.999%級の可用性が求められる決済台帳DB。Cloud SQLやBigtableではなく何を選ぶか？",
+    "Spanner。",
+    "TrueTimeに基づく外部一貫性と水平シャーディングを備え、リージョンをまたいだ強一貫性OLTPを単一データベースで実現できる。Cloud SQLは単一主系で水平書き込み拡張ができず、Bigtableは複数行ACIDやSQL結合に向かない。",
+    [
+      "https://cloud.google.com/spanner/docs",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "AlloyDBによるHTAP",
+    "既存のPostgreSQL互換アプリで、高スループットのトランザクション処理と同時に、同一データに対する複雑なリアルタイム分析クエリも高速実行したい。適切なマネージドDBは？",
+    "AlloyDB for PostgreSQL。",
+    "ストレージとコンピュートの分離構造に加え列指向エンジンを内蔵しており、標準PostgreSQL互換を保ちつつOLTPと分析の混在負荷（HTAP）を高速処理できる。",
+    [
+      "https://cloud.google.com/alloydb/docs",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "Bigtableの時系列設計",
+    "数百万台のIoT機器から毎秒届く時系列計測値を1桁ミリ秒の低遅延で書き込み、機器IDと時刻範囲で高速取得したい。SQL結合は不要な場合、どのDBを選ぶか？",
+    "Cloud Bigtable。",
+    "キー順で格納するワイドカラムNoSQLであり、ペタバイト級の追記・範囲スキャンを高スループットかつ低遅延で捌ける。ホットスポットを避ける行キー設計が重要になる。",
+    [
+      "https://cloud.google.com/bigtable/docs",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "低遅延キャッシュと同期DB",
+    "モバイルゲームのランキング表示用にミリ秒未満のインメモリ応答が必要で、ユーザー設定データはオフライン同期可能なドキュメントDBへ置きたい。それぞれ何を選ぶか？",
+    "ランキングキャッシュにMemorystore、ユーザー設定にFirestore。",
+    "Memorystore（Redis/Valkey）はインメモリKVSで超低遅延の読み書きに適し、FirestoreはモバイルSDKのオフラインキャッシュとリアルタイム同期に優れる。",
+    [
+      "https://cloud.google.com/memorystore/docs",
+      "https://cloud.google.com/firestore/docs"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "Hyperdiskの性能分離",
+    "基幹ERPデータベースをCompute Engineで運用する計画で、ディスク容量を増やさずにIOPSとスループットを独立かつ動的に増減したい。選ぶブロックストレージは？",
+    "Hyperdisk。",
+    "従来のPersistent Diskは容量に比例して性能上限が決まる側面があるが、Hyperdiskは容量とIOPS・スループットを独立してプロビジョニングおよび動的調整できる。",
+    [
+      "https://cloud.google.com/compute/docs/disks/hyperdisks",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "企業向け共有NAS選定",
+    "WindowsクライアントからのSMB共有とGKEからのNFS利用の両方に対応し、ストレージ層のスナップショットやクロスリージョン複製が必須の共有ファイル基盤は？",
+    "Google Cloud NetApp Volumes。",
+    "POSIX共有に加えてSMBやマルチプロトコル、ONTAPベースのスナップショットおよびリージョン間レプリケーションが必要なエンタープライズファイル要件に適合する。",
+    [
+      "https://cloud.google.com/netapp/volumes/docs/overview",
+      "https://cloud.google.com/filestore/docs"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "サーバーレス実行基盤の使い分け",
+    "Cloud Storageへのファイル追加を契機に1分で終わる軽量変換を動かす処理と、数十のマイクロサービスをCRDやサイドカー制御付きで運用する基盤。それぞれ何を選ぶか？",
+    "単発のイベント駆動変換はCloud Run functions、複雑なK8s制御が必要ならGKE。",
+    "イベント契機の単一機能はCloud Run functions（またはCloud Run）で基盤運用を省き、Kubernetes APIやサービスメッシュ等の細かな統制が必要ならGKEを選ぶ。",
+    [
+      "https://cloud.google.com/functions/docs",
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "AI計算アクセラレータ設計",
+    "独自の大規模基盤モデルを分散学習し大規模バッチ推論も行いたい。汎用CPUインスタンスではなく基盤アーキテクチャに組み込む専用計算資源は？",
+    "要件とフレームワークに応じたGPUまたはTPU（AI Hypercomputer）。",
+    "行列演算を並列処理するGPUやGoogle設計のTPUを高速インターコネクト・ストレージと組み合わせることで、学習時間と推論単価を現実的な範囲へ抑えられる。",
+    [
+      "https://cloud.google.com/vertex-ai/docs",
+      "https://cloud.google.com/compute/docs"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "RAGによる生成AIグラウンディング",
+    "毎週改定される社内規程に基づく問い合わせ対応AIで、回答に出典リンクを付け、モデルの再学習なしで最新情報を反映させたい。採るべき設計パターンは？",
+    "検索拡張生成（RAG）を採用し、Vertex AI Search等で回答をグラウンディングする。",
+    "推論時に関連文書を検索して文脈へ渡すことで、ファインチューニングの頻度やハルシネーションを抑えつつ、出典明示と権限制御を両立できる。",
+    [
+      "https://cloud.google.com/gemini-enterprise-agent-platform/docs/grounding/overview",
+      "https://cloud.google.com/vertex-ai/docs"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "生成AIのモデルルーティング",
+    "社内の生成AI基盤で、定型メール要約は軽量モデルへ送り、複雑な規約解釈やコード生成だけを最上位推論モデルへ振り分ける構成を設計した。主な狙いは何か？",
+    "品質基準を満たしたまま、推論コストと応答レイテンシを最適化すること。",
+    "全リクエストを最大モデルへ送るとトークン単価と応答遅延が増大するため、タスク難易度に応じたモデルルーターを設けて費用対効果を高める。",
+    [
+      "https://cloud.google.com/vertex-ai/docs",
+      "https://cloud.google.com/architecture/framework/cost-optimization"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "グローバルL7負荷分散の選択",
+    "世界各地域の利用者へ単一のAnycast IPv4/IPv6アドレスでHTTPS配信し、最寄りエッジでTLS終端・Cloud CDN・Cloud Armorを統合したい。使うロードバランサは？",
+    "グローバル外部アプリケーションロードバランサ。",
+    "GoogleのグローバルエッジネットワークでHTTP(S)トラフィックを終端し、CDNキャッシュやWAF防御と連携しつつ複数リージョンのバックエンドへ最適ルーティングできる。",
+    [
+      "https://cloud.google.com/load-balancing/docs",
+      "https://cloud.google.com/armor/docs/cloud-armor-overview"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "内部ロードバランサのL7/L4選定",
+    "VPC内部でURLパス別のルーティングやmTLS終端を行いたいサービスと、元の送信元IPを保持したまま超低遅延でL4転送したいDBプロキシ。それぞれどの内部LBを選ぶか？",
+    "L7制御は内部アプリケーションロードバランサ、L4でIP保持や低遅延重視は内部パススルーネットワークロードバランサ。",
+    "Envoyベースのプロキシ型内部ALBは高度なHTTP制御が可能で、パススルーNLBはプロキシを介さず元のクライアントIPをバックエンドへそのまま届ける。",
+    [
+      "https://cloud.google.com/load-balancing/docs",
+      "https://cloud.google.com/vpc/docs/vpc"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "マルチクラウド専用物理接続",
+    "AWS上の既存基幹アプリとGoogle Cloud上のBigQuery分析基盤間で大量データを継続連携する。インターネットや第三者仲介を避け直接専用接続するサービスは？",
+    "Cross-Cloud Interconnect。",
+    "Google Cloudと他社パブリッククラウド間を物理的に直結し、暗号化オプションや高帯域・低遅延のプライベート通信経路を提供する。",
+    [
+      "https://cloud.google.com/network-connectivity/docs",
+      "https://cloud.google.com/interconnect/docs/concepts/overview"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "マルチクラウドデータの移動なし分析",
+    "AWS S3とAzure Blob Storageに保存されたペタバイト級の分析ログを、Google Cloudへコピー（エグレス課金発生）せずに共通SQLで集計・結合したい。使う機能は？",
+    "BigQuery Omni。",
+    "各クラウドリージョン内で実行される分散処理基盤により、S3やBlob上のデータを移動せずにBigQueryのSQLインタフェースから直接クエリできる。",
+    [
+      "https://cloud.google.com/bigquery/docs",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "ハブ＆スポーク型広域網設計",
+    "多数の支社拠点、オンプレミスのInterconnect、複数クラウドVPCをメッシュ接続した結果、経路管理が破綻している。一元的なハブ＆スポーク基盤を構築する製品は？",
+    "Network Connectivity Center（NCC）。",
+    "NCCのハブにVPCスポークやハイブリッドスポーク（Interconnect/VPN/SD-WAN）を集約することで、大規模トポロジーの接続性と経路管理を簡素化できる。",
+    [
+      "https://cloud.google.com/network-connectivity/docs",
+      "https://cloud.google.com/vpc/docs/vpc"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "移行戦略の選択基準",
+    "データセンター契約終了まで3か月しかなく改修要員が限られる業務VM群と、長期的にリリース速度を高めたい主力Webアプリ。移行方式をどう使い分けるか？",
+    "期限最優先の業務VM群はリホスト、長期成長を重視する主力アプリはリプラットフォームまたはリファクタリング。",
+    "まずリホストで迅速に撤退してリスクを切り離し、変更頻度の高いシステムに対してクラウドネイティブなマネージド基盤やコンテナ化へ段階的に投資する。",
+    [
+      "https://cloud.google.com/migration-center/docs/migration-center-overview",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "専有ハードウェアとBYOL設計",
+    "物理コア単位またはハードウェア隔離を要求する既存商用ソフトウェアをBYOLで持ち込む。通常のマルチテナントVMでは契約違反になる場合に選ぶCompute Engine構成は？",
+    "単一テナントノード（Sole-tenant node）。",
+    "物理ホストを単一顧客で占有できるため、物理コア数ベースのライセンス計算やホスト再配置ポリシー（ノードアフィニティ）などBYOL要件に適合する。",
+    [
+      "https://cloud.google.com/compute/docs",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "大容量データ移行のハイブリッド手法",
+    "オンプレミスNAS上の500TBの医療画像を1か月以内にCloud Storageへ移したいが、回線帯域が1Gbpsしかない。初期移行と日次差分をどう設計するか？",
+    "初回の大容量搬送にTransfer Applianceを用い、以降の増分同期にStorage Transfer Serviceを設定する。",
+    "物理アプライアンスで回線ボトルネックを回避して一括投入し、搬送中に増えた差分だけをオンラインのStorage Transfer Serviceで追従させる。",
+    [
+      "https://cloud.google.com/transfer-appliance/docs/4.0/overview",
+      "https://cloud.google.com/storage-transfer/docs/overview"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "規制準拠環境の迅速構築",
+    "厳格なデータ所在地、サポート要員の地域・属性制御、暗号鍵管理など規制産業向けコンプライアンス境界を一貫して適用したい。環境プロビジョニングに使うサービスは？",
+    "Assured Workloads。",
+    "規制フレームワークに応じたフォルダと組織ポリシー、KMS・Access Approval・ロケーション制約のガードレールを自動構成し、継続的なコンプライアンス維持を支援する。",
+    [
+      "https://cloud.google.com/assured-workloads/docs",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "サステナビリティを考慮した配置",
+    "実行時間に数時間の余裕がある大規模バッチ学習と定期解析で、温室効果ガス排出量を抑えたい。リージョン選定と効果測定で設計に組み込む指標は何か？",
+    "各リージョンのカーボンフリーエネルギー比率（CFE%）とCarbon Footprintの排出量データ。",
+    "低炭素リージョンでの処理実行（時間帯・場所の最適化）とCarbon FootprintのBigQueryエクスポートにより、環境負荷を定量追跡できる。",
+    [
+      "https://cloud.google.com/docs/sustainability/carbon-footprint",
+      "https://cloud.google.com/architecture/framework"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "本番DB負荷を抑えたCDC基盤",
+    "稼働中のOracleやPostgreSQLの本番DBへ重いバッチSELECTをかけずに、行単位の更新をほぼリアルタイムでBigQueryへ同期して分析したい。採用するサービスは？",
+    "Datastream。",
+    "サーバーレスな変更データキャプチャ（CDC）によりDBのトランザクションログ等から差分を安全に抽出し、BigQueryやCloud Storageへ継続連携できる。",
+    [
+      "https://cloud.google.com/datastream/docs",
+      "https://cloud.google.com/bigquery/docs"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "遅延イベントを含むストリーム集計",
+    "モバイル端末の通信断により順序が乱れたり数十分遅れて届いたりする行動イベントを、正確なイベント時刻基準のウィンドウで集計してBigQueryへ書き込む基盤は？",
+    "Dataflow（Apache Beam）。",
+    "イベント時刻、ウォーターマーク、許容遅延時間（Allowed Lateness）を統一モデルで扱え、バッチとストリームの双方をサーバーレスで自動スケール実行できる。",
+    [
+      "https://cloud.google.com/dataflow/docs",
+      "https://cloud.google.com/bigquery/docs"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "オーケストレーション製品の選定",
+    "複数Cloud Run APIをHTTP経由で条件分岐・リトライ連携したい場合と、BigQuery・Dataprocを跨ぐ複雑な日次データパイプラインDAGを運用したい場合の使い分けは？",
+    "軽量なAPI/サービス連携はWorkflows、データ基盤の複雑なDAG管理はCloud Composer。",
+    "Workflowsはサーバーレスで低待機コストの状態遷移に優れ、Cloud ComposerはマネージドApache Airflowの豊富なデータコネクタとDAG再実行管理に適する。",
+    [
+      "https://cloud.google.com/workflows/docs",
+      "https://cloud.google.com/composer/docs"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "SaaSマルチテナント分離設計",
+    "B2B SaaSで、専用暗号鍵・データ完全分離を契約条件とする大口顧客と、単価を抑えたい中小顧客を併存させる。アーキテクチャ上の分離モデルはどう組むべきか？",
+    "大口顧客にはプロジェクトやDB単位の単一テナント分離、一般顧客には論理分離のマルチテナントを併用するハイブリッド設計。",
+    "全顧客を完全物理分離すると運用・費用が破綻し、一律共有では規制・騒音隣人問題を満たせないため、階層とテナント識別子で分離レベルを選択可能にする。",
+    [
+      "https://cloud.google.com/architecture/framework",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "Compute Engineのリザベーション",
+    "突発的な負荷急増時やDRフェイルオーバー先で、他利用者の需要集中によるリソース枯渇（Stockout）を防ぎ確実にVM容量を確保しておくCompute Engineの機能は何か？",
+    "リザベーション（Reservations）。",
+    "指定したゾーン・マシンタイプ・台数の計算容量を事前に確保でき、DRや季節イベント時の起動失敗リスクを大幅に低減する。適用対象のCUDとも連携する。",
+    [
+      "https://cloud.google.com/compute/docs",
+      "https://cloud.google.com/architecture/framework/reliability"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Shared VPCの安全な許可制御",
+    "Shared VPCのサービスプロジェクト担当者が自分のVMへ任意のネットワークタグを付けてDB接続権限を奪う恐れがある。タグ偽装による権限昇格を防ぐファイアウォール対象指定は？",
+    "サービスアカウント指定、またはIAMで管理されるSecure Tags（ファイアウォールポリシー）。",
+    "従来のネットワークタグはインスタンス編集権限だけで書き換え可能だが、Secure Tagsやサービスアカウント指定はIAMによるバインド統制が効き境界を堅牢化できる。",
+    [
+      "https://cloud.google.com/firewall/docs/about-cloud-ngfw",
+      "https://cloud.google.com/vpc/docs/vpc"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "外向き固定IPのためのCloud NAT",
+    "外部IPを付与しないプライベートVM群から外部決済パートナーAPIへ接続する際、相手先のIP許可リストへ登録するため送信元IPを固定したい。どう構成するか？",
+    "手動割り当ての静的外部IPアドレスを指定したCloud NATを構成する。",
+    "自動割り当てではIPが動的変化する可能性があるため、固定予約した外部IP群をCloud NATへ手動割り当てし、ポート枯渇への余裕も見込んで設計する。",
+    [
+      "https://cloud.google.com/nat/docs",
+      "https://cloud.google.com/vpc/docs/vpc"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "双方向ハイブリッドDNS設計",
+    "Interconnect接続された環境で、VPC内のVMからオンプレミスの社内ホスト名を解決し、同時にオンプレミスからもVPCのプライベートDNSゾーンを引けるようにする構成は？",
+    "Cloud DNSの送信転送ポリシー（Outbound forwarding）と受信サーバーポリシー（Inbound server policy）を構成する。",
+    "送信転送ゾーンで社内ドメインの問い合わせをオンプレDNSへ流し、受信サーバーポリシーの転送IP宛にオンプレ側からGCP内部ゾーンを照会させる。",
+    [
+      "https://cloud.google.com/dns/docs",
+      "https://cloud.google.com/interconnect/docs/concepts/overview"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud RouterのBGP優先度制御",
+    "2拠点のDedicated InterconnectをActive/Passive構成にし、オンプレミスからGoogle Cloud VPCへ向かう通信をPrimary優先に誘導したい。Cloud Routerで何を設定するか？",
+    "Primary側BGPセッションのアドバタイズされたルート優先度（MED）を低く、Secondary側のMEDを高く設定する。",
+    "BGPではMED値が小さいほど優先される。なおグローバル動的ルーティング時はリージョン間コストが加算されるため、推奨範囲内で差を設計する。",
+    [
+      "https://cloud.google.com/interconnect/docs/concepts/overview",
+      "https://cloud.google.com/network-connectivity/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Private Google AccessとPSCの違い",
+    "外部IPなしのVMからCloud Storage等のGoogle APIへ閉域到達したい。サブネット設定だけで済む方式と、独自プライベートIP・VPC境界統制を付与できる方式はそれぞれ何か？",
+    "簡易設定はPrivate Google Access、独自IPと細かなルーティング・境界制御が必要ならPrivate Service Connect（PSC）エンドポイント。",
+    "Private Google Accessは既定ドメイン向けのサブネット設定であり、PSCはVPC内の指定プライベートIPにGoogle APIエンドポイントを配置し細かく統制できる。",
+    [
+      "https://cloud.google.com/vpc/docs/private-service-connect",
+      "https://cloud.google.com/vpc/docs/vpc"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud CDNと非公開オリジン保護",
+    "外部ALB＋Cloud CDNでCloud Storageの有料デジタルコンテンツを高速配信したいが、URL推測やバケット直リンクによるバイパスを防ぎたい。有効な組み合わせは？",
+    "バケットの公開アクセスを禁止してロードバランサ経由に限定し、Cloud CDNの署名付きURLまたは署名付きCookieを使う。",
+    "エッジキャッシュの高速性を維持しつつ、アプリが発行した期限・範囲付きの暗号署名付きリクエストのみをエッジで許可して不正取得を防ぐ。",
+    [
+      "https://cloud.google.com/cdn/docs",
+      "https://cloud.google.com/load-balancing/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "GKEの本番ネットワーク構成",
+    "GKEクラスタでPodにVPCセカンダリIPを直接割り当ててロードバランサとのネイティブ連携を有効にし、さらにeBPFベースの高効率ネットワークポリシーを適用する構成は？",
+    "VPCネイティブクラスタ（エイリアスIP）とGKE Dataplane V2を有効にする。",
+    "コンテナネイティブ負荷分散（NEG連携）が可能になり、Dataplane V2によりkube-proxyやレガシーiptablesより高速で可観測性の高い通信制御を行える。",
+    [
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview",
+      "https://cloud.google.com/vpc/docs/vpc"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "マルチリージョンGKE負荷分散",
+    "2つのリージョンのGKEクラスタへ同一マイクロサービスを展開し、単一グローバルVIPで最寄りクラスタへ誘導しつつリージョン障害時は別リージョンへ逃がしたい。使う機能は？",
+    "Multi-cluster Gateway（またはMulti-cluster Ingress）。",
+    "複数クラスタに跨るIngress/Gatewayリソースをフリート単位で管理し、クロスリージョンのヘルスチェックと自動フェイルオーバーを統合制御できる。",
+    [
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview",
+      "https://cloud.google.com/load-balancing/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud Runからの直接VPC接続",
+    "Cloud RunサービスからVPC内部のCloud SQLやMemorystoreへプライベート通信したい。サーバーレスVPCアクセスコネクタ用のVM群を管理せずに接続する推奨設定は？",
+    "Direct VPC egress（ダイレクトVPC下り通信）。",
+    "専用のコネクタインスタンスを作成・スケーリングする必要がなく、帯域上限やレイテンシ、費用効率に優れたVPC内部通信を実現できる。",
+    [
+      "https://cloud.google.com/run/docs/securing/using-vpc",
+      "https://cloud.google.com/run/docs/configuring/services/containers"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud StorageのAutoclass活用",
+    "アクセス頻度が読めない数千万オブジェクトをCloud Storageに保管する際、古いオブジェクトのコストを下げつつ突然の再アクセス時の取り出し課金を避けたい。使う機能は？",
+    "Cloud StorageのAutoclass。",
+    "オブジェクトごとの最終参照状況に応じてStandard〜Archiveへ自動遷移させ、かつAutoclass管理下ではデータ取り出し料金や早期削除料金が発生しない。",
+    [
+      "https://cloud.google.com/storage/docs/autoclass",
+      "https://cloud.google.com/storage/docs/lifecycle"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "デュアルリージョンの短RPO複製",
+    "国内2リージョンへデータ所在地を限定しつつ、片方のリージョン障害時にも直近15分以内のオブジェクトを確実に保護したい。Cloud Storageで選ぶ設定は？",
+    "デュアルリージョンバケットを作成し、Turbo Replication（ターボレプリケーション）を有効にする。",
+    "指定した2リージョン間へデータを制約しつつ、新規書き込みオブジェクトの大部分を15分以内RPO目標で非同期複製できる。",
+    [
+      "https://cloud.google.com/storage/docs",
+      "https://cloud.google.com/architecture/disaster-recovery"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "承認済みVMイメージの継続運用",
+    "セキュリティパッチ適用済みの独自ゴールデンイメージを毎週作り直している。MIGテンプレートやTerraformが最新イメージを人手変更なしで参照し続けられる仕組みは？",
+    "カスタムイメージをImage Family（イメージファミリー）に登録して運用する。",
+    "イメージファミリーを指定すれば常に最新の非推奨化されていないイメージが解決され、旧版の非推奨化（Deprecate）やロールバックも統制しやすい。",
+    [
+      "https://cloud.google.com/compute/docs",
+      "https://cloud.google.com/compute/docs/instance-groups"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "VM・DBの一元バックアップ保護",
+    "Compute EngineやOracle/SAP、VMware Engineを含む複数ワークロードのバックアップ取得、保持ポリシー、DR復元を一元管理したい。採用するマネージドサービスは？",
+    "Backup and DR Service。",
+    "アプリケーション整合性を保った増分バックアップ（Forever incremental）と集中保管庫管理により、ランサムウェア対策やDR時の迅速復旧を一本化できる。",
+    [
+      "https://cloud.google.com/backup-disaster-recovery/docs",
+      "https://cloud.google.com/architecture/disaster-recovery"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "GKEのワークロードまるごと保護",
+    "GKE上のステートフルアプリについて、永続ボリューム（PV）のデータだけでなくDeploymentやConfigMap、SecretなどKubernetesリソース一式を復旧可能にしたい。使う機能は？",
+    "Backup for GKE。",
+    "クラスタ状態と永続データの双方を整合性を保ってスナップショット取得でき、同一クラスタまたは別リージョンのGKEクラスタへ選択的に復元できる。",
+    [
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview",
+      "https://cloud.google.com/backup-disaster-recovery/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "標準イベントルーターの構築",
+    "Cloud Storageの変更、Cloud Audit Logsの特定API操作、外部SaaSからのカスタムイベントを統一形式（CloudEvents）でフィルタし、Cloud RunやWorkflowsへルーティングする基盤は？",
+    "Eventarc。",
+    "多様なGoogle Cloudソースやカスタムソースからのイベント購読・フィルタリング・配送をサーバーレスに統一でき、送信側と処理側を疎結合に保てる。",
+    [
+      "https://cloud.google.com/eventarc/docs/overview",
+      "https://cloud.google.com/workflows/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "配送レート制御が必要な非同期処理",
+    "外部パートナーAPIが「毎秒10リクエストまで」という厳しい上限を持つ。登録された大量の非同期ジョブを速度制限・遅延実行・個別リトライ制御しながら送り出すサービスは？",
+    "Cloud Tasks。",
+    "Pub/Subが大量のイベントストリーミング・ファンアウトに適するのに対し、Cloud Tasksはキューごとの最大ディスパッチ速度や実行予定時刻を細かく制御できる。",
+    [
+      "https://cloud.google.com/tasks/docs",
+      "https://cloud.google.com/pubsub/docs/subscriber"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "VPC内部通信の侵入検知",
+    "本番VPC内のVM間通信（東西トラフィック）および外部との通信ペイロードを検査し、既知のマルウェアやC2通信、エクスプロイトの兆候を検知したい。マネージドサービスは？",
+    "Cloud IDS（Intrusion Detection Service）。",
+    "VPCパケットミラーリングを活用して帯域性能に影響を与えずに深いパケット検査を行い、高精度な脅威アラートをCloud LoggingやSCCへ出力する。",
+    [
+      "https://cloud.google.com/ids/docs",
+      "https://cloud.google.com/vpc/docs/vpc"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "Kubernetes Gateway API",
+    "GKE上でクラスタ管理者（Gateway）とアプリ開発者（HTTPRoute）の責務を分離し、カナリア分割やヘッダ一致など高度なL7トラフィック制御を標準表現するAPIは何か？",
+    "Gateway API（GKE Gatewayコントローラ）。",
+    "従来Ingressのアノテーション乱立を解消し、単一クラスタからマルチクラスタまで一貫したL4/L7負荷分散リソース管理を提供する。",
+    [
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview",
+      "https://cloud.google.com/load-balancing/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "JITによる一時特権昇格",
+    "本番プロジェクトの常用権限は最小限の閲覧のみとし、緊急保守時だけ他者の承認と理由入力を経て2時間だけ編集ロールを貸与したい。導入するIAM機能は？",
+    "Privileged Access Manager（PAM）。",
+    "ジャストインタイム（JIT）の一時的な特権昇格に多段階承認・有効期限・監査証跡を組み込み、常時特権（Standing privilege）による侵害リスクを排除できる。",
+    [
+      "https://cloud.google.com/iam/docs/overview",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Owner権限をも抑止する拒否制御",
+    "組織内のどのプロジェクトに誤ってOwnerやStorage Adminが付与されても、監査用バケットの削除権限だけは確実に拒否したい。IAMで適用するポリシーは？",
+    "IAM Deny Policy（拒否ポリシー）。",
+    "DenyポリシーはAllowポリシーより優先して評価されるため、上位やプロジェクトで広い許可ロールが付与されていても特定プリンシパルの危険操作を確実に遮断できる。",
+    [
+      "https://cloud.google.com/iam/docs/overview",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "利用実績に基づくIAM縮小",
+    "複数年の運用でプロジェクトに過剰なEditorロールや未使用権限が蓄積している。過去の実アクセス履歴を分析し、安全に削減できるロール候補を提示させる機能は？",
+    "IAM Recommender。",
+    "実際のAPI利用履歴に基づき不要な権限を取り除いた置換ロール案を自動算出し、運用中の業務を止めずに段階的な最小権限化を進められる。",
+    [
+      "https://cloud.google.com/iam/docs/overview",
+      "https://cloud.google.com/recommender/docs/overview"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "端末状態を含むゼロトラスト認可",
+    "社内管理ツールへのアクセスを、企業SSOの認証成功だけでなく「暗号化・最新OS済みの会社管理端末かつ承認地域からの接続」に限定したい。組み合わせる機能は？",
+    "Access Context ManagerとIdentity-Aware Proxy（IAP）。",
+    "Endpoint Verification等で端末姿勢やネットワーク条件をアクセスレベルとして定義し、IAPによるリソース毎の細かなコンテキスト認識アクセスを強制する。",
+    [
+      "https://cloud.google.com/iap/docs",
+      "https://cloud.google.com/vpc-service-controls/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "使用中データのハードウェア保護",
+    "複数社で機密医療データを共同分析する際、保存時と通信時だけでなく計算中のメモリ上の平文データもクラウド基盤や運用管理者から秘匿したい。採用する技術基盤は？",
+    "Confidential Computing（Confidential VM / Confidential Space等）。",
+    "CPUのハードウェア暗号化機構（AMD SEVやIntel TDX等）とリモート構成証明（Attestation）により、処理中のメモリ内容まで第三者・事業者から隔離する。",
+    [
+      "https://cloud.google.com/confidential-computing/docs",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "外部KMSでの暗号鍵主権維持",
+    "規制要件により暗号鍵の実体をGoogle CloudのKMS内にも保管せず、自社管理下の外部KMS/HSMに残したまま、Google側の復号要求ごとに理由確認と遮断を行いたい。使う方式は？",
+    "Cloud External Key Manager（Cloud EKM）。",
+    "鍵のマテリアルをGoogle Cloud外に保持し、Key Access Justificationsと併用することで、クラウド側でのデータアクセス可否を外部から直接制御できる。",
+    [
+      "https://cloud.google.com/kms/docs",
+      "https://cloud.google.com/assured-workloads/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "事業者アクセス監査と事前承認",
+    "障害対応等でGoogleの担当者が顧客環境のデータにアクセスする際、必ずそのログをニアリアルタイムで受け取り、さらに顧客側の事前承認なしには開けないよう統制する仕組みは？",
+    "Access Transparency（監査ログ）とAccess Approval（事前承認）。",
+    "Access Transparencyがアクセス理由を含む監査証跡を残し、Access Approvalが顧客の暗号署名付き承認が揃うまでサポート担当者のアクセスを技術的にブロックする。",
+    [
+      "https://cloud.google.com/assured-workloads/access-transparency/docs",
+      "https://cloud.google.com/assured-workloads/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "組織ポリシーの段階的適用",
+    "全プロジェクトへ「VMの外部IP禁止」や「公開バケット禁止」を適用する前に、現行の正当なシステムがどれほど影響を受けるか本番を止めずに事前把握したい。採るべき手順は？",
+    "組織ポリシーのドライランモード（Dry-run policy）を有効にして違反ログを監視する。",
+    "実際の拒否を行わずに監査ログへ違反イベントを記録できるため、例外設計や事前修正を完了してから安全に強制ポリシーへ切り替えられる。",
+    [
+      "https://cloud.google.com/iam/docs/overview",
+      "https://cloud.google.com/asset-inventory/docs/overview"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "組織階層のファイアウォール統合",
+    "数百ある開発プロジェクトそれぞれでファイアウォールルールを書かせず、組織やフォルダ階層で共通の遮断ルールを強制し、さらにL7アプリ識別やIPS防御も適用したい。使う機能は？",
+    "階層型ファイアウォールポリシーとCloud NGFW（Enterpriseティア）。",
+    "リソース階層からの継承で一貫した境界防御を下位VPCへ強制し、Cloud NGFW EnterpriseのIPS機能でL7脅威シグネチャ検査も統合できる。",
+    [
+      "https://cloud.google.com/firewall/docs/about-cloud-ngfw",
+      "https://cloud.google.com/vpc/docs/vpc"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "自動適応型のL7攻撃防御",
+    "外部公開ECサイトに対して普段とは異なるパターンのL7 DDoS攻撃や自動化された不正アクセスが急増した。正常トラフィックを学び攻撃検知と緩和ルール提案を自動化する機能は？",
+    "Cloud Armor Adaptive Protection。",
+    "MLモデルで平常時の通信傾向を学習し、異常トラフィックの署名付き特徴を抽出して、悪性パターンのみを遮断するWAFルールの提案と適用を支援する。",
+    [
+      "https://cloud.google.com/armor/docs/cloud-armor-overview",
+      "https://cloud.google.com/load-balancing/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "スケーラブルなプライベートPKI",
+    "Cloud Service MeshのmTLSや多数のIoT機器認証のため、高可用で大量のプライベート証明書を自動発行・失効管理したいが、自前CAサーバーの運用は避けたい。使うサービスは？",
+    "Certificate Authority Service（CAS）。",
+    "マネージドで高スループットなプライベート認証局階層を構築でき、短期証明書の自動発行やWorkload証明書との統合を低運用負荷で実現する。",
+    [
+      "https://cloud.google.com/certificate-authority-service/docs",
+      "https://cloud.google.com/service-mesh/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "SLSA準拠のサプライチェーン防御",
+    "ソース変更から本番GKE配備までの改ざんを防ぐため、ビルド来歴（Provenance）の自動生成、重大脆弱性チェック、検証済みイメージのみの配備強制を実現するサービス構成は？",
+    "Cloud Build（来歴生成）、Artifact Analysis（脆弱性スキャン）、Binary Authorizationの組み合わせ。",
+    "信頼できるCIパイプラインで作成した署名付き来歴と脆弱性検査結果の双方をAttestorで検証し、基準未達イメージのデプロイをGKE側で確実に拒否する。",
+    [
+      "https://cloud.google.com/binary-authorization/docs/overview",
+      "https://cloud.google.com/build/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "分析データの動的マスキング",
+    "BigQueryの顧客テーブルに混入した個人情報（PII）を自動検出・分類し、一般アナリストには一部マスク表示、承認済み担当者のみ原文参照とする設計で組み合わせる機能は？",
+    "Sensitive Data ProtectionとBigQueryのポリシータグ／データマスキング機能。",
+    "PIIの自動発見結果をもとに列単位のポリシータグと動的マスキングルールを紐付けることで、テーブルを複製せずにロール別の安全なデータ公開を実現できる。",
+    [
+      "https://cloud.google.com/sensitive-data-protection/docs",
+      "https://cloud.google.com/bigquery/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "VPC SCの安全な本番展開",
+    "既存の本番プロジェクト群をVPC Service Controlsの境界で囲みたいが、外部API連携や運用ツールが予期せず遮断されるリスクがある。影響を事前に検証する手法は？",
+    "VPC Service Controlsのドライラン境界（Dry-run perimeter）を設定し、違反監査ログを精査する。",
+    "通信を実際には止めずに境界違反となるアクセス元やAPI呼び出しを洗い出し、Ingress/Egressルールを調整してから本番境界（Enforced）へ昇格させる。",
+    [
+      "https://cloud.google.com/vpc-service-controls/docs",
+      "https://cloud.google.com/logging/docs/routing/overview"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "外部CIの属性ベース認証制限",
+    "GitHub ActionsからWorkload Identity FederationでGCPへデプロイする際、同じGitHub組織内の別リポジトリや開発ブランチからの本番変更トークン交換を防ぎたい。何を設定する？",
+    "Workload Identityプロバイダの属性条件（Attribute condition）で特定リポジトリや保護ブランチのみに限定する。",
+    "OIDCトークンのクレーム（repositoryやref等）をプロバイダ側のCEL条件で検証することで、許可されていないワークフローからの短期認証取得を入口で拒否できる。",
+    [
+      "https://cloud.google.com/iam/docs/overview",
+      "https://cloud.google.com/build/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "マルチテナントGKEのカーネル隔離",
+    "顧客がアップロードした任意スクリプトを実行するコンテナ群をGKE上で動かす際、コンテナ脱出による同一ノード上の他顧客データ侵害を防ぎたい。追加するGKEの分離機構は？",
+    "GKE Sandbox（gVisor）を有効化し、各PodにWorkload Identityを分離適用する。",
+    "ユーザー空間カーネルでシステムコールを仲介してホストOSカーネルへの直接到達を遮断し、さらにPod毎の最小権限IAMで横方向の権限侵害も抑える。",
+    [
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview",
+      "https://cloud.google.com/iam/docs/overview"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "統合セキュリティ態勢と準拠管理",
+    "組織内の全プロジェクトを対象に、設定ミス（公開ストレージ等）、OS/コンテナ脆弱性、ランタイム脅威を統合検知し、CISやPCI DSS等の準拠状況を継続監視するサービスは？",
+    "Security Command Center（SCC）。",
+    "クラウド資産全体のリスクと攻撃パスを一元的に可視化し、コンプライアンスベンチマークに対する継続評価と迅速な是正ワークフローを提供する。",
+    [
+      "https://cloud.google.com/security-command-center/docs",
+      "https://cloud.google.com/asset-inventory/docs/overview"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "カスタム組織ポリシー制約",
+    "Google Cloud標準の既定制約では表現できない「GKEノード自動アップグレード無効化の禁止」など自社固有の構成ルールをCEL式で定義し組織全体へ強制する機能は？",
+    "カスタム組織ポリシー制約（Custom organization policy constraints）。",
+    "リソース作成・更新時の具体的なフィールド値をCELで評価でき、ガードレールを企業独自のセキュリティ基準や運用ポリシーへ柔軟に適合させられる。",
+    [
+      "https://cloud.google.com/iam/docs/overview",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "CUD種別の最適な組み合わせ",
+    "3年間リージョンとマシンファミリー固定で動く基幹VM群と、今後Cloud Runへの移行やリージョン見直しを予定しているアプリ群。確約利用割引（CUD）をどう組み合わせるか？",
+    "安定固定の基幹VMには割引率の高いリソースベースCUD、変更余地がある基盤には支出ベース（Flexible）CUDを適用する。",
+    "変更不可で縛りの強いリソースベースCUDを長期安定部分に限定し、将来アーキテクチャが変わり得る領域には柔軟性の高い支出ベースCUDを充てることで無駄を防ぐ。",
+    [
+      "https://cloud.google.com/docs/get-started/committed-use-discounts",
+      "https://cloud.google.com/architecture/framework/cost-optimization"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "BigQuery課金モデルの最適化",
+    "日次の定型集計に加え、月末に大規模アドホック分析が急増するBigQuery環境。オンデマンド課金からBigQuery Editionsへ移行すべきか判断する際の分析基準は？",
+    "過去の平均・ピーク時のスキャンバイト数とスロット消費実績を比較し、ベースライン＋自動スケールスロットの総費用を評価する。",
+    "一定以上のクエリ量がある場合はEditionsの自動スケーリングスロットと圧縮ストレージ課金、および年間確約の組み合わせが単価予測性と費用最適化に優れる。",
+    [
+      "https://cloud.google.com/bigquery/docs",
+      "https://cloud.google.com/architecture/framework/cost-optimization"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "組織横断のFinOps実践基盤",
+    "複数事業部が共通のGoogle Cloud請求アカウントを使う環境で、事業部別のコスト配賦、アイドル資源の推奨削減、CUDカバー率の継続改善を定着させたい。整備する仕組みは？",
+    "標準化したリソースラベル／フォルダ階層、BillingのBigQueryエクスポート、およびFinOps Hubの活用。",
+    "組織構造とラベルで帰属を明確化し、FinOps Hubで推奨事項や確約割引の利用効率を可視化することで、技術と財務が連携したコスト最適化サイクルを回せる。",
+    [
+      "https://cloud.google.com/billing/docs/how-to/finops-hub",
+      "https://cloud.google.com/billing/docs/how-to/export-data-bigquery"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "ネットワークエグレス費の抑制",
+    "別リージョンのVMからCloud Storageを大量参照し、さらにインターネットへも大容量ファイルを直接返しているため転送料金（Egress）が急膨張している。改善設計は？",
+    "処理コンピュートとバケットを同一リージョンへ配置し、外部配信の前面へCloud CDNを導入してキャッシュヒット率を高める。",
+    "同一リージョン内通信にしてリージョン間転送料をなくし、外部向けはCloud CDNエッジから配信することでオリジンからの高額な送出トラフィックを削減できる。",
+    [
+      "https://cloud.google.com/cdn/docs",
+      "https://cloud.google.com/architecture/framework/cost-optimization"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Storageクラス誤用の是正",
+    "数日で書き換えて削除する一時ファイルを「GB単価が最安」という理由でArchiveクラスへ保存した結果、逆に請求額が大幅に跳ね上がった。原因と是正策は何か？",
+    "最短保存期間（365日）未満の早期削除料金とデータ取り出し料金が発生しているため、利用形態に合うStandardまたはAutoclassへ変更する。",
+    "Nearline/Coldline/Archiveは長期低頻度保管向けであり、頻繁な読み書きや短命データには保存単価以外の課金要素が大きく上乗せされる。",
+    [
+      "https://cloud.google.com/storage/docs/lifecycle",
+      "https://cloud.google.com/storage/docs/autoclass"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "BigQueryの二段階物理最適化",
+    "数十TBのイベントテーブルに対し「過去7日分」かつ「特定tenant_id」の検索が9割を占める。日付パーティション分割に加えてスキャン量と実行時間をさらに縮める表設計は？",
+    "日付列でのパーティション分割に加え、tenant_idなど高頻度フィルタ列でクラスタリング（Clustering）を設定する。",
+    "パーティションで対象日だけを絞り、さらにクラスタリングによるブロック単位のソートとプルーニングで不要なテナント行の読み取りをスキップできる。",
+    [
+      "https://cloud.google.com/bigquery/docs/best-practices-performance-compute",
+      "https://cloud.google.com/bigquery/docs"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "読み取り集中のキャッシュ設計",
+    "ECサイトの商品詳細ページ閲覧が集中してCloud SQLのCPUが限界に近いが、商品情報の更新頻度は数分に1回程度。レプリカ増設以外にアプリ層で効く性能・費用改善は？",
+    "Memorystore（Redis/Valkey）を前面に置くCache-asideパターンを導入し、適切なTTLと更新時のキャッシュ無効化を設計する。",
+    "同一商品への反復参照をDBへ到達させずミリ秒未満で応答でき、DB負荷の劇的軽減と高価なDBインスタンスの過剰スケール回避につながる。",
+    [
+      "https://cloud.google.com/memorystore/docs",
+      "https://cloud.google.com/architecture/framework"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Spannerのホットスポット解消",
+    "Spannerで自動採番の連番や作成日時タイムスタンプを主キーの先頭にしたところ、負荷増加時に単一スプリットへ書き込みが集中してスループットが頭打ちになった。どう設計し直すか？",
+    "UUIDv4の利用、連番のビット反転、または複合主キー先頭へのハッシュ接頭辞付与によりキーを均等分散させる。",
+    "単調増加キーは最後のスプリットへ書き込みを集中させるため、キー空間全体に書き込みが散る設計へ変えることで水平分散スケーリングを引き出せる。",
+    [
+      "https://cloud.google.com/spanner/docs",
+      "https://cloud.google.com/architecture/framework/reliability"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "DORA指標による開発プロセス評価",
+    "CI/CD基盤とクラウドネイティブ開発への投資効果を技術・事業の両面で継続評価したい。デリバリー速度と安定性の双方を測る代表的な4つの指標（DORAメトリクス）は？",
+    "デプロイ頻度、変更のリードタイム、変更障害率、サービス復元時間（MTTR）。",
+    "速度（頻度・リードタイム）と安定性（変更障害率・復元時間）を対にして計測することで、品質を犠牲にしたリリースや過度な承認停滞を見抜ける。",
+    [
+      "https://cloud.google.com/architecture/framework/operational-excellence",
+      "https://cloud.google.com/deploy/docs/overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Spot VM適用のアプリ改修要件",
+    "毎晩数時間かかるバッチ解析を通常VMからSpot VMへ切り替えて計算費用を大幅削減したい。プリエンプション（中断）時でも安全かつ確実に完了させる設計変更は何か？",
+    "処理を小さな冪等タスクに分割して途中経過をチェックポイント保存し、停止通知に応じた退避と自動再試行を実装する。",
+    "Spot VMはいつでも回収され得るため、長時間モノリシック処理のままだとやり直しコストが増大する。細粒度タスクと外部状態保存が前提となる。",
+    [
+      "https://cloud.google.com/compute/docs",
+      "https://cloud.google.com/architecture/framework/cost-optimization"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "ダークデータ削減と環境負荷低減",
+    "数年間誰にも参照されていない分析中間テーブル、未接続の永続ディスク、期限切れスナップショットが放置されている。費用と環境負荷（CO2）を同時に減らすプロセスは？",
+    "データ分類・保持ポリシーと自動削除ライフサイクルを設定し、孤立リソースの定期棚卸しとクリーンアップを自動化する。",
+    "価値を生まないダークデータの蓄積を止めることでストレージ費用だけでなく電力・冷却に伴う排出負荷を継続的に削減できる。",
+    [
+      "https://cloud.google.com/docs/sustainability/carbon-footprint",
+      "https://cloud.google.com/recommender/docs/overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "過剰なサービス分割の最適化",
+    "機能ごとに細かくマイクロサービス分割した結果、1処理あたりのRPC連鎖による遅延増大と、各チーム間のリリース調整・分散整合性コストが開発を遅らせている。改善方針は？",
+    "業務境界（Bounded Context）と変更サイクルを分析し、密結合なサービス群を適切に統合（モジュラモノリス等）して通信境界を見直す。",
+    "過度なネットワーク境界はレイテンシ・障害点・運用複雑性を増やすため、独立デプロイや負荷特性分離が真に必要な単位でサービス粒度を最適化する。",
+    [
+      "https://cloud.google.com/architecture/framework",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "エフェメラル環境による検証高速化",
+    "共通のステージング環境が1つしかなく、複数チームの結合検証が順番待ちとなりリリースサイクルが停滞している。技術・事業プロセスを改善する解決策は？",
+    "IaCとCI/CDを組み合わせ、プルリクエストや機能単位で一時的な（エフェメラル）テスト環境を自動構築し検証後に自動削除する。",
+    "環境待ちのボトルネックをなくして変更のリードタイムを短縮しつつ、検証完了後の自動破棄により常時稼働テスト環境の無駄な課金も抑えられる。",
+    [
+      "https://cloud.google.com/infrastructure-manager/docs/overview",
+      "https://cloud.google.com/architecture/framework/cost-optimization"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "チャット的なAPI呼び出しの最適化",
+    "モバイルアプリが1画面を表示するのにバックエンドへ15回直列のREST呼び出しを行っており、モバイル回線環境での表示遅延とAPI処理負荷が高い。改善設計は？",
+    "BFF（Backend for Frontend）や集約エンドポイントで画面単位に必要なデータをまとめて返し、ペイロード圧縮とキャッシュを併用する。",
+    "クライアントとクラウド間のラウンドトリップ回数を減らすことで体感速度を大幅に改善でき、不要なプロキシ処理や帯域消費も削減できる。",
+    [
+      "https://cloud.google.com/apigee/docs",
+      "https://cloud.google.com/architecture/framework"
+    ]
+  ],
+  [
+    "d4",
+    "term",
+    "キャパシティプランニング",
+    "季節繁忙期や新機能公開に先立ち、過去の成長傾向や負荷試験結果から必要リソース・クォータ・依存限界を算出して過不足を防ぐ技術分析プロセスを何と呼ぶか？",
+    "キャパシティプランニング（容量計画）。",
+    "単なるCPU予測にとどまらず、クォータ上限、DB接続数、外部API制限、オートスケール追従速度まで含めて事前検証し計画的な確保につなげる。",
+    [
+      "https://cloud.google.com/architecture/framework/reliability",
+      "https://cloud.google.com/architecture/framework/operational-excellence"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Terraform状態管理と競合防止",
+    "複数チームが単一の巨大なTerraform設定をローカル実行しており、tfstateファイルの競合破損や無関係チームへの誤変更が起きている。IaC実装をどう統制するか？",
+    "GCSリモートバックエンド（バージョニング・ロック）またはInfrastructure Managerを使い、責務層ごとにStateを分割してCI/CDから適用する。",
+    "ネットワーク基盤・共有DB・アプリ層のように変更頻度と影響範囲でStateを分離し、PRレビューとロック付き自動適用に統一することで事故を防げる。",
+    [
+      "https://cloud.google.com/infrastructure-manager/docs/overview",
+      "https://cloud.google.com/storage/docs"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "マルチクラスタGKEのGitOps統制",
+    "10個のGKEクラスタに対して担当者が個別にkubectl applyしており設定差異とセキュリティ基準違反が頻発している。宣言的同期とポリシー強制を実現する実装構成は？",
+    "Config Sync（GitOps）でGit上の構成を自動同期し、Policy Controller（OPA Gatekeeper）で禁止設定をデプロイ時に拒否する。",
+    "人手によるクラスタ直接変更をなくし、Gitレビュー済みのマニフェストだけを継続収束させつつ、特権コンテナ禁止等のガードレールをクラスタ側で自動強制できる。",
+    [
+      "https://cloud.google.com/kubernetes-engine/config-sync/docs/overview",
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Feature Flagsによる安全リリース",
+    "大規模刷新コードを継続的に本番デプロイしつつ、顧客ごとの段階公開や問題発生時の1秒未満での即時無効化を再デプロイなしで行いたい。採用するリリース手法は？",
+    "フィーチャーフラグ（Feature Flags）を導入し、コードのデプロイと機能のリリースを分離する。",
+    "暗黙デプロイ（Dark Launch）として先にコードを本番へ載せ、実行時フラグで対象ユーザーを徐々に広げ、異常時はコンテナ戻しを待たずに機能だけ遮断できる。",
+    [
+      "https://cloud.google.com/architecture/framework/operational-excellence",
+      "https://cloud.google.com/deploy/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "Blue/Green展開とDB互換性",
+    "ランタイム刷新を含む新版（Green）を本番相当で事前検証し、ロードバランサで旧版（Blue）から一括切替・即戻しできるようにしたい。DB共有時に必須となる実装条件は？",
+    "BlueとGreenの両バージョンが同時に読み書きできるよう、DBスキーマの後方互換性（Expand-Contract）を維持する。",
+    "アプリ環境を二重化しても共有DBに非互換な列削除や型変更を行うと即切り戻しが破綻するため、互換維持の段階変更と切替手順を組み合わせる。",
+    [
+      "https://cloud.google.com/load-balancing/docs",
+      "https://cloud.google.com/deploy/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "最小停止時間のマネージドDB移行",
+    "オンプレミスのPostgreSQLを最小限のダウンタイムでCloud SQLまたはAlloyDBへ移行したい。初期スナップショット転送からCDC差分追従・昇格切替までを担うサービスは？",
+    "Database Migration Service（DMS）の継続的（Continuous）移行ジョブ。",
+    "初期フルロード中も継続複製で差分を追い続け、切替ウィンドウで書込み停止と最終同期を確認した後に移行先DBを昇格（Promote）できる。",
+    [
+      "https://cloud.google.com/database-migration/docs",
+      "https://cloud.google.com/alloydb/docs"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "VM移行のテストクローン検証",
+    "数十台のオンプレミスVMをウェーブ単位でCompute Engineへ移行する。本番切替前に業務停止なしでコピー先VMの起動・疎通検証を繰り返したい場合に使うサービスは？",
+    "Migrate to Virtual Machines。",
+    "バックグラウンドでディスク複製を維持しながらテストクローンを独立VPCで起動検証でき、本番カットオーバー時の停止時間と失敗リスクを抑えられる。",
+    [
+      "https://cloud.google.com/migrate/virtual-machines/docs",
+      "https://cloud.google.com/migration-center/docs/migration-center-overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "カットオーバー前のDNS TTL短縮",
+    "オンプレミスからGoogle Cloudのロードバランサへドメインを切り替える本番移行で、切替後に旧環境へアクセスが残り続ける時間を減らすため事前実装すべき準備は何か？",
+    "切替実施の十分な期間（従来のTTL以上）前から対象DNSレコードのTTLを短い値（例：60秒など）へ引き下げておく。",
+    "切替当日にTTLを下げても既存リゾルバに古い長いTTLがキャッシュされていると効果がないため、事前計画で段階的にTTLを短縮し切り戻し迅速性も確保する。",
+    [
+      "https://cloud.google.com/dns/docs",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "CIとCDの権限境界分離",
+    "プルリクエストの自動テストを実行するCIサービスアカウントに本番デプロイ権限まで付けた結果、悪意あるPRで本番設定を変更され得る。パイプライン権限をどう分割すべきか？",
+    "ビルド・テスト（CI）と本番配備（CD/Cloud Deploy）のサービスアカウントと実行境界を分離し、承認済みかつ署名された成果物のみ昇格させる。",
+    "PR起点の信頼境界と本番変更境界を切り離すことで、ビルド工程の侵害が即座に本番クラスタや本番シークレット漏えいへ直結するのを防げる。",
+    [
+      "https://cloud.google.com/build/docs",
+      "https://cloud.google.com/deploy/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "モノレポのビルド高速化と清掃",
+    "複数マイクロサービスを含むリポジトリで毎回全サービスをフルビルドし、Artifact Registryの古いイメージも無制限に増えている。CI/CDパイプラインの実装改善策は？",
+    "変更パスフィルタによる対象限定ビルドとレイヤキャッシュを導入し、Artifact Registryのクリーンアップポリシーで古いタグ・イメージを自動整理する。",
+    "ビルド時間とレジストリストレージ費用の双方を抑制しつつ、現在稼働中や直近ロールバック対象のイメージは誤削除されないよう保持ルールを設計する。",
+    [
+      "https://cloud.google.com/build/docs",
+      "https://cloud.google.com/artifact-registry/docs"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "手動構築環境のTerraform取込",
+    "コンソールから手作業で作られた稼働中の本番VPCやCloud SQLを、サービス停止や再作成を伴わずにTerraform管理下へ移行したい。実装チームが最初に取るべき手順は？",
+    "Cloud Asset InventoryのTerraformエクスポートやimportブロックで現行状態をStateへ取り込み、planで破壊的差分がないことを確認する。",
+    "いきなり新規定義をapplyすると既存リソースと衝突または置換削除される恐れがあるため、インポート後の差分ゼロ確認を必須ゲートにする。",
+    [
+      "https://cloud.google.com/asset-inventory/docs/overview",
+      "https://cloud.google.com/infrastructure-manager/docs/overview"
+    ]
+  ],
+  [
+    "d5",
+    "scenario",
+    "API破壊的変更の段階移行",
+    "外部パートナーが利用中のAPIレスポンス形式を刷新したいが、一斉切替すると連携先アプリが停止する。API管理基盤（Apigee等）で取るべき移行運用は？",
+    "バージョン番号付きエンドポイントで新旧版を並行稼働させ、旧版の呼び出し元を計測・非推奨通知したうえで移行完了後に段階廃止する。",
+    "Apigeeの解析機能で旧バージョンを利用し続けるパートナーを特定して個別フォローでき、後方互換を保った安全な世代交代を実現できる。",
+    [
+      "https://cloud.google.com/apigee/docs",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ],
+  [
+    "d5",
+    "term",
+    "構成ドリフト（Configuration Drift）",
+    "IaCコードで宣言された望ましいインフラ構成と、手動変更や緊急対処の蓄積によって本番環境に実際に存在する設定との間に生じた乖離を何と呼ぶか？",
+    "構成ドリフト（Configuration Drift）。",
+    "放置すると次回IaC適用時の予期せぬ巻き戻しや障害再現不能を招くため、定期的なドリフト検知（plan確認やPolicy/Asset監査）とコードへの早期反映が必要になる。",
+    [
+      "https://cloud.google.com/infrastructure-manager/docs/overview",
+      "https://cloud.google.com/architecture/framework/operational-excellence"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "バーンレートによるSLO監視",
+    "静的なエラー率閾値アラートでは、急激な大規模障害は通知が遅れ、逆に短時間の一過性エラーで不要な夜間通知が多発する。SLOに基づくCloud Monitoringの推奨アラート方式は？",
+    "短期・長期ウィンドウを組み合わせたエラーバジェットのバーンレート（Burn rate）アラートを設定する。",
+    "バジェット消費速度が速い重大障害は即検知しつつ、SLOを脅かさない一瞬のスパイクは無視し、緩やかな劣化も長期ウィンドウで確実に捕捉できる。",
+    [
+      "https://cloud.google.com/monitoring/docs",
+      "https://cloud.google.com/architecture/framework/reliability"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "グローバル外形監視の実装",
+    "バックエンドVMの稼働指標は正常なのに、DNSや外部LB設定・TLS証明書の不備で社外利用者がWeb画面を開けない事象が起きた。早期検知のため組み込む監視は？",
+    "Cloud MonitoringのUptime ChecksおよびSynthetic Monitoring。",
+    "世界複数地域のプローブから実際のHTTPS応答、証明書有効性、あるいはブラウザシナリオを実行することで、利用者視点の到達性を継続検証できる。",
+    [
+      "https://cloud.google.com/monitoring/docs",
+      "https://cloud.google.com/architecture/framework/operational-excellence"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "分散トレースでの遅延分解",
+    "フロントエンドからCloud Run、Pub/Sub、DBまで10サービスを経由するAPIで応答遅延が増えたが、各サービス単体CPUは低い。ボトルネック箇所を特定するツールは？",
+    "Cloud Trace（OpenTelemetryによるトレース伝播を含む）。",
+    "単一リクエストに紐づく各サービス呼び出しのスパンと待機時間を時系列ウォーターフォールで可視化し、どの下流呼び出しや直列処理が遅延主因かを特定できる。",
+    [
+      "https://cloud.google.com/trace/docs",
+      "https://cloud.google.com/monitoring/docs"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "本番コードレベルの継続分析",
+    "特定サービスの本番コンテナでCPUスパイクとGC停止が頻発しているが、メトリクスだけではどの関数・メモリ割当が原因か分からない。低負荷で常時原因採取するツールは？",
+    "Cloud Profiler。",
+    "本番負荷への影響を抑えた統計的サンプリングによりCPU時間やヒープ確保量の関数別フレームグラフを継続記録し、リリース前後の性能劣化箇所を特定できる。",
+    [
+      "https://cloud.google.com/profiler/docs",
+      "https://cloud.google.com/architecture/framework/operational-excellence"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "例外の自動集約と新規検知",
+    "数百のマイクロサービスから大量のスタックトレースがログに流出し、リリース直後の未知のクラッシュに気付けない。同一例外を束ねて新規エラーを通知する機能は？",
+    "Error Reporting。",
+    "Cloud Logging等から受信した例外スタックトレースを自動グルーピングして発生頻度を集計し、これまで存在しなかった新しい種類のエラー発生時にアラートを出せる。",
+    [
+      "https://cloud.google.com/error-reporting/docs",
+      "https://cloud.google.com/logging/docs/routing/overview"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "マネージドPrometheusの採用",
+    "複数GKEクラスタで運用している自前Prometheusサーバーがメモリ不足と保持期間管理で破綻した。既存のPromQL資産を活かしつつスケーラビリティを委譲するサービスは？",
+    "Google Cloud Managed Service for Prometheus。",
+    "既存のPrometheus計装やPromQLダッシュボード・アラートルールとの互換性を維持したまま、指標の収集・長期保管・マルチクラスタ横断クエリをフルマネージド化できる。",
+    [
+      "https://cloud.google.com/stackdriver/docs/managed-prometheus",
+      "https://cloud.google.com/monitoring/docs"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "複数プロジェクトの統合監視",
+    "共有ネットワーク、アプリ、DBが別々のGoogle Cloudプロジェクトに分かれており、障害時に画面を行き来して原因を追うのが難しい。Cloud Monitoringでの統合設計は？",
+    "専用の監視ホストプロジェクト（Scoping project）のMetrics Scopeへ関連プロジェクトをリンクして一元可視化・アラート管理する。",
+    "複数プロジェクトにまたがるメトリクスやSLOを単一スコープで相関分析・通知でき、環境ごとに責任を分離したプロジェクト設計とも両立する。",
+    [
+      "https://cloud.google.com/monitoring/docs",
+      "https://cloud.google.com/architecture/framework/operational-excellence"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "ログの階層保持と分析最適化",
+    "デバッグログまで全量デフォルトログバケットへ長期保存すると費用が高騰し、一方でコンプライアンス用に長期保管と分析も求められる。Cloud Loggingの最適な振り分け設計は？",
+    "不要ログは除外フィルタで落とし、長期アーカイブ用はCloud Storageへシンク、横断調査が必要なログバケットでLog Analyticsを有効化する。",
+    "ログの用途（即時障害調査・SQL相関分析・長期監査保全）に応じて保存先と保持日数を分けることで、検索性を犠牲にせず費用対効果を最大化できる。",
+    [
+      "https://cloud.google.com/logging/docs/routing/overview",
+      "https://cloud.google.com/architecture/framework/cost-optimization"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "計画的障害注入とGameDay",
+    "オートスケール、サーキットブレーカー、DR切替が机上の設計通り働くか検証するため、緊急停止スイッチや影響範囲制限を設けた上で意図的に障害を起こす実践訓練は？",
+    "ゲームデー（GameDay）またはカオスエンジニアリング訓練。",
+    "事前定義した仮説・監視指標・中止条件のもとで実際の障害挙動と手順書の有効性を確かめることで、本番障害時の予期せぬ連鎖故障と対応遅延を防げる。",
+    [
+      "https://cloud.google.com/architecture/framework/reliability",
+      "https://cloud.google.com/architecture/disaster-recovery"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "監視連携による自己修復自動化",
+    "既知の定型障害（古い一時ファイルによるディスク逼迫やスタックしたバッチ再起動）のたびに夜間当番が叩き起こされている。運用負荷を減らすイベント駆動の自動化構成は？",
+    "Cloud MonitoringのアラートをPub/Sub経由でWorkflowsやCloud Runへ連携し、安全条件の範囲内で自己修復または自動診断を実行する。",
+    "定型復旧を自動化し、失敗時や未知事象のみを診断情報付きで人へエスカレーションすることで、平均修復時間（MTTR）の短縮とトイル削減を両立できる。",
+    [
+      "https://cloud.google.com/monitoring/docs",
+      "https://cloud.google.com/workflows/docs"
+    ]
+  ],
+  [
+    "d6",
+    "scenario",
+    "クォータ枯渇の事前アラート",
+    "アクセス急増時にオートスケール設定自体は正しかったが、リージョナルvCPUや外部IPのクォータ上限に達してスケールアウトに失敗した。未然に防ぐ運用監視は何か？",
+    "Cloud Monitoringでプロジェクト別クォータ使用率メトリクスを監視し、70〜80%到達のアラートをトリガーに事前の引き上げ申請を行う。",
+    "障害発生後ではクォータ審査が間に合わないため、日常の負荷増加傾向と予約容量に合わせて閾値アラートと定期レビューを運用手順に組み込む。",
+    [
+      "https://cloud.google.com/monitoring/docs",
+      "https://cloud.google.com/architecture/framework/reliability"
+    ]
+  ],
+  [
+    "d6",
+    "term",
+    "SREにおけるトイル（Toil）",
+    "SRE実践において「手作業・反復的・自動化可能・戦術的・永続的価値を生まず・サービス規模に比例して増大する」運用作業を指し、エンジニアリングで削減すべき対象は何か？",
+    "トイル（Toil）。",
+    "トイルが運用時間の過半を占めると信頼性改善や自動化設計へ投資できなくなるため、定量計測して作業上限を設け、継続的にソフトウェア自動化へ置き換える。",
+    [
+      "https://cloud.google.com/architecture/framework/operational-excellence",
+      "https://services.google.com/fh/files/misc/professional_cloud_architect_exam_guide_english.pdf"
+    ]
+  ]
+]

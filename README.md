@@ -13,9 +13,9 @@ A learning web app where the decision AI **Jev** picks "today's one task" from y
 | Network Specialist (NW) | 300 question units from the 2021–2025 spring exams: 275 morning questions marked automatically, 25 afternoon questions with per-subquestion self-assessment. Original IPA text, choices, and diagrams are shown as attributed scans |
 | Registered Information Security Specialist | 1,050 morning flashcards (Applied Information 800 + Security Specialist 250) plus 45 afternoon / Subject B written questions linking to the official IPA PDFs |
 | Fundamental Information Technology (FE) | 200 practice questions |
-| AWS | AIF-C01 / CLF-C02 / SAA-C03 / SAP-C02, 100 questions each |
-| GCP | Five foundation-to-associate courses of 100 each, plus three professional courses (Cloud Security Engineer, Security Operations Engineer, Machine Learning Engineer) of 200 each |
-| Claude | 100 CCDV-F practice questions |
+| AWS | AIF-C01 / CLF-C02 / SAA-C03 / SAP-C02, 200 questions each |
+| GCP | All eight courses (foundation, associate, and professional), 200 questions each |
+| Claude | 200 CCDV-F practice questions |
 | G-Kentei | 150 practice questions |
 
 These are original questions built from public guides and past-exam themes, not official exam questions (NW papers and Security Specialist written questions are shown or linked from official IPA sources). See [certification courses](docs/cloud-courses.md) and the [Network exam notes](docs/network-exam-learning.md).

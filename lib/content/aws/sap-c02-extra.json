@@ -1,0 +1,1002 @@
+[
+  [
+    "aws-sap-d1-28",
+    "d1",
+    "scenario",
+    "Direct Connectの複数リージョン接続",
+    "前提: オンプレミスから1本のDirect Connect回線で、複数リージョンの複数VPC（CIDR重複なし）へプライベート接続したい。各リージョンにTransit Gatewayは導入しない構成で使うものは？",
+    "Direct Connectゲートウェイを作成し、プライベートVIFと各リージョンの仮想プライベートゲートウェイ（VGW）を関連付ける。",
+    "Direct Connectゲートウェイはリージョンを跨いでVGWやTGWを接続できるグローバルリソース。なお同じDXゲートウェイ配下のVPC同士は直接通信（ヘアピン）できないため、VPC間通信も必要ならTransit Gatewayやリージョン間ピアリングを組み合わせる。",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-gateways.html"
+  ],
+  [
+    "aws-sap-d1-29",
+    "d1",
+    "scenario",
+    "Direct Connect経由のS3直接接続",
+    "前提: オンプレミスサーバーからインターネットを通らずDirect Connect経由でS3へアクセスしたい。VPC内にプロキシやインターフェイスエンドポイントは置かず、専用線のVIFだけで直接S3のパブリックエンドポイントへ到達させる方式は？",
+    "パブリック仮想インターフェイス（Public VIF）を作成し、BGPでS3のパブリックプレフィックスを受信する。",
+    "Public VIFはAWSパブリックサービスのエンドポイントへ専用線経由で到達できる。前提が変わり、プライベートIPだけで閉域化したい場合やVPC側ポリシーと統合したい場合は、Private VIFまたはTransit VIFとVPC内のS3インターフェイスエンドポイントを組み合わせる。",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html"
+  ],
+  [
+    "aws-sap-d1-30",
+    "d1",
+    "scenario",
+    "Direct ConnectのActive/Backup経路制御",
+    "前提: オンプレミスとAWSを2本のDirect Connect（Active系とBackup系）で接続し、両方から同一VPCプレフィックスが広報されている。AWSからオンプレミスへの戻り通信でもActive系を優先させるBGP制御は？",
+    "Direct ConnectのBGPコミュニティタグ（ローカルプリファレンスタグ）でActive側の優先度を高く設定する。",
+    "AWSからのアウトバウンド経路選択ではBGPローカルプリファレンスが優先され、Direct Connectのローカルプリファレンス用コミュニティタグ（高/中/低）で制御できる。オンプレミスからのインバウンド制御だけで足りる場合はAS_PATHプリペンドも選択肢になる。",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/routing-and-bgp.html"
+  ],
+  [
+    "aws-sap-d1-31",
+    "d1",
+    "scenario",
+    "Site-to-Site VPNの帯域拡張",
+    "前提: オンプレミスとTransit GatewayをSite-to-Site VPNで接続しているが、単一トンネルの帯域上限を超えてスループットを増やしたい。VPN装置はBGP動的ルーティングに対応している。採用する構成は？",
+    "複数のSite-to-Site VPN接続をTransit Gatewayに終端し、BGPのECMP（Equal-Cost Multi-Path）を有効にする。",
+    "Transit GatewayはBGP動的ルーティングでECMPに対応し、複数VPNトンネルへトラフィックを分散して総帯域を増やせる。静的ルーティングや仮想プライベートゲートウェイ（VGW）単体ではECMPによるVPN帯域集約ができず、恒常的な大容量通信ならDirect Connectを検討する。",
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  ],
+  [
+    "aws-sap-d1-32",
+    "d1",
+    "scenario",
+    "海外拠点VPNの経路品質改善",
+    "前提: 海外拠点とTransit GatewayをSite-to-Site VPNで接続する際、公衆インターネット経路のパケットロスやジッターを抑えたい。Direct Connectの敷設は納期上できない。選ぶVPNオプションは？",
+    "AWS Site-to-Site VPNのアクセラレーション（Global Accelerator連携）を有効にしてVPN接続を新規作成する。",
+    "アクセラレーションVPNは最寄りのAWSエッジからAWSグローバルネットワーク経由でTransit Gatewayへ到達し品質を安定させる。既存VPNへの後付け有効化やVGW接続では利用できないため、TGW前提で新規作成する必要がある。",
+    "https://docs.aws.amazon.com/vpn/latest/s2svpn/how_it_works.html"
+  ],
+  [
+    "aws-sap-d1-33",
+    "d1",
+    "scenario",
+    "サードパーティ検査装置の透過的スケール",
+    "前提: 複数VPCの南北・東西通信を、AWS Marketplaceのサードパーティ製IDS/IPS仮想アプライアンス群でスケーラブルに検査したい。パケットの元ヘッダを保ったままL3で透過的に振り分けるELBは？",
+    "Gateway Load Balancer（GWLB）を検査VPCに配置し、各VPCや検査経路へGWLBエンドポイントを接続する。",
+    "GWLBはL3で全IPパケットを受け、GENEVE（ポート6081）でカプセル化してアプライアンス群へ負荷分散する。サードパーティ製品が不要でAWSネイティブなマネージド検査で足りる場合は、AWS Network Firewallを直接使う方が運用負荷が低い。",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/what-is-gateway-load-balancers.html"
+  ],
+  [
+    "aws-sap-d1-34",
+    "d1",
+    "scenario",
+    "組織全体のドメイン・IPS検査の自動化",
+    "前提: 複数VPCからのインターネット向け通信で、アウトバウンドのドメイン名フィルタリングやSuricata互換のIPSルールによるステートフル検査を、仮想アプライアンスのOS保守なしで導入したい。使う構成は？",
+    "AWS Network Firewallを検査VPCに導入し、AWS Firewall Managerで組織全体へポリシーを統一展開する。",
+    "AWS Network FirewallはSuricata互換IPSやドメイン検査をフルマネージドで提供し、TGWの検査VPCに集約できる。IP/ポート単位の制御だけでよければセキュリティグループで足り、特定ベンダー独自の仮想アプライアンス要件がある場合はGWLB構成を選ぶ。",
+    "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+  ],
+  [
+    "aws-sap-d1-35",
+    "d1",
+    "scenario",
+    "マルチアカウントのCIDR自動割り当て",
+    "前提: Organizations配下の数十アカウント・複数リージョンで、Transit Gatewayやオンプレミス接続時にCIDRが重複しないよう、IPプール管理とVPCへの自動CIDR割り当てを行いたい。使う機能は？",
+    "Amazon VPC IP Address Manager（IPAM）で階層プールを作成し、AWS RAMでアカウントへ共有する。",
+    "IPAMは組織・リージョン横断でIP利用状況を追跡し、ルールに基づく自動割り当てと重複検知を行う。表計算の手動管理による衝突ミスを防げる。すでに重複して構築済みのVPC同士を接続したい場合は、再構築やPrivateLinkでの公開へ切り替える。",
+    "https://docs.aws.amazon.com/vpc/latest/ipam/what-is-ipam.html"
+  ],
+  [
+    "aws-sap-d1-36",
+    "d1",
+    "scenario",
+    "グローバルWANの宣言的セグメント管理",
+    "前提: 複数リージョンのVPCと世界各地の拠点・SD-WANを結び、タグに基づく自動セグメンテーション（本番/開発分離）やリージョン間バックボーンルーティングを単一のJSONポリシーで統合管理したい。使うサービスは？",
+    "AWS Cloud WANでコアネットワークを構築し、コアネットワークポリシーでセグメントと経路を宣言的に定義する。",
+    "Cloud WANはタグに応じてVPCやVPNをセグメントへ自動関連付けし、各リージョンのコアネットワークエッジを自動相互接続する。単一リージョン中心や既存TGWの細かな経路表カスタマイズを維持したい場合はTransit Gatewayとリージョン間ピアリングを使う。",
+    "https://docs.aws.amazon.com/network-manager/latest/cloudwan/"
+  ],
+  [
+    "aws-sap-d1-37",
+    "d1",
+    "scenario",
+    "別アカウントVPCとのプライベートDNS関連付け",
+    "前提: 中央ネットワークアカウントのRoute 53プライベートホストゾーンに、別アカウントのVPCを関連付けて名前解決させたい。マネジメントコンソールでは別アカウントVPCを指定できないため、CLI/APIで実施する手順は？",
+    "ホストゾーン側アカウントでcreate-vpc-association-authorizationを実行し、VPC側アカウントでassociate-vpc-with-hosted-zoneを実行する。",
+    "クロスアカウントのプライベートホストゾーン関連付けは認可と実行の2段階をAPI/CLIで行う（関連付け完了後に認可自体は削除しても接続は維持される）。大規模組織で転送ルールやDNS設定を一括共有するならRoute 53 Resolverルール共有やRoute 53 Profilesも活用する。",
+    "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zone-private-associate-vpcs-different-accounts.html"
+  ],
+  [
+    "aws-sap-d1-38",
+    "d1",
+    "scenario",
+    "クロスVPC通信不能箇所の非侵入診断",
+    "前提: Transit Gateway経由の別アカウントVPC間で通信が通らない。実際のパケット送信やEC2へのログインをせず、経路表・SG・NACL・TGWのどこで遮断されているかホップ単位で特定したい。使うツールは？",
+    "Amazon VPC Reachability Analyzerで送信元と宛先リソースを指定し、ネットワーク構成を静的解析する。",
+    "Reachability Analyzerは実トラフィックを送らず構成情報から到達可能性を解析し、ブロック要因を特定する。特定2点間の調査ではなく「組織全体で意図しない公開経路や分離違反がないか」を網羅監査する場合はNetwork Access Analyzerを使う。",
+    "https://docs.aws.amazon.com/vpc/latest/reachability/"
+  ],
+  [
+    "aws-sap-d1-39",
+    "d1",
+    "scenario",
+    "ネットワーク分離要件の組織横断監査",
+    "前提: 「インターネットや開発環境から本番DBサブネットへの到達経路が一切存在しないこと」を、特定ペアの疎通確認ではなく環境全体のコンプライアンス監査として継続検証したい。使う機能は？",
+    "Amazon VPC Network Access Analyzerでネットワークアクセススコープを定義し、違反経路を検出する。",
+    "Network Access Analyzerは自動推論を用いてスコープ定義に反する潜在的な到達経路を環境全体から洗い出す。実通信のログ記録にはVPCフローログ、特定2リソース間の障害切り分けにはReachability Analyzerを使い分ける。",
+    "https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/"
+  ],
+  [
+    "aws-sap-d1-40",
+    "d1",
+    "scenario",
+    "外部IdPとSCIMによる組織SSO統合",
+    "前提: 社内の外部IdP（OktaやEntra ID等）のユーザーとグループをAWS Organizations配下の全アカウントへ自動同期し、職務ごとの権限を一元割り当てしたい。使うサービスは？",
+    "AWS IAM Identity Centerを外部IdPとSAML 2.0およびSCIMで連携し、アクセス許可セット（Permission Sets）をアカウントへ割り当てる。",
+    "IAM Identity Centerは組織全体のSSOとSCIMによる自動プロビジョニング、権限セットの一元管理を提供する。各メンバーアカウントへ個別にSAMLプロバイダとIAMロールを手動複製して管理する方式より、棚卸しとアカウント追加時の運用負荷を大幅に減らせる。",
+    "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+  ],
+  [
+    "aws-sap-d1-41",
+    "d1",
+    "scenario",
+    "オンプレミスサーバーの静的キー排除",
+    "前提: オンプレミスや他社クラウド上のサーバーからAWS APIを呼び出す際、長期のIAMアクセスキーをサーバーへ配置・定期更新したくない。社内PKIのX.509証明書をサーバーへ配布できる場合の認証方式は？",
+    "IAM Roles Anywhereを導入し、トラストアンカーとプロファイル経由でX.509証明書からSTSの一時認証情報を取得する。",
+    "IAM Roles Anywhereは証明書を提示して一時クレデンシャルを発行するため静的キーを廃絶できる。EC2上の処理ならIAMインスタンスプロファイル、GitHub Actions等の外部CIならOIDCフェデレーション（AssumeRoleWithWebIdentity）を選ぶ。",
+    "https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html"
+  ],
+  [
+    "aws-sap-d1-42",
+    "d1",
+    "scenario",
+    "OU階層単位でのリソースアクセス制限",
+    "前提: 中央データレイクのS3バケットポリシーで、組織全体ではなく「特定のOU階層配下に属するAWSアカウントのプリンシパル」だけを許可したい。アカウントIDの個別列挙を避ける条件キーは？",
+    "aws:PrincipalOrgPaths条件キーで対象OUの組織パスを指定する。",
+    "aws:PrincipalOrgPathsはOU階層のパスで判定できるため、子OUへのアカウント追加や移動にも自動で追随する。組織の全アカウントを対象にするならaws:PrincipalOrgID、アクセス先の所属組織を制限するならaws:ResourceOrgID/aws:ResourceOrgPathsを使う。",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html"
+  ],
+  [
+    "aws-sap-d1-43",
+    "d1",
+    "scenario",
+    "組織全体でのタグ表記ゆれ統制",
+    "前提: 複数アカウントのコスト配賦で「CostCenter」タグの大文字小文字や許可値（dept-a等）がバラバラになり集計が漏れている。タグキーの表記と許容値を組織・OU単位で標準化するポリシーは？",
+    "AWS Organizationsのタグポリシー（Tag Policies）を有効化し、OUまたはアカウントへアタッチする。",
+    "タグポリシーは大文字小文字の標準化と許容値の制限を強制できる。ただしタグポリシー自体は「タグ未付与リソースの作成禁止」までは行わないため、特定タグの付与自体を必須化したい場合はSCPのCondition（aws:RequestTag）を併用する。",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_tag-policies.html"
+  ],
+  [
+    "aws-sap-d1-44",
+    "d1",
+    "scenario",
+    "新規アカウントを含むWAF/SG保護の自動統制",
+    "前提: Organizations配下で新規アカウントや新規ALB・CloudFrontが作成されても、即座に標準AWS WAFルールが自動適用され、VPCセキュリティグループの過度な公開も中央から監査・是正したい。使うサービスは？",
+    "AWS Firewall Managerを組織の委任管理者で有効化し、WAFおよびセキュリティグループのポリシーを適用する。",
+    "Firewall Managerは新規アカウントや新規リソースの追加時にも自動で保護ポリシーを適用・監視する。CloudFormation StackSetsでも初期設定の配布は可能だが、リソース追加への継続的な自動追随や違反修復にはFirewall Managerが適する。",
+    "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+  ],
+  [
+    "aws-sap-d1-45",
+    "d1",
+    "scenario",
+    "組織全体のセキュリティ所見統合とCSPM",
+    "前提: 全メンバーアカウントのGuardDuty・Inspector・Macieの検出結果を中央セキュリティアカウントへ集約し、CISベンチマークやAWS基礎セキュリティベストプラクティスに対する準拠率も継続評価したい。使うサービスは？",
+    "AWS Security Hubを組織の委任管理者で有効化し、全アカウントの集約とセキュリティ標準チェックを構成する。",
+    "Security Hubは各サービスの所見をASFF形式で正規化・相関分析し、CSPM標準への準拠スコアを算出する。なお所見元となるGuardDuty・Inspector・AWS Config自体もOrganizations連携で自動有効化しておく必要がある。",
+    "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is.html"
+  ],
+  [
+    "aws-sap-d1-46",
+    "d1",
+    "scenario",
+    "専用HSM保持とAWSサービス統合の両立",
+    "前提: 規制要件で「FIPS 140-3 Level 3認証済みの専用シングルテナントHSM内に鍵マテリアルを保持し、AWS側も鍵を取り出せない構成」が必要。同時にS3・EBS・RDS等のKMS統合暗号化もそのまま使いたい。構成は？",
+    "AWS CloudHSMクラスターを構築し、AWS KMSのカスタムキーストア（CloudHSMキーストア）として連携する。",
+    "CloudHSMをKMSカスタムキーストアと連携すると、鍵を専有HSM内に置いたままKMS対応AWSサービスと統合できる。専用HSM要件がなければ運用負担の低い標準AWS KMSを選び、アプリからPKCS#11等で直接暗号処理するだけならCloudHSM単体を使う。",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/custom-key-store-overview.html"
+  ],
+  [
+    "aws-sap-d1-47",
+    "d1",
+    "scenario",
+    "組織共有の内部mTLS証明書基盤",
+    "前提: 組織内の多数アカウントのマイクロサービス間でmTLS認証用の内部証明書を発行したい。各アカウントに個別のプライベートCAを立てて費用を増やさず、中央CAから発行させる設計は？",
+    "セキュリティアカウントにAWS Private CAを構築し、AWS RAMで対象アカウントやOUへ共有する。",
+    "AWS Private CAをAWS RAMで共有することで、CAの維持費と階層管理を中央へ集約しつつ各アカウントからACM等で証明書を発行できる。パブリックドメインのサーバーTLS証明書だけで足りる場合は無料のACMパブリック証明書を各アカウントで発行する方が安価。",
+    "https://docs.aws.amazon.com/privateca/latest/userguide/WhatIsPrivateCA.html"
+  ],
+  [
+    "aws-sap-d1-48",
+    "d1",
+    "scenario",
+    "権限を抑えた承認済み環境のセルフサービス払出",
+    "前提: アプリ開発者にはIAMで直接VPCやRDSを作成する強い権限を与えたくないが、中央基盤チームが承認した暗号化・タグ付き構成テンプレートだけは開発者が自分で作成・更新できるようにしたい。使うサービスは？",
+    "AWS Service Catalogで承認済み製品をポートフォリオ化し、起動制約（Launch Constraint）付きIAMロールで共有する。",
+    "起動制約に専用IAMロールを設定すると、開発者自身のIAM権限にRDS作成権限がなくても承認済みテンプレート経由でのみリソースを起動できる。開発者が自由にIaCを書く前提の運用であれば、権限境界やSCPによるガードレール統制を選択する。",
+    "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/what-is.html"
+  ],
+  [
+    "aws-sap-d1-49",
+    "d1",
+    "scenario",
+    "管理アカウントの運用作業分離",
+    "前提: AWS Organizationsの管理アカウントへのアクセスを最小限に抑えるため、CloudTrail・GuardDuty・Security Hub・Config・StackSetsなどの組織管理操作を専用の運用/セキュリティアカウントへ移したい。使う仕組みは？",
+    "AWS Organizationsの委任管理者（Delegated Administrator）として専用のメンバーアカウントを登録する。",
+    "委任管理者により、組織全体の設定・監視機能を管理アカウントから分離し、管理アカウント侵害時のリスクと日常ログインを減らせる。請求統括やSCPの最終設定など管理アカウント固有操作だけは引き続き管理アカウント側で厳格に保護する。",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies.html"
+  ],
+  [
+    "aws-sap-d1-50",
+    "d1",
+    "scenario",
+    "Control Towerアカウント払出後の自動設定",
+    "前提: AWS Control TowerのAccount Factoryで新規アカウントを作成するたび、標準のVPC設定、カスタムIAMロール、監視通知リソースを自動展開したい。標準ガードレールに加えて自動カスタマイズを組み込む方式は？",
+    "Customizations for Control Tower（CfCT）またはAccount Factory for Terraform（AFT）を導入し、アカウント作成イベントで自動適用する。",
+    "Account Factory単体では基本的なランディングゾーン統制にとどまるが、CfCT（StackSets連携）やAFTを使うとライフサイクルイベントを契機に組織標準の追加テンプレートやモジュールを自動展開できる。少数アカウントの単発適用なら手動でStackSetsを実行してもよい。",
+    "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+  ],
+  [
+    "aws-sap-d1-51",
+    "d1",
+    "scenario",
+    "クロスアカウントの運用イベント即時集約",
+    "前提: 各メンバーアカウントで発生するEC2異常停止やCodePipeline失敗等のAWSサービスイベントを、各アカウントで個別対応せず、中央運用アカウントへリアルタイム転送して一括自動化したい。構成は？",
+    "各メンバーアカウントのAmazon EventBridgeルールから、中央アカウントのカスタムイベントバスへ転送しリソースポリシーで許可する。",
+    "EventBridgeはイベントバスのリソースポリシー（aws:PrincipalOrgID等）でクロスアカウント受信を許可でき、リアルタイムな修復起動や通知を中央集約できる。API操作の長期監査ログ保管が目的ならCloudTrail組織の証跡をS3へ集約する構成と使い分ける。",
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+  ],
+  [
+    "aws-sap-d1-52",
+    "d1",
+    "scenario",
+    "組織単位でのバックアップ方針強制",
+    "前提: Organizations配下の全メンバーアカウントで本番タグ付きリソースのバックアップ頻度・保持期間・別リージョンコピーを統一し、メンバーアカウント側でルールを弱められないようにしたい。使う機能は？",
+    "AWS Organizationsのバックアップポリシー（Backup Policies）を有効化し、OUやアカウントへ適用する。",
+    "バックアップポリシーはAWS Backupのプランを組織全体へ配布・強制でき、変更不可の統制を効かせられる。さらに管理者による削除や保持短縮まで物理的に防ぐ要件がある場合はAWS Backup Vault Lockのコンプライアンスモードを併用する。",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_backup.html"
+  ],
+  [
+    "aws-sap-d1-53",
+    "d1",
+    "term",
+    "Direct Connectの仮想インターフェイス（VIF）3種",
+    "AWS Direct Connectの3種類の仮想インターフェイス（Private VIF・Public VIF・Transit VIF）の接続先の役割をそれぞれ述べよ。",
+    "Private VIFはVGW（およびDXGW経由のVPC）、Public VIFはAWSパブリックIP（S3等）、Transit VIFはDXGW経由でTransit Gatewayに接続する。",
+    "接続対象のトポロジーに応じてVIF種別を選択する。数十VPCをハブ集約する場合はTransit VIF＋Direct Connectゲートウェイ＋Transit Gatewayが適し、少数VPCへの直接接続はPrivate VIF、VPCを経由せずS3等パブリックエンドポイントへ閉域接続する場合はPublic VIFを使う。",
+    "https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html"
+  ],
+  [
+    "aws-sap-d2-30",
+    "d2",
+    "scenario",
+    "クロスアカウントCI/CDの暗号化設計",
+    "前提: 共有ツールアカウントのAWS CodePipelineから、本番アカウントのECS環境へ自動デプロイしたい。パイプライン用S3アーティファクトバケットはSSE-KMS暗号化が必須。別アカウントからアーティファクトを復号するための設定は？",
+    "カスタマーマネージドKMSキー（CMK）で暗号化し、本番アカウントの引き受けロールへS3バケットポリシーとKMSキーポリシーの復号許可を与える。",
+    "AWSマネージドキー（aws/s3）のキーポリシーは変更できず別アカウントへ共有できないため、クロスアカウントCI/CDではカスタマーマネージドキーが必須になる。単一アカウント内で完結するパイプラインならAWSマネージドキーでも運用できる。",
+    "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html"
+  ],
+  [
+    "aws-sap-d2-31",
+    "d2",
+    "scenario",
+    "IaC更新・削除からの本番DB保護",
+    "前提: AWS CloudFormationで新規構築する本番RDSクラスターについて、将来のスタック更新による意図しない置換（Replace）や、誤操作によるスタック削除時のDB消失を両方防ぎたい。テンプレートとスタックに設定する機能は？",
+    "リソースにDeletionPolicy/UpdateReplacePolicy（SnapshotやRetain）を設定し、スタックポリシーとスタック終了保護（Termination Protection）を有効にする。",
+    "スタック終了保護はスタック全体の削除を防ぎ、スタックポリシーは更新時に特定リソースへの置換・破壊的操作をDenyでき、DeletionPolicyは削除時のスナップショット保全またはリソース残存を保証する。StackSets展開時は自動削除防止のためRetain等の検討も加える。",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/protect-stack-resources.html"
+  ],
+  [
+    "aws-sap-d2-32",
+    "d2",
+    "scenario",
+    "サーバーレスAPIの自動ロールバック付きカナリア公開",
+    "前提: Lambda＋API Gatewayで構築する新APIで、リリース時に本番トラフィックの10%だけを数分間新バージョンへ流し、エラー率増加時は自動で旧バージョンへ戻したい。使う機能構成は？",
+    "Lambdaエイリアスの加重ルーティングとAWS CodeDeployのカナリアデプロイ設定（Canary）にCloudWatchアラームによる自動ロールバックを組み合わせる。",
+    "CodeDeployはLambdaエイリアスのトラフィック割合を段階移行し、CloudWatchアラーム発報で即座にロールバックする。コンテナ（ECS＋ALB）環境で同等の段階公開を行う場合はCodeDeploy＋ALBテストリスナーでのBlue/Greenやターゲットグループ加重を使う。",
+    "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html"
+  ],
+  [
+    "aws-sap-d2-33",
+    "d2",
+    "scenario",
+    "RDS Multi-AZでの読み取り分散と高速切替",
+    "前提: 新規構築のRDS（PostgreSQLまたはMySQL）で、AZ障害耐性を確保しつつスタンバイノードへも読み取り負荷を分散し、フェイルオーバー時間も従来型より短縮したい。選ぶMulti-AZ構成は？",
+    "Amazon RDS Multi-AZ DBクラスター（ライター1台＋読み取り可能なスタンバイ2台の3AZ構成）を採用する。",
+    "Multi-AZ DBクラスターは3AZにライター1台・リーダー2台を配置し、準同期レプリケーションにより読み取り拡張と通常35秒未満の高速フェイルオーバーを実現する。読み取り分散が不要でコストを抑えたい場合は従来のMulti-AZ DBインスタンス（非読取スタンバイ1台）を選ぶ。",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+  ],
+  [
+    "aws-sap-d2-34",
+    "d2",
+    "scenario",
+    "AuroraグローバルDBのセカンダリ書き込み対応",
+    "前提: Aurora グローバルデータベースで、セカンダリリージョンのアプリは主としてローカルで読み取るが、稀に発生する書き込みも同じローカルエンドポイント経由で実行させ、アプリ側のリージョン別接続先切替を省きたい。有効化する機能は？",
+    "Amazon Aurora グローバルデータベースの書き込み転送（Write Forwarding）を有効化する。",
+    "Write Forwardingはセカンダリリージョンへの書き込みSQLを内部でプライマリリージョンのライターへ転送し、セッション整合性オプションに応じた読み取り一貫性も保てる。書き込み頻度が非常に高く各リージョン独立の低遅延書き込みが必要ならDynamoDBグローバルテーブルを検討する。",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-write-forwarding.html"
+  ],
+  [
+    "aws-sap-d2-35",
+    "d2",
+    "scenario",
+    "Aurora MySQLの迅速なインプレース巻き戻し",
+    "前提: 新規構築するAurora MySQLクラスターで、誤ったDELETE/UPDATE文によるデータ破損時に、新規クラスターをスナップショット復元して切り替える待ち時間なしで元のクラスターを数分前へ巻き戻したい。作成時に有効化する機能は？",
+    "Amazon Auroraのバックトラック（Backtrack）を有効にし、必要なバックトラックウィンドウを設定する。",
+    "Backtrackは新規クラスターを作らず元のクラスターをインプレースで過去時点へ巻き戻せるが、クラスター新規作成時または復元時に有効化が必要で、対象はAurora MySQLのみ（最大72時間）。Aurora PostgreSQLや72時間超の復旧にはポイントインタイムリカバリ（PITR）を使う。",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Managing.Backtrack.html"
+  ],
+  [
+    "aws-sap-d2-36",
+    "d2",
+    "scenario",
+    "S3クロスリージョン複製の15分SLA保証",
+    "前提: コンプライアンス要件により、主リージョンのS3バケットへ保存された新規オブジェクトの99.99%を15分以内に別リージョンへ複製し、その複製遅延をCloudWatchメトリクスで継続監視したい。構成は？",
+    "両バケットでS3バージョニングを有効化し、クロスリージョンレプリケーション（CRR）とS3 Replication Time Control（S3 RTC）を設定する。",
+    "S3 RTCは15分以内の複製をSLAで保証し、遅延監視用のCloudWatchメトリクスを自動有効化する。厳格な時間保証や追加費用が不要な通常の非同期DR複製であれば標準のCRRのみを構成する。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication-time-control.html"
+  ],
+  [
+    "aws-sap-d2-37",
+    "d2",
+    "scenario",
+    "コントロールプレーン非依存のリージョン切替",
+    "前提: ミッションクリティカルなマルチリージョン構成で、AWSコントロールプレーン障害時にも確実にデータプレーンAPIでリージョン間DNSフェイルオーバーを実行し、全リージョン停止の誤操作も防ぎたい。導入する機能は？",
+    "Route 53 Application Recovery Controller（ARC）のルーティングコントロールとセーフティルールを構成する。",
+    "ARCのルーティングコントロールは高可用な5つのリージョンクラスターエンドポイント上で動作し、Route 53ヘルスチェックを安全ルール（全停止防止等）付きで切り替える。通常の単純なヘルスチェック切替で十分なら標準のRoute 53フェイルオーバールーティングを使う。",
+    "https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html"
+  ],
+  [
+    "aws-sap-d2-38",
+    "d2",
+    "scenario",
+    "DNSキャッシュを回避した即時フェイルオーバー",
+    "前提: 複数リージョンに配置した非HTTPのTCP/UDPアプリへ固定IPアドレスを提供し、リージョン障害時にクライアントのDNS TTLキャッシュ残存による接続失敗を避けて即座に別リージョンへ逃がしたい。使うサービスは？",
+    "AWS Global Acceleratorを配置し、エニーキャスト固定IPとリージョン別エンドポイントグループのヘルスチェックで自動切替する。",
+    "Global Acceleratorはエッジでヘルスチェックとトラフィックダイヤルによる即時経路変更を行うためDNSキャッシュの影響を受けない。HTTP/HTTPSコンテンツのキャッシュ配信やWAF統合を重視するならCloudFront＋オリジンフェイルオーバーを選ぶ。",
+    "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+  ],
+  [
+    "aws-sap-d2-39",
+    "d2",
+    "scenario",
+    "低コストなステージング領域でのEC2 DR設計",
+    "前提: オンプレミスや別リージョンのEC2群について、待機系で常時本番同等のEC2を起動し続ける費用を抑えつつ、数分〜十数分レベルのRTOと秒単位RPOで任意の過去時点へ自動復旧できるようにしたい。採用するサービスは？",
+    "AWS Elastic Disaster Recovery（AWS DRS）を導入し、安価なステージング領域へ継続ブロック複製を行う。",
+    "AWS DRSは最小構成のレプリケーションサーバーと安価なEBSで継続複製し、復旧や非破壊テスト時だけ本番相当インスタンスを自動起動する。DB単体の高速復旧にはAuroraグローバルDB、RTOが長めでよい保管中心の対策にはAWS Backupを使う。",
+    "https://docs.aws.amazon.com/drs/"
+  ],
+  [
+    "aws-sap-d2-40",
+    "d2",
+    "scenario",
+    "リージョン跨ぎで再暗号化不要なKMS鍵",
+    "前提: 複数リージョンで暗号化データ（DynamoDBグローバルテーブルやクライアント側暗号化データ、バックアップ等）を扱う新システムで、別リージョンへの複製後にデータを再暗号化せず復号できるようにしたい。KMS鍵の設計は？",
+    "AWS KMSのマルチリージョンキー（mrk-から始まるプライマリキーとレプリカキー）を作成して利用する。",
+    "マルチリージョンキーは同一の鍵IDと鍵マテリアルを複数リージョンで共有でき、他リージョンでそのまま復号できる（作成時のみ指定可能）。障害影響範囲を完全に単一リージョンへ閉じ込めたい場合は独立したリージョン別KMSキーを使い複製時に再暗号化する。",
+    "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys.html"
+  ],
+  [
+    "aws-sap-d2-41",
+    "d2",
+    "scenario",
+    "認証済みモバイルからのS3直接アクセス",
+    "前提: モバイルアプリでサインイン後のユーザーが、アプリサーバーでファイルを中継せずに自身のS3専用プレフィックスへ直接アップロード・ダウンロードできるようにしたい。認証にはCognitoユーザープールを使う。組み合わせる認可機能は？",
+    "Amazon Cognito IDプール（Identity Pools）でトークンをSTS一時認証情報へ交換し、ユーザーID変数付きのIAMロールでS3アクセスを制限する。",
+    "CognitoユーザープールはサインインとJWT発行を担うが、S3等のAWSリソースへ直接アクセスする一時STS認証情報はCognito IDプールが払い出す。認証後にバックエンドAPIから都度短時間リンクを発行する設計ならS3署名付きURL（Presigned URL）も代替案となる。",
+    "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-identity.html"
+  ],
+  [
+    "aws-sap-d2-42",
+    "d2",
+    "scenario",
+    "API Gatewayのカスタムトークン認可と負荷軽減",
+    "前提: Amazon API Gatewayで公開する新APIで、独自形式のトークンや複数カスタムヘッダを検証してアクセス可否を決め、さらに認可結果をキャッシュして認証処理の呼び出し回数を減らしたい。選ぶ認可方式は？",
+    "API GatewayのLambdaオーソライザー（トークンまたはリクエストベース）を設定し、結果キャッシュを有効化する。",
+    "Lambdaオーソライザーは独自ロジックでJWTやヘッダを検証してIAMポリシーを返し、TTLキャッシュでバックエンド負荷を抑えられる。Cognitoユーザープールの標準JWT検証だけで足りる場合はCognitoオーソライザー、AWSアカウント間のSigV4認証ならIAM認可を使う。",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  ],
+  [
+    "aws-sap-d2-43",
+    "d2",
+    "scenario",
+    "データレイクS3の個人情報自動検出",
+    "前提: 複数アカウントが利用するS3データレイクに、クレジットカード番号や個人情報（PII）が誤って保存・公開されていないかを自動検出してSecurity Hubへ通知したい。使うサービスは？",
+    "Amazon Macieを組織で有効化し、機密データ検出ジョブおよび自動機密データ検出を構成する。",
+    "Macieは機械学習とパターン認識でS3内の機密データを特定し、バケットの公開・暗号化設定の不備も報告する。なおS3以外のDBやストリーミングデータ内のPIIマスキングにはAWS Glue DataBrewやAmazon Comprehend等を検討する。",
+    "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+  ],
+  [
+    "aws-sap-d2-44",
+    "d2",
+    "scenario",
+    "オンプレミスからDX経由のS3・KMS閉域利用",
+    "前提: オンプレミス拠点からDirect Connect（Private VIF）経由でS3やSecrets ManagerのAPIをプライベートIPで呼び出したい。VPCのゲートウェイエンドポイントはDirect ConnectやVPNからの経路に対応していない。採用するエンドポイントは？",
+    "S3および各サービス用のインターフェイスVPCエンドポイント（AWS PrivateLink）をVPC内に作成し、プライベートIP経由で接続する。",
+    "ゲートウェイエンドポイントはVPC内ルートテーブル経由の通信専用であり、Direct Connect/VPNやVPCピアリング越しのアクセスにはENIベースのインターフェイスエンドポイントを使う。VPC内のEC2等からのS3アクセスのみなら追加課金のないゲートウェイエンドポイントが有利。",
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+  ],
+  [
+    "aws-sap-d2-45",
+    "d2",
+    "scenario",
+    "大容量ペイロードのメッセージング回避",
+    "前提: マイクロサービス間でSQSやEventBridgeを使い数MB〜数GBのJSONや帳票データを非同期連携したいが、ブローカーのメッセージサイズ上限（256KB）を超えてしまう。採用するデザインパターンは？",
+    "クレームチェックパターン（Claim Check）を採用し、実体データをS3へ保存して参照キー（S3 URI等）だけをメッセージで送る。",
+    "重いペイロードをS3へ分離し軽量な参照情報だけをキューに流すことで、ブローカーの制限回避とスループット維持ができる。なお処理完了後のS3オブジェクト削除やS3ライフサイクルによる不要ファイル整理も併せて設計する。",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-integrating-microservices/asynchronous-communication.html"
+  ],
+  [
+    "aws-sap-d2-46",
+    "d2",
+    "scenario",
+    "異常メッセージの隔離と修正後の再投入",
+    "前提: SQSを処理するコンシューマーが不正データのメッセージで繰り返し失敗し、他の正常メッセージ処理を圧迫している。規定回数失敗したメッセージを退避させ、バグ修正後に安全に元キューへ戻したい。構成は？",
+    "SQSにデッドレターキュー（DLQ）とmaxReceiveCountを設定し、原因修正後にSQSのDLQ Redriveで元キューへ再投入する。",
+    "DLQで毒メッセージ（poison pill）を隔離することで主キューの詰まりを防ぎ、DLQ Redrive機能により独自ツールなしで再処理できる。SNSやEventBridge等からのLambda非同期呼び出しの失敗記録にはLambdaの送信先（OnFailure）と組み合わせて扱う。",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+  ],
+  [
+    "aws-sap-d2-47",
+    "d2",
+    "scenario",
+    "複数消費者でのストリーム読み取り帯域競合解消",
+    "前提: Kinesis Data Streams上の同一イベントストリームを5つの独立した分析・通知アプリが同時に購読しており、シャードあたりの読み取り帯域共有による遅延やスロットリングが起きている。アプリごとに専用帯域を確保する機能は？",
+    "Kinesis Data Streamsの拡張ファンアウト（Enhanced Fan-Out）を有効化し、各コンシューマーを登録してHTTP/2プッシュで受信する。",
+    "標準の共有スループット（1シャード2MB/秒を全消費者で共有）と異なり、拡張ファンアウトは登録コンシューマーごとにシャードあたり専用2MB/秒を提供する。S3/Redshift/OpenSearchへ直接配送するだけならAmazon Data Firehoseの方が運用不要。",
+    "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+  ],
+  [
+    "aws-sap-d2-48",
+    "d2",
+    "scenario",
+    "長期監査付きオーケストレーションの種別選択",
+    "前提: 決済処理と人手承認のコールバック待機（数日間）を含む新規ワークフローをAWS Step Functionsで組む。各タスクは冪等でないため1回限り実行を重視し、90日間の実行履歴監査も必要。選ぶワークフロータイプは？",
+    "AWS Step FunctionsのStandardワークフローを選択する。",
+    "Standardは最大1年の実行時間、Exactly-once実行モデル、waitForTaskTokenコールバック、組み込み90日間の実行履歴保持に対応する。5分以内で高レート・低単価かつ冪等なイベント変換ワークフローならExpressワークフロー（履歴はCloudWatch Logs出力）を選ぶ。",
+    "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-standard-vs-express.html"
+  ],
+  [
+    "aws-sap-d2-49",
+    "d2",
+    "scenario",
+    "更新系と高負荷検索系のデータストア分離",
+    "前提: 受注システムで書き込みは厳格なACIDトランザクションが必須だが、管理画面・顧客画面からの多条件検索や集計クエリが高負荷で、単一DBテーブル構成では性能要件を満たせない。採用するパターンは？",
+    "CQRS（コマンドクエリ責務分離）を採用し、更新系DBから非同期イベント経由で検索特化の参照ストアへ同期投影する。",
+    "書き込み側（Aurora/RDS等）と読み取り側（OpenSearchやDynamoDB GSI等）を分けることで各自に最適なデータモデルとスケール戦略を選べる。ただし非同期投影には反映遅延（結果整合性）が生じるため、即時一貫性が必須な画面は更新系から直接読む設計にする。",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/cqrs-pattern.html"
+  ],
+  [
+    "aws-sap-d2-50",
+    "d2",
+    "scenario",
+    "Lambda同時実行制御の2機能の使い分け",
+    "前提: 新規サーバーレスAPIで、①スパイク時にLambdaが同時実行しすぎてRDSを過負荷にしない上限設定と、②決済Lambdaの初回起動遅延（コールドスタート）の排除、をそれぞれ実現したい。使う機能の組み合わせは？",
+    "下流保護には予約済同時実行数（Reserved Concurrency）で上限を設け、遅延排除にはプロビジョンド同時実行数（Provisioned Concurrency）を使う。",
+    "予約済同時実行数は最大同時実行数を制限しアカウント枠の一部を確保するが、コールドスタートは防がない。プロビジョンド同時実行数は事前に実行環境を初期化して低遅延を保つ（待機課金あり）。RDS接続数の集約にはRDS Proxyも併用する。",
+    "https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html"
+  ],
+  [
+    "aws-sap-d2-51",
+    "d2",
+    "scenario",
+    "DynamoDBのマイクロ秒応答キャッシュ",
+    "前提: DynamoDBを使う新システムで、結果整合性の読み取りトラフィックが極めて多く、通常シングルミリ秒の応答をマイクロ秒レベルへ高速化したい。既存のDynamoDB SDK呼び出しの変更を最小にするキャッシュは？",
+    "Amazon DynamoDB Accelerator（DAX）クラスターをVPC内に配置し、DAXクライアント経由で読み書きする。",
+    "DAXはDynamoDBとAPI互換のライトスルー型インメモリキャッシュで、GetItemやQuery結果をキャッシュしてマイクロ秒応答を実現する。強い整合性の読み取りや非DynamoDBデータのキャッシュ、Sorted Set等の高度な集計にはElastiCache for Valkey/Redis OSSを使う。",
+    "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+  ],
+  [
+    "aws-sap-d2-52",
+    "d2",
+    "scenario",
+    "サーバーレスなS3分析のコスト・速度設計",
+    "前提: S3に日次で溜まる大量JSONログを、常時稼働クラスターなしでSQL分析したい。スキャン課金を抑えつつクエリを高速化するため、データ形式とカタログ管理で取るべき設計は？",
+    "ParquetやORCの列指向圧縮形式へ変換し、日付等でパーティション分割してAWS Glue Data CatalogとAmazon Athenaでクエリする。",
+    "列指向形式＋圧縮＋パーティション分割によりAthenaのS3スキャン量を劇的に減らし、料金と応答を両立できる。複雑な分散Spark加工が必要ならAWS Glue ETLやAmazon EMR、定型BI向けの超高速列指向DWHが必要ならAmazon Redshiftを選ぶ。",
+    "https://docs.aws.amazon.com/athena/latest/ug/columnar-storage.html"
+  ],
+  [
+    "aws-sap-d2-53",
+    "d2",
+    "scenario",
+    "遠隔拠点からのS3直接アップロード高速化",
+    "前提: 世界各地のユーザーや支社から単一リージョンのS3汎用バケットへ大容量ファイルを直接アップロードする新システムで、長距離インターネット通信の速度低下をアプリからエンドポイント変更だけで改善したい。使うS3機能は？",
+    "Amazon S3 Transfer Accelerationを有効化し、専用エンドポイントとマルチパートアップロードを組み合わせて送信する。",
+    "Transfer Accelerationは最寄りのCloudFrontエッジから最適化されたAWSバックボーン経由でS3へルーティングする。同一リージョン・同一AZ内の計算インスタンスから1桁ミリ秒の超高頻度I/Oを求める場合はS3 Express One Zoneを使う。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+  ],
+  [
+    "aws-sap-d2-54",
+    "d2",
+    "scenario",
+    "1桁ミリ秒応答が必須のオブジェクトストレージ",
+    "前提: 大規模分散ML学習や高速ログ処理で、同一AZ内のEC2/EKSクラスターから毎秒数十万〜数百万リクエストのS3読み書きを行い、一貫して1桁ミリ秒の低遅延が求められる。採用するストレージクラスは？",
+    "Amazon S3 Express One Zone（ディレクトリバケット）を計算リソースと同一のAZに作成する。",
+    "S3 Express One Zoneは単一AZ配置とセッション認証によりS3 Standard比で大幅に高速な1桁ミリ秒アクセスを実現する。一方、複数AZ喪失への耐性（11ナインのマルチAZ耐久性）が必須の長期原本保管には標準の汎用バケットを使う。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-one-zone.html"
+  ],
+  [
+    "aws-sap-d2-55",
+    "d2",
+    "scenario",
+    "依存関係付き大規模コンテナバッチの自動実行",
+    "前提: 科学計算やリスク解析で、数千件のコンテナジョブを依存関係順にキュー処理し、Spotインスタンス等を需要に応じて自動調達して実行終了後はゼロ台へ縮小したい。スケジューリングと計算基盤を一体提供するサービスは？",
+    "AWS Batchでマネージドコンピューティング環境（EC2 Spot／Fargate Spot）とジョブキュー・ジョブ定義を構成する。",
+    "AWS Batchはジョブのキュー管理、依存関係制御、適切なインスタンスサイズ選定とオートスケールを自動実行する。常時起動のWeb APIや長時間サービス実行にはAmazon ECS/EKSまたはAWS App Runnerを選択する。",
+    "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+  ],
+  [
+    "aws-sap-d2-56",
+    "d2",
+    "scenario",
+    "TLSパススルーと送信元IPの同時保持",
+    "前提: 新規構築のTCPサービスで、ロードバランサーでは復号せずバックエンドEC2で直接TLS終端（パススルー）し、かつアプリがクライアントの元IPアドレスを取得できるようにしたい。ロードバランサー構成は？",
+    "Network Load Balancer（NLB）のTCPリスナーを使い、インスタンスIDターゲット指定またはIPターゲット＋Proxy Protocol v2を有効にする。",
+    "NLBのTCPリスナーはL4でTLSを透過転送し、インスタンスID指定なら元IPを保持、IPターゲットやTLS終端時にはProxy Protocol v2でクライアント情報を渡せる（バックエンド対応要）。HTTPヘッダ処理やパスルーティングが必要ならALBを使う。",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  ],
+  [
+    "aws-sap-d2-57",
+    "d2",
+    "scenario",
+    "ゼロETLによるOLTPデータの即時分析連携",
+    "前提: 新規構築するAmazon Aurora上の取引データを、GlueやDMSのETLパイプラインを自前で構築・保守することなく、数秒〜数分以内の鮮度でAmazon Redshiftへ自動反映して横断分析したい。採用する機能は？",
+    "Amazon AuroraとAmazon RedshiftのゼロETL統合（Zero-ETL Integration）を構成する。",
+    "ゼロETL統合によりAuroraの更新データが自動的にRedshiftへニアリアルタイム複製され、ETLスクリプトの運用負担をなくせる。多様な外部データとの複雑な加工・クレンジング変換が必須の場合はAWS Glue ETLなどを組み合わせる。",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/zero-etl.html"
+  ],
+  [
+    "aws-sap-d2-58",
+    "d2",
+    "term",
+    "ElastiCacheとDynamoDB Acceleratorの使い分け",
+    "インメモリキャッシュとしてAmazon ElastiCache（Valkey/Redis OSS・Memcached）とDynamoDB Accelerator（DAX）を使い分ける設計基準は何か？",
+    "DAXはDynamoDB専用のAPI互換キャッシュに用い、ElastiCacheはRDS等の他DBのキャッシュ、セッション管理、ランキング（Sorted Set）やPub/Subなど汎用・高度なデータ構造が必要な場合に用いる。",
+    "DAXは既存DynamoDBクライアントを置き換えるだけで項目・クエリキャッシュが効くが、非DynamoDBストアのキャッシュや柔軟な複合計算結果の保持には向かない。単一ノードより高い可用性や豊富なデータ構造が必要ならElastiCache for Valkey/Redis OSSを選ぶ。",
+    "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+  ],
+  [
+    "aws-sap-d3-27",
+    "d3",
+    "scenario",
+    "踏み台サーバーとSSH鍵管理の廃止",
+    "前提: 既存EC2の保守で踏み台サーバー（Bastion）とSSH秘密鍵・ポート22公開が残っており、セキュリティ監査で鍵管理の撤廃と操作履歴の完全記録を求められた。ネットワーク公開面をなくす改善は？",
+    "AWS Systems Manager Session Managerへ切り替え、踏み台とインバウンドSSHを廃止し、セッションログをS3またはCloudWatch Logsへ記録する。",
+    "Session ManagerはアウトバウンドHTTPS（またはSSM用VPCエンドポイント）とIAM認証で安全なシェルアクセスを提供し、鍵配布を不要にする。外部ベンダーへVPC内の任意TCPポートへVPN接続させる用途にはAWS Client VPNを使う。",
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+  ],
+  [
+    "aws-sap-d3-28",
+    "d3",
+    "scenario",
+    "分散マイクロサービスの遅延ボトルネック特定",
+    "前提: API Gateway・Lambda・SQS・DynamoDBを跨ぐ既存アプリでP99遅延が悪化しているが、各サービスの個別ログだけではリクエスト全体の中でどの呼び出しやリトライが律速か特定できない。導入する仕組みは？",
+    "AWS X-Ray（またはAWS Distro for OpenTelemetry）で各サービスを計装し、トレースとサービスマップで遅延セグメントを特定する。",
+    "X-Rayはリクエスト単位のトレースIDを伝播させ、サービス間の依存関係と遅延内訳を可視化する。ログ文言の集計分析ならCloudWatch Logs Insights、DB内部のロックやSQL待機イベントの分析にはRDS Performance Insightsを併用する。",
+    "https://docs.aws.amazon.com/xray/latest/devguide/whatisshared.html"
+  ],
+  [
+    "aws-sap-d3-29",
+    "d3",
+    "scenario",
+    "マルチアカウントの観測テレメトリ一元化",
+    "前提: 複数のワークロードアカウントに跨がるシステムの障害時、運用者がアカウントを都度切り替えてCloudWatchメトリクス・ログ・X-Rayトレースを確認している。ログ複製コストを増やさず同一リージョン内で横断監視する機能は？",
+    "Amazon CloudWatchクロスアカウントオブザーバビリティを設定し、中央監視アカウントのシンクへ各ソースアカウントをリンクする。",
+    "OAM（Observability Access Manager）によるシンク/リンク構成により、データを複製せず監視アカウントから全アカウントのテレメトリを統合検索・トレース追跡できる。監査用のAPI操作証跡の長期保管にはCloudTrail組織の証跡をS3へ集約する。",
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html"
+  ],
+  [
+    "aws-sap-d3-30",
+    "d3",
+    "scenario",
+    "ユーザー視点でのログイン・動線外形監視",
+    "前提: ALBやEC2のCPU・HTTP 5xxアラームは正常なのに、SPAのJavaScriptエラーや認証遷移の不具合で利用者がログインできない事象が後から発覚した。ユーザー操作を模擬して継続監視する改善は？",
+    "Amazon CloudWatch SyntheticsのCanary（カナリア）を作成し、ログインや主要画面遷移シナリオを定期実行して失敗時に通知する。",
+    "Canaryはヘッドレスブラウザ等で実際の画面操作・API導線を検証し、スクリーンショットやHARを残して異常を早期検知する。実ユーザーのアクセス全体におけるブラウザ体感性能の計測にはCloudWatch RUMと組み合わせる。",
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html"
+  ],
+  [
+    "aws-sap-d3-31",
+    "d3",
+    "scenario",
+    "常時クラスター不要の高速ログ分析",
+    "前提: 既存の多数EC2とLambdaのログがCloudWatch Logsに集約されている。OpenSearchクラスターを常時構築・運用する費用や手間を増やさず、複数ロググループからエラー傾向やパーセンタイル遅延を対話的に集計したい。使う機能は？",
+    "Amazon CloudWatch Logs Insightsで対象ロググループを横断指定し、専用クエリで集計・可視化する。",
+    "Logs Insightsはサーバーレスで実行したクエリ量に応じた課金のみで済み、クラスター管理が不要。長期アーカイブログのペタバイト級SQL検索ならS3＋Athena、リアルタイムの複雑なダッシュボード運用ならOpenSearch Serviceへのサブスクリプション連携を選ぶ。",
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html"
+  ],
+  [
+    "aws-sap-d3-32",
+    "d3",
+    "scenario",
+    "ゴールデンAMI構築・検証・配布の自動化",
+    "前提: 既存EC2のゴールデンAMI更新を手動起動・スクリプト実行・手動コピーで行っており、セキュリティ設定漏れやリージョン間差異が起きている。ビルド、自動テスト、複数リージョン/アカウント配布まで自動化するサービスは？",
+    "EC2 Image Builderでイメージレシピ・テストコンポーネント・配布設定を定義し、パイプラインでゴールデンAMIを定期生成する。",
+    "EC2 Image Builderはパッチ適用済みAMIの作成、起動テスト検証、RAM経由の組織内配布を自動化する（パイプライン機能自体は無料でビルド用EC2等のリソースのみ課金）。稼働中インスタンスへの継続パッチ管理はSSM Patch Managerと併用する。",
+    "https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html"
+  ],
+  [
+    "aws-sap-d3-33",
+    "d3",
+    "scenario",
+    "EC2メタデータへのSSRF防御強化",
+    "前提: 既存EC2上のWebアプリにSSRF脆弱性があってもインスタンスメタデータからIAMロール認証情報を窃取されないよう防御を強化したい。アプリとSDKは最新対応済みの場合に強制するEC2設定は？",
+    "IMDSv2を必須化（HttpTokens=required）し、コンテナ同居がない環境ではPUTレスポンスのホップ数上限を1に設定する。",
+    "IMDSv2はPUTリクエストでセッション用トークン取得を要求するため、GET転送型のSSRFやオープンプロキシ経由の漏えいを防ぐ。EC2上でDocker/EKSコンテナがメタデータを参照する必要がある場合はホップ数上限を2以上に調整する。",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configuring-instance-metadata-service.html"
+  ],
+  [
+    "aws-sap-d3-34",
+    "d3",
+    "scenario",
+    "CI/CD・コンテナからの長期IAMキー排除",
+    "前提: 外部CIツール（GitHub Actions等）やECSタスクが、環境変数に保存したIAMユーザーの静的アクセスキーでAWSへデプロイ・アクセスしている。長期鍵の漏えいリスクとローテーション負荷をなくす改善は？",
+    "外部CIにはOIDCフェデレーション＋STS AssumeRoleWithWebIdentityを使い、ECSタスクにはECSタスクロールを割り当てる。",
+    "OIDCフェデレーションとタスクロールにより短命なSTS一時認証情報だけを払い出せ、静的IAMアクセスキーを削除できる。オンプレミスサーバーで証明書ベース認証が必要な場合はIAM Roles Anywhere、EC2上の処理ならインスタンスプロファイルを使う。",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_oidc.html"
+  ],
+  [
+    "aws-sap-d3-35",
+    "d3",
+    "scenario",
+    "RDSパスワードの無停止自動ローテーション",
+    "前提: 既存アプリがRDSのDBパスワードを静的な設定値で保持しており定期変更できていない。DB接続を切断せずに定期的なパスワード自動変更を実現するため、認証情報の保管とローテーションを担わせるサービスは？",
+    "AWS Secrets Managerへ移行して自動ローテーション（交互ユーザー戦略等）を有効化し、アプリからシークレットを動的取得する。",
+    "Secrets ManagerはRDS/Aurora向けの自動ローテーション用Lambdaを組み込み提供し、新旧パスワードの併用で無停止切替できる。さらにパスワード自体を持たない方式へ変えられる場合はRDSのIAMデータベース認証も選択肢だが、接続数上限の制約に注意する。",
+    "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+  ],
+  [
+    "aws-sap-d3-36",
+    "d3",
+    "scenario",
+    "EC2・コンテナ・Lambdaの脆弱性自動監視",
+    "前提: EC2、ECRのコンテナイメージ、Lambda関数を月1回の手動脆弱性チェックだけで管理しており、新たなCVE公開から対処まで時間がかかる。ネットワーク露出度も考慮して継続スキャンするサービスは？",
+    "Amazon Inspectorを有効化し、EC2（SSM経由）・ECR・Lambdaの脆弱性とネットワーク到達性を継続的かつ自動で評価する。",
+    "Inspectorはパッケージ変更、新規イメージプッシュ、新規CVE公開時に自動再スキャンし、露出度を加味したリスクスコアを算出する。S3内の個人情報検出にはAmazon Macie、不審なAPI操作や異常通信検知にはAmazon GuardDutyを併用する。",
+    "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+  ],
+  [
+    "aws-sap-d3-37",
+    "d3",
+    "scenario",
+    "S3でのKMS暗号化APIコスト削減",
+    "前提: 数億オブジェクトを扱う既存S3バケットでSSE-KMS（CMK）暗号化を利用しており、大量のGET/PUTに伴うKMS API課金とスロットリングが課題になっている。暗号化保護を維持したままKMS呼び出しを大幅削減する設定は？",
+    "対象S3バケットでS3バケットキー（S3 Bucket Keys）を有効化し、既存の主要オブジェクトも再コピー等で適用する。",
+    "S3バケットキーはS3内部でバケット単位の短命データキーを利用することでKMSへのリクエスト数を最大99%削減できる。ただしCloudTrailに個々のオブジェクト単位のKMSイベントが記録されなくなるため、詳細なKMS監査要件がある場合は事前確認が必要。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-key.html"
+  ],
+  [
+    "aws-sap-d3-38",
+    "d3",
+    "scenario",
+    "VPC通信ログの低コストSQL調査",
+    "前提: 既存VPCで外部への不審な送信やセキュリティグループによる拒否トラフィックの傾向を過去数か月分にわたりSQLで調査したい。パケットペイロードの中身までは不要で保管・分析コストを抑える構成は？",
+    "VPCフローログをParquet形式（日付パーティション）でS3へ配信し、Amazon Athenaでクエリ分析する。",
+    "VPCフローログは5タプルやACCEPT/REJECTのメタデータを低負荷で記録でき、Parquet＋Athenaならスキャン課金も小さく済む。パケットのペイロード内容まで検査が必要な高度フォレンジックにはVPCトラフィックミラーリングを選択する。",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+  ],
+  [
+    "aws-sap-d3-39",
+    "d3",
+    "scenario",
+    "EBS gp2のバースト枯渇解消とコスト削減",
+    "前提: 既存EC2のEBS gp2ボリュームで、ディスク容量には十分空きがあるのにバーストクレジット枯渇によるI/O遅延が発生している。不要な容量増しやインスタンス停止なしでIOPSを確保し単価も下げる変更は？",
+    "Elastic Volumesを使ってオンラインでEBSタイプをgp2からgp3へ変更し、必要なIOPSとスループットを独立して指定する。",
+    "gp3は容量に依存せずベースライン3,000 IOPS・125 MB/sが標準確保され、容量単価もgp2より低い。16,000 IOPSや1,000 MB/sを超える超高性能やサブミリ秒レイテンシが必要なワークロードにはio2 Block Expressを選択する。",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html"
+  ],
+  [
+    "aws-sap-d3-40",
+    "d3",
+    "scenario",
+    "RDSの待機イベントと上位SQL特定",
+    "前提: 既存RDSで定期的に応答遅延が起きるが、CloudWatchのCPU使用率やIOPSグラフだけではどのSQL文やどの待機イベント（ロック競合、I/O待ち等）が負荷要因か特定できない。追加ツール不要で可視化する機能は？",
+    "Amazon RDS Performance Insights（Database Insights）を有効化し、平均アクティブセッション（AAS）と待機別Top SQLを分析する。",
+    "Performance InsightsはDB負荷をSQL、待機イベント、ホスト、ユーザー別に分解表示し、サイズ変更前に真のボトルネックを特定できる。OS内部のプロセスメモリやスレッド単位の監視が必要ならEnhanced Monitoringも併用する。",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.Overview.html"
+  ],
+  [
+    "aws-sap-d3-41",
+    "d3",
+    "scenario",
+    "AuroraのBI参照クエリ負荷分離",
+    "前提: 既存Auroraクラスターで、重いBIレポート用の参照SQLがリーダーエンドポイント経由でOLTP参照用レプリカへ混ざり、本番アプリの応答を悪化させている。クラスター内でBI負荷を専用インスタンスへ隔離する構成は？",
+    "BI専用のリードレプリカを追加し、そのレプリカ群だけを指すAuroraカスタムエンドポイントを作成してBI側から接続する。",
+    "カスタムエンドポイントにより用途・インスタンスサイズの異なるレプリカ群へ接続先を隔離でき、Auto Scalingポリシーも分離できる。ペタバイト級の大規模集計や他データソース結合が主目的ならZero-ETLでAmazon Redshiftへ切り出す。",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html"
+  ],
+  [
+    "aws-sap-d3-42",
+    "d3",
+    "scenario",
+    "CloudFrontのオリジン同時ミス集中緩和",
+    "前提: 世界中からアクセスされる配信基盤で、多数のCloudFrontリージョンエッジキャッシュ（REC）から同一の未キャッシュオブジェクトへの同時リクエストがオリジンへ重複到達し高負荷になっている。追加するキャッシュ機能は？",
+    "CloudFront Origin Shieldをオリジンに最も低遅延なリージョンで有効化し、中央キャッシュ層とリクエスト集約を利用する。",
+    "Origin Shieldは全エッジのミスを単一キャッシュ層へ集約し、同時要求を最小1リクエストへ折りたたむ（Request Collapsing）。ただしオリジンと同一リージョンからの通信はバイパスされる点と、追加データ転送・リクエスト課金を踏まえて導入する。",
+    "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html"
+  ],
+  [
+    "aws-sap-d3-43",
+    "d3",
+    "scenario",
+    "NATゲートウェイのCross-AZ通信費削減",
+    "前提: 3AZ構成のVPCで、全AZのプライベートサブネットからのアウトバウンド通信を1つのAZにあるNATゲートウェイへ集約している。AZ障害時の通信断リスクとAZ間データ転送料（Cross-AZ）を同時に解消する変更は？",
+    "各AZのパブリックサブネットにNATゲートウェイを配置し、各AZのプライベートサブネットルートテーブルを同一AZのNATへ関連付ける。",
+    "AZごとにNATゲートウェイを配置して同一AZ内でルーティング完結させることで、Cross-AZ転送料と単一AZ依存を同時に排除できる。S3・DynamoDB向けトラフィックはさらにゲートウェイVPCエンドポイントへ逃がせばNAT処理料も削減できる。",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  ],
+  [
+    "aws-sap-d3-44",
+    "d3",
+    "scenario",
+    "デプロイ・縮退時のELB 502エラー解消",
+    "前提: ALB配下のECSタスクやEC2インスタンスをデプロイやスケールインで置換する際、処理中のリクエストが途中で強制切断され502エラーが発生している。アプリ側のSIGTERMグレースフル停止実装と合わせて調整するALB設定は？",
+    "ターゲットグループの登録解除の遅延（Deregistration Delay）を、進行中リクエストが完了するのに十分な時間へ調整する。",
+    "登録解除の遅延は新規リクエストを止めつつ処理中コネクションの完了を待機する（既定300秒）。短すぎると処理中通信が切断され、長すぎるとデプロイ完了が遅れるため、アプリの最大応答時間に合わせて設定する。",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+  ],
+  [
+    "aws-sap-d3-45",
+    "d3",
+    "scenario",
+    "起動が遅いEC2群のスケールアウト高速化",
+    "前提: 既存EC2 Auto Scalingのアプリは起動時の大量データ展開と初期化に数分かかり、急なアクセス増にスケールアウトが間に合わない。常時インスタンスを稼働させる費用は抑えつつ起動待ちを大幅に短縮する機能は？",
+    "EC2 Auto Scalingのウォームプール（Warm Pools）を設定し、初期化済みインスタンスをStopped状態で待機させる。",
+    "Stopped状態のウォームプールならコンピュート課金を抑え（EBS等のみ課金）、スケールアウト時はOS再起動と差分同期だけで迅速にサービス投入できる。数秒未満の即時投入が必要ならRunning状態での待機や常時余剰キャパシティ確保を選ぶ。",
+    "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-warm-pools.html"
+  ],
+  [
+    "aws-sap-d3-46",
+    "d3",
+    "scenario",
+    "アクセス頻度不明データのS3自動階層化",
+    "前提: S3バケット内の膨大なデータ（大半が数MB以上）について、部門ごとに参照頻度が不規則かつ予測できない。取り出し料金の発生やアプリ変更なしで自動的にストレージ単価を最適化する変更は？",
+    "S3 Intelligent-Tieringを設定し、アクセス監視に基づく自動階層移動（頻繁/低頻度/アーカイブ即時アクセス）を利用する。",
+    "Intelligent-Tieringは取り出し料なしで未アクセス期間に応じ自動階層化する（128KB未満の微小オブジェクトは自動階層化されないため監視料とのバランスに注意）。アクセス低下時期が確定しているログ等はS3ライフサイクルでGlacierへ直接移行する方が監視料がなく安い。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  ],
+  [
+    "aws-sap-d3-47",
+    "d3",
+    "scenario",
+    "モダナイゼーション予定を見据えた割引選択",
+    "前提: 現在のEC2定常稼働分の費用を1年または3年のコミットメントで下げたいが、今後インスタンスファミリー変更やFargate・Lambdaへのコンテナ/サーバーレス移行を段階的に進める予定がある。選ぶ割引プランは？",
+    "Compute Savings Plansを購入し、EC2・Fargate・Lambdaに跨がる利用量へ自動割引を適用する。",
+    "Compute Savings Plansはインスタンスファミリー・リージョン・OSだけでなくFargateやLambdaへ移行しても割引が引き継がれる。特定リージョンとEC2ファミリーを変更せず最大割引率を取りたい場合はEC2 Instance Savings Plansや標準RIを選ぶ。",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+  ],
+  [
+    "aws-sap-d3-48",
+    "d3",
+    "scenario",
+    "Spotインスタンスの中断頻度と被害の最小化",
+    "前提: 既存EC2 Auto Scalingのバッチ基盤でSpotインスタンスを活用しているが、単一インスタンスタイプ指定のため在庫不足による頻繁な中断が起きている。中断率を下げ安全に作業を退避させる見直しは？",
+    "複数インスタンスタイプを混在させ、割り当て戦略をcapacity-optimized（またはprice-capacity-optimized）に変更し、2分前中断通知でチェックポイント保存する。",
+    "capacity-optimizedは空き容量が最も潤沢なSpotプールから確保するため中断確率を大幅に下げられる。中断自体が許容できないステートフル基幹処理にはオンデマンドやSavings Plansを用いる。",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html"
+  ],
+  [
+    "aws-sap-d3-49",
+    "d3",
+    "scenario",
+    "Graviton移行による価格性能比の最適化",
+    "前提: Linuxコンテナやマネージドランタイム（Python/Node.js/Java等）で動く既存のEC2・RDS・Lambda・Fargate環境で、x86固有のバイナリ依存がない。処理性能を落とさずコンピュート費用を約20%以上削減する改善は？",
+    "AWS Graviton（ARM64）対応のインスタンスファミリーおよびARM64アーキテクチャランタイムへ移行する。",
+    "Gravitonは同世代x86比で高い価格性能比を提供し、EC2だけでなくRDS・Aurora・ElastiCache・Lambda・Fargateでも広く利用できる。x86専用バイナリやWindows Serverが必須のワークロードではx86を維持しライトサイジングやSavings Plansで最適化する。",
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/instance-types.html"
+  ],
+  [
+    "aws-sap-d3-50",
+    "d3",
+    "scenario",
+    "CloudWatch Logs保管費用の継続削減",
+    "前提: 既存システムで多数のCloudWatchロググループが保持期間「無期限（Never expire）」のまま増え続け、保管費が膨大になっている。法定長期保管要件は満たしつつ毎月の保管費を大幅に抑える見直しは？",
+    "ロググループごとに必要な保持期限を設定し、調査頻度が低いログにはInfrequent AccessクラスまたはS3アーカイブ（ライフサイクル併用）へ逃がす。",
+    "CloudWatch Logsは既定で無期限保持されるため、保持期間設定とS3へのデータ移行だけでも大きなコスト削減になる。メトリクスフィルターやリアルタイム監視が必要なログだけStandardクラスに残し、監査保管用はS3 Glacier等へ分離する。",
+    "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html"
+  ],
+  [
+    "aws-sap-d3-51",
+    "d3",
+    "term",
+    "Zonal ShiftとZonal Autoshiftの役割",
+    "単一AZでパケットロスや部分障害（グレー障害）が起きた際、健全な他AZへ素早くトラフィックを逃がして影響を抑えるRoute 53 ARCの機能は何か？",
+    "Zonal ShiftおよびZonal Autoshift（対応ALB/NLB等から特定AZのトラフィックを手動・自動で切り離す機能）。",
+    "Zonal ShiftはAPI等で即座に障害AZをルーティング対象から外し、Zonal AutoshiftはAWSの監視シグナルに基づきグレー障害を自動回避する。なおクロスゾーン負荷分散をオフにしたALB/NLB構成と、他AZ側での十分な余剰キャパシティ確保（事前スケール）が前提となる。",
+    "https://docs.aws.amazon.com/r53recovery/latest/dg/arc-zonal-shift.html"
+  ],
+  [
+    "aws-sap-d4-21",
+    "d4",
+    "scenario",
+    "実測値に基づく適正TCOと移行ビジネスケース作成",
+    "前提: オンプレミス数百台のクラウド移行検討で、現状サーバーは過剰サイジング（平均CPU数%〜10%台）のまま単純見積もりすると高コストに見える。実測使用率とWindows/SQL ServerのBYOL比較を踏まえた移行計画書を作るサービスは？",
+    "Migration Evaluatorでオンプレミスの稼働実績を収集し、適正サイジングとライセンス最適化を反映したTCO試算を作成する。",
+    "Migration Evaluatorはエージェントレス等で実測のピーク・平均負荷を集め、1対1置換ではなくライトサイジング後の費用比較とライセンス選択肢を算出する。移行実行中のサーバー依存関係グルーピングや進捗追跡にはAWS Migration Hubを併用する。",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/migration-evaluator-product-overview/welcome.html"
+  ],
+  [
+    "aws-sap-d4-22",
+    "d4",
+    "scenario",
+    "依存関係に基づく移行ウェーブ計画",
+    "前提: オンプレミスの多数業務システムの中に、互いに高頻度かつ低遅延の同期RPCで通信するアプリ群とDBが存在する。アプリだけ先にAWSへ移すとWAN越しの往復遅延でタイムアウトが多発する恐れがある。移行計画の対処は？",
+    "アプリケーション間の依存関係をマッピングし、密結合なアプリとDBを同一の移行ウェーブ（依存グループ）へまとめて同時移行する。",
+    "依存グループ単位でウェーブ計画を立てることで、移行過渡期のオンプレミス〜クラウド間レイテンシ悪化を防げる。組織上の都合で同時移行できない場合は、Direct Connect等の低遅延回線確保や非同期化・段階切り出し用プロキシの設計を先行させる。",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+  ],
+  [
+    "aws-sap-d4-23",
+    "d4",
+    "term",
+    "移行戦略7Rs: リロケート・リパーチェス・リファクタ",
+    "AWS大規模移行の7Rsのうち、①ハイパーバイザ基盤そのままの移設、②既存パッケージからSaaS等への乗り換え、③クラウドネイティブアーキテクチャへの再設計、をそれぞれ何と呼ぶか？",
+    "①リロケート（Relocate）、②リパーチェス（Repurchase）、③リファクタ／リアーキテクト（Refactor / Re-architect）。",
+    "リロケートはOSやアプリ構成を変えずVMware環境ごと移すなど最速の移設に向き、リパーチェスは契約更新時期にSaaS（drop and shop）へ切り替える戦略、リファクタは工数は最大だがサーバーレスやマイクロサービス化で長期の俊敏性と拡張性を最大化する。",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+  ],
+  [
+    "aws-sap-d4-24",
+    "d4",
+    "scenario",
+    "狭帯域環境でのペタバイト級データ移行",
+    "前提: オンプレミス拠点に数百TB〜数PBのバックアップ・研究データがあり、既存の細いWAN回線では移行完了まで数か月以上かかってしまう。暗号化・改ざん検知付きで物理デバイスを使って一括移行するサービスは？",
+    "AWS Snowball Edge（Storage Optimized）デバイスを取り寄せてローカル転送し、返送してAmazon S3へインポートする。",
+    "ネットワーク帯域がボトルネックとなる大規模初期データ移行では、Snowball Edgeによるオフライン物理輸送が短期間で確実な選択肢となる。初期移行後に日々追加される差分ファイルだけを継続同期したい場合はAWS DataSyncを併用する。",
+    "https://docs.aws.amazon.com/snowball/latest/developer-guide/whatisedge.html"
+  ],
+  [
+    "aws-sap-d4-25",
+    "d4",
+    "scenario",
+    "取引先SFTP/AS2連携のクライアント無変更移行",
+    "前提: 多数の外部取引先が既存クライアントスクリプトで毎日SFTPやAS2経由で送信してくるファイルを、オンプレミスSFTPサーバーで受けている。取引先の設定やプロトコルを変えずにS3データレイクへ直接移行するサービスは？",
+    "AWS Transfer Familyを導入し、SFTP/AS2エンドポイントをS3バケットと既存の認証基盤へ接続する。",
+    "Transfer FamilyはSFTP・FTPS・FTP・AS2をフルマネージドで提供し、取引先側の変更なしでS3（またはEFS）へファイルを直接格納して後続のLambda/Athena処理へ繋げられる。社内NASからの大容量データ一括コピー目的ならAWS DataSyncを使う。",
+    "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-transfer-family.html"
+  ],
+  [
+    "aws-sap-d4-26",
+    "d4",
+    "scenario",
+    "Windows共有ファイルサーバーのAD統合移行",
+    "前提: オンプレミスのWindowsファイルサーバーをマネージド移行する際、Active Directory連携、NTFSアクセス許可（ACL）、DFS名前空間、ボリュームシャドウコピー、SMBプロトコル互換をそのまま維持したい。選ぶサービスは？",
+    "Amazon FSx for Windows File Server（Multi-AZ構成）を作成し、AWS DataSyncでNTFS ACLごとデータを移行する。",
+    "FSx for Windows File ServerはネイティブWindowsベースでAD・SMB・NTFS ACLを完全維持できる。Linux向けPOSIXファイル共有であればAmazon EFS、既存のNetAppからのマルチプロトコルやSnapMirror移行ならFSx for NetApp ONTAPを選ぶ。",
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+  ],
+  [
+    "aws-sap-d4-27",
+    "d4",
+    "scenario",
+    "NetApp ONTAP環境からのシームレス移行",
+    "前提: オンプレミスのNetApp ONTAPでNFSとSMBのマルチプロトコル共有や重複排除を利用しており、既存のSnapMirrorレプリケーション機能を使って最小の運用変更でAWSへ移行・災害対策したい。採用するストレージは？",
+    "Amazon FSx for NetApp ONTAPを構築し、SnapMirrorでオンプレミスからボリュームを直接複製する。",
+    "FSx for NetApp ONTAPはNFS/SMB/iSCSI対応、圧縮・重複排除、SnapMirrorやFlexCloneをマネージドで提供し既存ONTAP運用をそのまま活かせる。HPC向けの超高速POSIXスクラッチ用途にはFSx for Lustre、汎用Linux共有にはEFSを選ぶ。",
+    "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+  ],
+  [
+    "aws-sap-d4-28",
+    "d4",
+    "scenario",
+    "物理コア・ソケット制約付きBYOLの移行統制",
+    "前提: 既存商用DBやWindows Serverの企業ライセンス（物理ソケット数・コア数ベースで共有ハードウェア不可）をBYOLでAWSへ持ち込む。物理ホスト要件の担保とライセンス超過起動の自動防止を実現する組み合わせは？",
+    "EC2 Dedicated Hosts（専有ホスト）へ配置し、AWS License Managerでハード制限（Hard Limit）ルールを設定する。",
+    "Dedicated Hostsは専有物理サーバーとソケット/物理コア単位の可視化を提供しBYOL規約を満たせ、License Managerは規定上限を超える起動をブロックできる。BYOLを放棄し管理負荷を下げたい場合はRDSやEC2のLicense-Included（ライセンス込み）モデルを選ぶ。",
+    "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+  ],
+  [
+    "aws-sap-d4-29",
+    "d4",
+    "scenario",
+    "SQL ServerからAurora PostgreSQLへの省改修移行",
+    "前提: 商用のSQL Serverライセンス費削減のためAurora PostgreSQLへ移行したいが、多数のT-SQLストアドプロシージャとSQL Server用ドライバを使うアプリを短期で全面改修する余裕がない。最小改修で移行する機能は？",
+    "Babelfish for Aurora PostgreSQLを有効化したクラスターへ移行し、T-SQL互換ポート経由でアプリを動作させ段階的に移行する。",
+    "BabelfishはAurora PostgreSQL上でSQL ServerのTDSプロトコルとT-SQLを解釈し、アプリ改修を最小限に抑えて脱商用DBを実現できる。非互換機能が多数ある場合や最初から完全にPostgreSQLネイティブへ書き直す場合はAWS SCT＋DMSを使う。",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Babelfish.html"
+  ],
+  [
+    "aws-sap-d4-30",
+    "d4",
+    "scenario",
+    "同種DBエンジン移行でのツール選定",
+    "前提: オンプレミスのPostgreSQLをAmazon RDS for PostgreSQL（またはAurora PostgreSQL）へ移す際、多くの二次索引・トリガー・独自拡張を含む同種エンジン間で、型変換ロスを抑え高スループットで移行したい。優先検討する手法は？",
+    "エンジン固有のネイティブツール（pg_dump/pg_restoreや論理レプリケーション等）を優先検討し、異種間移行や選択的CDC要件があればDMSを使う。",
+    "同種エンジン移行ではネイティブツールの方がインデックス・トリガー・データ型・拡張を忠実に高速移行しやすい（MySQLのbinlog複製やRDS→Auroraレプリカ昇格等も同様）。AWS DMSは異種DB間移行やテーブル単位の継続的CDC連携で強みを発揮する。",
+    "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_BestPractices.html"
+  ],
+  [
+    "aws-sap-d4-31",
+    "d4",
+    "scenario",
+    "MGNリホスト移行の事前テストと移行後自動化",
+    "前提: AWS Transform MGN（Application Migration Service）でオンプレミスサーバー群をリホストする際、本番業務を止めずに事前起動テストを実施し、さらにAWS起動後のCloudWatchエージェント導入やOS設定も自動化したい。使う設定は？",
+    "テスト用のLaunch設定（隔離サブネット）でテストインスタンス起動を検証し、SSM連携のPost-launch actionsで移行後設定を自動化する。",
+    "MGNはブロックレベルの継続複製を維持したまま非破壊のテスト起動を行え、SSM自動化アクションでエージェント導入やタグ付けを省力化できる。テスト用と本番カットオーバー用のネットワーク・SG分離を明確に設計して実行する。",
+    "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+  ],
+  [
+    "aws-sap-d4-32",
+    "d4",
+    "scenario",
+    "既存Java/.NETアプリのコード無変更コンテナ化",
+    "前提: オンプレミスVM上で稼働するレガシーなJava（Tomcat等）や.NET（IIS等）Webアプリを、アプリソースの大幅書き換えなしでDockerコンテナ化し、ECSやEKS向けのデプロイ定義まで自動生成したい。使うツールは？",
+    "AWS App2Container（A2C）を実行サーバーへ適用して依存関係を解析・コンテナ化し、生成したIaC定義でECS/EKSへ展開する。",
+    "App2Containerは稼働中のJava/.NETアプリを自動検出してコンテナイメージとCloudFormationテンプレートを生成する。すでにコンテナ化済みの新規Web APIでクラスターやタスク定義の管理すら省きたい場合はAWS App Runnerが適する。",
+    "https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-app2container.html"
+  ],
+  [
+    "aws-sap-d4-33",
+    "d4",
+    "scenario",
+    "分割済みマイクロサービスの疎結合イベント連携",
+    "前提: モノリスから分割した注文・請求・在庫・通知の各サービスが、互いのREST APIを同期的に直接呼び出し合っているため、連携先が増えるたびに呼び出し側のコード改修と障害波及が起きている。疎結合化する連携基盤は？",
+    "Amazon EventBridgeのカスタムイベントバスを導入し、イベント内容に基づくルールで関心のある各サービスへ非同期ルーティングする。",
+    "EventBridgeはコンテンツフィルタリングやスキーマレジストリにより発行側と購読側を完全に分離でき、新サービス追加時も発行側の修正が不要。単純な1対多の超低遅延ファンアウト通知だけで足りるならSNS＋SQS構成も選択肢となる。",
+    "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+  ],
+  [
+    "aws-sap-d4-34",
+    "d4",
+    "scenario",
+    "複雑なcronバッチのサーバーレス近代化",
+    "前提: EC2上でcron実行している夜間モノリスバッチは、前段失敗時のリトライ制御、並列分岐、タイムアウト処理が独自シェルスクリプトに埋もれ保守困難。サーバーレスなワークフローへ近代化する構成は？",
+    "バッチ処理を機能ごとにLambdaやECS/AWS Batchタスクへ分割し、AWS Step Functions（起動はEventBridge Scheduler）で状態管理とエラー補償を統合する。",
+    "Step Functionsは並列処理（Map）、指数バックオフリトライ、エラー分岐（Catch）を視覚的・宣言的に管理でき、状態管理DBの自前保守をなくせる。依存分岐のない単発定期処理だけであればEventBridge Scheduler＋Lambda/ECS RunTaskで足りる。",
+    "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+  ],
+  [
+    "aws-sap-d4-35",
+    "d4",
+    "scenario",
+    "オンプレミスAPIを含む統合APIファサード",
+    "前提: オンプレミスに残存するレガシーHTTP APIとAWSへ移行したLambda/ECS APIを、クライアントからは単一のドメイン・認証・流量制限付きエンドポイントとして見せつつ、バックエンドだけ段階的にAWS側へ切り替えたい。構成は？",
+    "Amazon API Gatewayを統一ファサードとし、オンプレミス向けルートはVPC Link＋NLB経由のPrivate Integration（Direct Connect/VPN接続）で中継する。",
+    "API Gatewayのプライベート統合により認証・WAF・スロットリングを前段に統一したままオンプレミス資産とクラウド新サービスを共存移行できる。単純なL7パス振り分けだけで認証や利用プラン管理が不要ならALBの加重ターゲットグループも使える。",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  ],
+  [
+    "aws-sap-d4-36",
+    "d4",
+    "scenario",
+    "リホストWebアプリのステートレス化近代化",
+    "前提: オンプレミスからEC2へリホストしたWebアプリがローカルメモリ上にログインセッションを保持しているためALBのスティッキーセッションが必須となり、インスタンス障害時のセッション消失とAuto Scalingの妨げになっている。近代化方針は？",
+    "セッション情報をAmazon ElastiCache（Valkey/Redis OSS）またはDynamoDBへ外出しし、Webアプリ層をステートレス化してAuto Scalingを効かせる。",
+    "外部セッションストア化により任意ノードの置換・スケールインでもログイン状態が維持され均等分散できる。サブミリ秒応答や柔軟なメモリ管理が必要ならElastiCache、サーバーレス運用とマルチリージョン共有を重視するならDynamoDB（TTL有効）を選ぶ。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_stateless.html"
+  ],
+  [
+    "aws-sap-d4-37",
+    "d4",
+    "scenario",
+    "モバイル向け複数バックエンド統合（GraphQL BFF）",
+    "前提: 複数のレガシーREST APIとDynamoDB・Lambdaからデータを集めて表示するモバイルアプリで、画面ごとの多重API呼び出しと不要データの過剰取得（オーバーフェッチ）が通信量と遅延を増やしている。近代化に採用するサービスは？",
+    "AWS AppSync（GraphQL）を導入し、クライアントが必要なフィールドだけを1回のクエリで複数データソースから統合取得できるようにする。",
+    "AppSyncはGraphQLリゾルバでDynamoDB・Lambda・HTTPエンドポイントを束ね、リアルタイム購読（Subscriptions）やオフライン対応も提供する。既存のREST形式を維持して集約したい場合はAPI Gateway＋集約LambdaでBFFを構築する。",
+    "https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html"
+  ],
+  [
+    "aws-sap-d4-38",
+    "d4",
+    "scenario",
+    "運用負荷最小のコンテナWebアプリ移行",
+    "前提: コンテナ化済み（またはGitリポジトリ管理）のWeb APIについて、EKSクラスターのバージョン管理やECSタスク定義・ALB構築の運用すら抱えず、HTTPS公開・TLS終端・オートスケールを最短で任せたい。選ぶサービスは？",
+    "AWS App Runnerへデプロイし、ビルド・ロードバランシング・オートスケールをフルマネージドで実行する。",
+    "App RunnerはソースコードまたはECRイメージを指定するだけでインフラ設定なしにHTTPS Webアプリを公開できる。VPC内部の複雑なマイクロサービス間メッシュ、長期バッチ、細かなKubernetes制御が必要ならECS（Fargate）またはEKSを選ぶ。",
+    "https://docs.aws.amazon.com/apprunner/latest/dg/what-is-apprunner.html"
+  ],
+  [
+    "aws-sap-d4-39",
+    "d4",
+    "scenario",
+    "定期ポーリングバッチのイベント駆動化",
+    "前提: 既存アプリでは1分ごとにEC2が共有ディレクトリをポーリングして新規ファイルの有無を確認しているため、空振り処理のムダと最大1分の起動遅延がある。S3移行後に即時処理へ近代化する構成は？",
+    "S3イベント通知をAmazon EventBridgeまたはSQSへ送り、オブジェクト作成イベントを契機にLambdaやStep Functionsを自動起動する。",
+    "プッシュ型のイベント駆動へ変えることでポーリング用コンピュート費をなくし即時処理を実現できる。複数条件によるルーティング分岐が必要ならEventBridge、急増時の流量平準化やリトライ保護を重視するならSQS経由で起動する。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+  ],
+  [
+    "aws-sap-d4-40",
+    "d4",
+    "term",
+    "モダナイゼーションにおけるECSとEKSの選定基準",
+    "コンテナワークロードのモダナイゼーション先として、Amazon ECSとAmazon EKS（いずれもFargate/EC2対応）を使い分ける主な選定基準は何か？",
+    "AWSネイティブな統合のシンプルさと運用負荷最小化を優先するならECSを選び、既存のKubernetesマニフェスト・Helm資産やマルチクラウド/オンプレミス共通基盤を活かすならEKSを選ぶ。",
+    "どちらもFargateによるサーバーレス実行に対応するため、選定軸は「運用の単純さ」対「Kubernetesエコシステムの標準性とポータビリティ」になる。Kubernetes固有要件や運用スキルがないチームはECSの方が設計・保守を簡素化しやすい。",
+    "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+  ]
+]

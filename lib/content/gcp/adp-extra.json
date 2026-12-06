@@ -1,0 +1,1005 @@
+[
+  [
+    "d1",
+    "term",
+    "ETLT 手法",
+    "データを取り込む際、機密列のマスキングなど軽量な前処理をロード前に行い、大規模な集計や結合は BigQuery へのロード後に SQL で実行する手法はどれか？",
+    "ETLT",
+    "ETLT（Extract-Transform-Load-Transform）は、軽量な変換をロード前に済ませ、重い変換をデータウェアハウス側で行う組み合わせ手法です。ETL や ELT とは変換の配置が異なります。",
+    ["https://docs.cloud.google.com/bigquery/docs/migration/pipelines"],
+    ["ETL", "ELT", "ゼロ ETL"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "Amazon S3 からの定期転送",
+    "小売企業が Amazon S3 バケットに毎日出力される販売実績ファイルを、中間サーバーを立てずスケジュール実行で Cloud Storage へ取り込みたい。どのサービスを使うか？",
+    "Storage Transfer Service",
+    "Storage Transfer Service は Amazon S3 や Azure Blob Storage などの外部クラウドから Cloud Storage への定期転送をサーバーレスで実行できます。",
+    ["https://docs.cloud.google.com/storage-transfer/docs/source-amazon-s3"],
+    ["Transfer Appliance", "BigQuery Data Transfer Service", "Cloud VPN"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "ディレクトリ単位の差分同期",
+    "デザイン部門が手元のローカルフォルダ内の画像一式を Cloud Storage バケットと一致させたい。新規・変更分だけを送り、ローカルで消したファイルはバケット側でも削除するにはどのコマンドを使うか？",
+    "gcloud storage rsync --delete-unmatched-destination-objects",
+    "gcloud storage rsync は送信元と送信先を比較して差分だけをコピーし、--delete-unmatched-destination-objects で送信先にしか残っていないオブジェクトを削除できます。",
+    ["https://docs.cloud.google.com/storage/docs/uploading-objects"],
+    ["gcloud storage cp --recursive", "gcloud storage mv", "gcloud storage compose"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "テーブルの統計傾向と品質ルール提案",
+    "引き継いだばかりの未知の BigQuery テーブルについて、各列の NULL 率・一意件数・最小値や最大値を自動計測し、データ品質チェックのルール候補を自動生成したい。どのスキャン機能を使うか？",
+    "データ プロファイリング スキャン",
+    "データ プロファイリング スキャンはテーブルの統計情報を自動で算出し、その結果をもとに推奨されるデータ品質ルールを提案します。",
+    ["https://docs.cloud.google.com/bigquery/docs/profiles"],
+    ["データ品質スキャンの一意性ルール", "BigQuery のドライラン", "Cloud Audit Logs のデータ アクセス ログ"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "正規表現による書式検証",
+    "配送システムの BigQuery テーブルで、郵便番号列 postal_code がすべて「数字3桁-数字4桁」の形式になっているかを品質スキャンで検証したい。どのルールを設定するか？",
+    "正規表現（REGEX）ルール",
+    "データ品質スキャンの正規表現ルール（regex_expectation）を使うと、列の各行の値が指定した正規表現パターンに一致するかを行単位で検証できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/data-quality-scan"],
+    ["非 NULL ルール", "一意性ルール", "統計値の範囲ルール"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "重複行から最新1件のみを残す関数",
+    "取り込んだ受注ログで同じ order_id が複数行に重複しており、更新時刻 updated_at が最も新しい 1 行だけを残したい。同率時刻があっても確実に 1 行だけを選ぶにはどのウィンドウ関数を使うか？",
+    "ROW_NUMBER()",
+    "ROW_NUMBER() は同順位を作らず一意の連番を振るため、= 1 で絞り込むと必ず 1 行だけを残せます。RANK() や DENSE_RANK() は同率時に複数行へ 1 を割り当てます。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls"],
+    ["RANK()", "DENSE_RANK()", "LAG()"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "スラッシュ区切り日付の型変換",
+    "外部 CSV から文字列列として取り込んだ '2026/04/15' 形式の日付を、BigQuery の SQL で DATE 型へ変換したい。書式文字列を指定して変換する関数はどれか？",
+    "PARSE_DATE('%Y/%m/%d', date_str)",
+    "PARSE_DATE は指定したフォーマット文字列に従って非標準表記の文字列を DATE 型へ変換します。FORMAT_DATE は逆に DATE を文字列へ整形する関数です。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions#parse_date"],
+    ["FORMAT_DATE('%Y/%m/%d', date_str)", "DATE_TRUNC(date_str, DAY)", "SAFE_CAST(date_str AS DATE)"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "欠損値の既定値への置き換え",
+    "BigQuery で商品マスタの割引率列 discount_rate が NULL の行を 0 として集計したい。引数のうち先頭から最初の非 NULL 値を返す SQL 関数はどれか？",
+    "COALESCE(discount_rate, 0)",
+    "COALESCE は左から順に評価し、最初に現れた非 NULL 値を返します。NULLIF は指定値と一致した場合に逆に NULL を返す関数です。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/conditional_expressions#coalesce"],
+    ["NULLIF(discount_rate, 0)", "SAFE_CAST(discount_rate AS INT64)", "TRIM(discount_rate)"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "電話番号からハイフンと空白を除去",
+    "顧客連絡先の電話番号列 phone に '03-1234-5678' や '090 1111 2222' が混在している。BigQuery SQL でハイフンと空白をまとめて取り除く関数はどれか？",
+    "REGEXP_REPLACE(phone, r'[-\\s]', '')",
+    "REGEXP_REPLACE は正規表現に一致するすべての文字を指定文字列（空文字）に置換します。TRIM は文字列の前後端しか除去できません。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/string_functions#regexp_replace"],
+    ["TRIM(phone, '-')", "REGEXP_CONTAINS(phone, r'[-\\s]')", "SPLIT(phone, '-')"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "大文字・小文字の表記ゆれ統一",
+    "国コード列 country_code に 'jp' や 'Jp'、'JP' が混在し、マスタ表との結合で一致しない行が出ている。BigQuery SQL で大文字に統一してから結合するにはどの関数を使うか？",
+    "UPPER(country_code)",
+    "UPPER は英字をすべて大文字にそろえる文字列関数で、結合キーやグループ化前の表記ゆれ解消に適しています。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/string_functions#upper"],
+    ["TRIM(country_code)", "LENGTH(country_code)", "SUBSTR(country_code, 1, 2)"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "ブラウザ上での対話的データ整形",
+    "プログラミング経験が少ないアナリストが Cloud Data Fusion Studio 内で、列の分割、JSON 展開、値マスキングをサンプル表示を見ながら対話的に定義し、そのままパイプラインに組み込みたい。どの機能を使うか？",
+    "Cloud Data Fusion の Wrangler",
+    "Wrangler はブラウザ上でデータのサンプルを確認しながら GUI 操作でクレンジングや変換手順（ディレクティブ）を作成できる対話型データ準備機能です。",
+    ["https://docs.cloud.google.com/data-fusion/docs/concepts/overview"],
+    ["BigQuery のスケジュール済みクエリ", "Cloud Composer の Airflow DAG", "Cloud Logging の Logs Explorer"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "列指向と高圧縮を活かす形式",
+    "大規模な分析システムから BigQuery へ日次データをロードする際、CSV よりストレージ効率が高く、必要な列だけを読み取りやすい列指向バイナリ形式として Parquet 以外に選べる形式はどれか？",
+    "Apache ORC",
+    "Apache ORC は Parquet と同様に列指向・高圧縮なオープン形式で、BigQuery へのロードや外部テーブルでサポートされています。Avro や NDJSON は行指向です。",
+    ["https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-orc"],
+    ["Apache Avro", "改行区切り JSON（NDJSON）", "非圧縮 TSV"]
+  ],
+  [
+    "d1",
+    "term",
+    "Avro と Parquet の特性比較",
+    "Apache Avro と Apache Parquet はともにスキーマ情報を含むバイナリ形式だが、データ取り込みと分析読み出しの設計上どのような違いがあるか？",
+    "Avro は行指向で書き出しやスキーマ進化に向き、Parquet は列指向で特定列の分析読込に向く",
+    "Avro は行単位でシリアライズされるためストリーミング書込やスキーマ変更に強く、Parquet は列単位で圧縮・格納されるため分析クエリの列選択に優れます。",
+    ["https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-avro", "https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-parquet"],
+    ["Avro は列指向で分析読込に向き、Parquet は行指向で単一行の書込に向く", "Avro はスキーマを外部ファイルに分離し、Parquet はスキーマを持たない", "Avro も Parquet も行単位のテキスト形式で圧縮に対応していない"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "スキーマ自動検出の回避理由",
+    "新設されるログ CSV を BigQuery に継続ロードする際、先頭100行だけ値が空の列や、先頭ゼロを含む社員コード列が混在する。--autodetect ではなく明示的なスキーマ定義を選ぶべき理由は何か？",
+    "先頭付近のサンプル行だけで型が誤推定されるのを防げるため",
+    "BigQuery のスキーマ自動検出は先頭付近のサンプル行をもとにデータ型を推定するため、先頭ゼロ付き文字列が整数化されたり空列が誤判定されたりする恐れがあります。",
+    ["https://docs.cloud.google.com/bigquery/docs/schema-detect"],
+    ["自動検出を使うとロード料金が 2 倍になるため", "自動検出は Cloud Storage からのロードでは使えないため", "明示的スキーマを使うと入力ファイルの圧縮が不要になるため"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "引用符内の改行を含む CSV 読込",
+    "問い合わせ内容列に複数行の文章が入った CSV を bq load で BigQuery に取り込む。文章はダブルクォートで囲まれているが、途中の改行で行分割エラーが起きる場合、どのオプションを指定するか？",
+    "bq load --allow_quoted_newlines",
+    "--allow_quoted_newlines を指定すると、引用符で囲まれたフィールド内の改行をレコード区切りとして扱わずに取り込めます。",
+    ["https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv"],
+    ["bq load --skip_leading_rows=1", "bq load --ignore_unknown_values", "bq load --allow_jagged_rows"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "タブ区切りファイルのロード",
+    "取引先から届いたタブ区切り（TSV）テキストを、ファイル形式変換をせずにそのまま bq load で BigQuery へ取り込みたい。区切り文字を指定するオプションはどれか？",
+    "bq load --field_delimiter='\\t'",
+    "CSV 形式としてロードする際、--field_delimiter に '\\t' を指定することでタブ区切りのファイルをそのまま列分割して取り込めます。",
+    ["https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv"],
+    ["bq load --source_format=PARQUET", "bq load --skip_leading_rows=1", "bq load --max_bad_records=1"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "不正行を一定数まで許容する取込",
+    "古い POS システムから出力される日次 CSV には数件の書式破損行が混入することがある。10件までの不正行は無視して残りの正常行を BigQuery へロードし、11件以上ならジョブを失敗させたい。どのオプションを使うか？",
+    "bq load --max_bad_records=10",
+    "--max_bad_records=10 を設定すると、ロード中に検出された不正レコードが 10 件以下であれば無視して処理を続行し、上限を超えるとジョブ全体を失敗させます。",
+    ["https://docs.cloud.google.com/bigquery/docs/loading-data-cloud-storage-csv"],
+    ["bq load --skip_leading_rows=10", "bq load --ignore_unknown_values", "bq load --allow_jagged_rows"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "SQL だけでの Cloud Storage ロード",
+    "bq CLI を使わず、BigQuery の SQL スクリプト内から Cloud Storage 上の Parquet ファイル群を BigQuery ネイティブテーブルへ直接ロードしたい。どの GoogleSQL ステートメントを使うか？",
+    "LOAD DATA INTO ... FROM FILES (...)",
+    "LOAD DATA ステートメントを使うと、SQL から Cloud Storage などのファイル群を読み込み、BigQuery のネイティブテーブルへ新規作成・追記・上書きできます。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language#load_data"],
+    ["CREATE EXTERNAL TABLE ... OPTIONS (...)", "EXPORT DATA OPTIONS (...)", "FOR SYSTEM_TIME AS OF ..."]
+  ],
+  [
+    "d1",
+    "scenario",
+    "追記ロード時の新規列追加",
+    "既存の BigQuery テーブルに、新しい任意項目（NULL 許容列）が 1 列追加された NDJSON ファイルを bq load で追記したい。テーブル定義を事前変更せずロード時に列追加を許可するオプションはどれか？",
+    "bq load --schema_update_option=ALLOW_FIELD_ADDITION",
+    "ALLOW_FIELD_ADDITION を指定すると、ロード先テーブルへの追記や上書き時に、入力データに含まれる新しい NULL 許容列をスキーマへ自動追加できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/managing-table-schemas"],
+    ["bq load --autodetect", "bq load --ignore_unknown_values", "bq load --replace"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "高スループット・重複防止のストリーミング取込",
+    "全国の決済端末から発生するイベントを低遅延で BigQuery にストリーミング取り込みする。従来の insertAll API より高スループットで、厳密に 1 回（exactly-once）の書き込みセマンティクスも使いたい場合、何を選ぶか？",
+    "BigQuery Storage Write API",
+    "BigQuery Storage Write API は gRPC ベースで高スループットかつ低遅延な取り込みを提供し、コミット済みストリームによる exactly-once 書き込みやスキーマ検証に対応します。",
+    ["https://docs.cloud.google.com/bigquery/docs/write-api"],
+    ["bq load の定期バッチ", "BigQuery Data Transfer Service の Cloud Storage コネクタ", "EXPORT DATA ステートメント"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "稼働中 RDB からの継続的変更同期",
+    "稼働中の業務システム用 MySQL の停止やアプリ変更を避けつつ、登録・更新・削除の変更データ（CDC）をサーバーレスで継続的に BigQuery へ同期し、分析テーブルを最新に保ちたい。どのサービスを使うか？",
+    "Datastream",
+    "Datastream は Oracle・MySQL・PostgreSQL・SQL Server などから変更データキャプチャ（CDC）を用いてサーバーレスで BigQuery や Cloud Storage へ変更を継続複製します。",
+    ["https://docs.cloud.google.com/datastream/docs/overview"],
+    ["Transfer Appliance", "Cloud Scheduler", "Storage Transfer Service"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "高負荷 PostgreSQL と分析併用の DB",
+    "金融系アプリの PostgreSQL 互換 OLTP データベースを移行したい。非常に高いトランザクション処理性能と 99.99% の可用性に加え、最新データに対する分析クエリもカラムナエンジンで高速化したい。どのサービスを選ぶか？",
+    "AlloyDB for PostgreSQL",
+    "AlloyDB for PostgreSQL は完全マネージドの PostgreSQL 互換データベースで、高負荷 OLTP に向けた高い性能と列指向エンジンによる分析高速化を両立します。",
+    ["https://docs.cloud.google.com/alloydb/docs/overview"],
+    ["Firestore", "Bigtable", "Cloud Storage"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "可変キー JSON ペイロードの格納列",
+    "外部 Webhook から届くイベントは、将来のバージョンアップでキーが頻繁に追加される。BigQuery テーブルにそのまま格納しつつ、SQL のドット記法で属性値を取り出すのに適した列データ型はどれか？",
+    "JSON 型",
+    "BigQuery のネイティブ JSON 型は、事前に全キーを固定スキーマ化せずに準構造化 JSON を格納でき、ドット記法や JSON 関数で柔軟に検索・抽出できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/json-data"],
+    ["BYTES 型", "STRUCT 型（固定スキーマ）", "GEOGRAPHY 型"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "非構造化ファイルの BigQuery 連携",
+    "工場が Cloud Storage に保存した数百万枚の製品検査画像を、BigQuery 側へ画像バイト列を複製せずに SQL でメタデータ検索したり、BigQuery ML の推論対象として参照したりしたい。どのテーブルを使うか？",
+    "BigQuery オブジェクト テーブル",
+    "オブジェクト テーブルは Cloud Storage 上の非構造化ファイルに対する読み取り専用のメタデータ表現を BigQuery に作成し、SQL やリモートモデルから直接参照できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/object-table-introduction"],
+    ["BigQuery ネイティブ テーブル", "Cloud SQL テーブル", "Firestore コレクション"]
+  ],
+  [
+    "d1",
+    "term",
+    "構造化・半構造化・非構造化の分類",
+    "医療連携システムで扱う「電子カルテの正規化 RDB 表」「IoT 機器が送る階層付き JSON ログ」「スキャンした紹介状 PDF 画像」をデータ構造で分類するとどれになるか？",
+    "RDB 表が構造化、JSON ログが半構造化、PDF 画像が非構造化",
+    "固定のスキーマ（行・列）を持つ表が構造化データ、キーやタグを持つが階層や項目が可変な JSON/XML が半構造化データ、画像や文書ファイルが非構造化データです。",
+    ["https://docs.cloud.google.com/storage/docs/introduction", "https://docs.cloud.google.com/bigquery/docs/introduction"],
+    ["JSON ログが構造化、RDB 表が半構造化、PDF 画像が非構造化", "RDB 表と JSON ログがともに非構造化、PDF 画像が半構造化", "RDB 表が構造化、PDF 画像が半構造化、JSON ログが非構造化"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "データ所在地と処理レイテンシの最適化",
+    "国内銀行の分析基盤で、データを日本国内に留める必要があり、同じく東京リージョンに配置する Dataflow ジョブからの読み書き遅延とリージョン間転送料も抑えたい。BigQuery データセットのロケーションはどれを選ぶか？",
+    "asia-northeast1（東京・単一リージョン）",
+    "データの国内保管要件と東京リージョンのパイプラインとの同一リージョン配置を満たすには、単一リージョンの asia-northeast1 を選びます。マルチリージョンは複数地域にまたがります。",
+    ["https://docs.cloud.google.com/bigquery/docs/locations"],
+    ["US マルチリージョン", "EU マルチリージョン", "us-central1（単一リージョン）"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "異なるロケーション間の SQL 結合",
+    "US マルチリージョンにある BigQuery データセットのテーブルと、asia-northeast1 にあるデータセットのテーブルを、1 本の SQL クエリでそのまま JOIN しようとするとどうなるか？",
+    "ロケーションが異なるため、単一の SQL クエリでは直接 JOIN できない",
+    "BigQuery では 1 つのクエリ内で参照できるすべてのテーブルが同じロケーションにある必要があり、異なるロケーションの表は事前複製などを行わない限り直接結合できません。",
+    ["https://docs.cloud.google.com/bigquery/docs/locations"],
+    ["BigQuery が自動的に一時コピーを作り追加料金なしで結合する", "先頭テーブルのロケーションへ相手テーブルが自動移行される", "CROSS JOIN を使えばロケーションをまたいで実行できる"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "親子構造を1テーブルに収める設計",
+    "1件の注文ヘッダーに複数の注文明細が紐づくデータを BigQuery へ取り込む際、別テーブルへ分割して毎回 JOIN するコストを抑えつつ、1行の中に子明細を保持したい。どの型構成を使うか？",
+    "STRUCT と ARRAY（ネストされた繰り返し列）",
+    "BigQuery では ARRAY<STRUCT<...>> を使うことで、親行の内部に複数明細の構造を保持したまま非正規化し、不要な大規模 JOIN を減らせます。",
+    ["https://docs.cloud.google.com/bigquery/docs/nested-repeated"],
+    ["STRING 型にカンマ区切りで全明細を連結する", "BYTES 型にシリアライズして格納する", "DATE 型と TIME 型の複合主キーを作る"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "マルチクラウド外部データの統一管理",
+    "Cloud Storage や Amazon S3 に置いた Parquet ファイルを BigQuery にコピーせず参照し、さらに BigQuery と同じ行・列レベルのアクセス制御とメタデータキャッシュを適用したい。どのテーブル形式を選ぶか？",
+    "BigLake テーブル",
+    "BigLake テーブルは Cloud Storage や他社クラウド上のデータレイクファイルを移動せずに BigQuery から参照でき、行・列レベルの細かなアクセス制御を統一的に適用できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/biglake-intro"],
+    ["BigQuery 一時テーブル", "Cloud SQL 外部接続", "Firestore バンドル"]
+  ],
+  [
+    "d1",
+    "scenario",
+    "Python DataFrame からの直接ロード",
+    "データ前処理スクリプト内の pandas DataFrame に整形済みの顧客スコアがあり、中間 CSV ファイルを手動保存せず公式 Python クライアントから BigQuery テーブルへ直接投入したい。どのメソッドを使うか？",
+    "client.load_table_from_dataframe()",
+    "google-cloud-bigquery の load_table_from_dataframe() はメモリ上の pandas DataFrame をシリアライズして BigQuery テーブルへ直接ロードします。",
+    ["https://docs.cloud.google.com/bigquery/docs/samples/bigquery-load-table-dataframe"],
+    ["client.extract_table()", "client.list_datasets()", "client.delete_table()"]
+  ],
+
+  [
+    "d2",
+    "scenario",
+    "店舗別の累積売上算出",
+    "BigQuery の月次売上テーブルで、各店舗 store_id ごとに月 month 順の累積売上額を行ごとの結果として算出したい。どのウィンドウ式を使うか？",
+    "SUM(sales) OVER (PARTITION BY store_id ORDER BY month)",
+    "PARTITION BY store_id で店舗ごとに区切り、ORDER BY month を指定した SUM(...) OVER を使うと先頭月から当該月までの累積和を計算できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls"],
+    ["SUM(sales) GROUP BY store_id, month", "COUNT(sales) OVER (PARTITION BY store_id)", "SUM(sales) OVER (ORDER BY sales DESC)"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "前月売上との同一行比較",
+    "日用品メーカーの月次集計表で、同じテーブルの自己結合を書かずに、各月の行へ「前月の売上額」を並べて前月差を出したい。BigQuery SQL のどの関数を使うか？",
+    "LAG(revenue) OVER (ORDER BY month)",
+    "LAG 関数はウィンドウ内で現在の行より指定行数だけ前の行の値を取得します。LEAD は後の行、RANK は順位を返す関数です。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/navigation_functions#lag"],
+    ["LEAD(revenue) OVER (ORDER BY month)", "RANK() OVER (ORDER BY month)", "MAX(revenue) OVER (ORDER BY month)"]
+  ],
+  [
+    "d2",
+    "term",
+    "QUALIFY 句の役割",
+    "BigQuery SQL で、ROW_NUMBER() や RANK() といったウィンドウ関数の計算結果に対して、サブクエリや CTE で囲むことなく同じ SELECT 文内で直接フィルタできる句はどれか？",
+    "QUALIFY 句",
+    "QUALIFY 句はウィンドウ関数の評価結果を直接絞り込むための句です。WHERE はウィンドウ計算前、HAVING は GROUP BY 後の集計結果に対する絞り込みに使います。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#qualify_clause"],
+    ["HAVING 句", "WHERE 句", "GROUP BY 句"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "条件付き件数の単一スキャン集計",
+    "EC サイトの注文テーブルをカテゴリ別に集計し、1回のスキャンで「全注文件数」と「キャンセルされた件数（status = 'canceled'）」の両方を出したい。簡潔な BigQuery SQL の関数はどれか？",
+    "COUNTIF(status = 'canceled')",
+    "COUNTIF は指定した条件式が TRUE になる行数だけを数える集計関数で、同じ GROUP BY クエリ内で複数条件の件数を簡潔に集計できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions#countif"],
+    ["COUNT(status = 'canceled')", "COUNT(DISTINCT status)", "SUM(status)"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "数十億行のユニーク数の高速概算",
+    "アクセスログ数十億行から日別のユニークユーザー数をダッシュボード用に毎日算出する。厳密な一致よりメモリ消費と実行時間の削減を優先し、約1%前後の誤差を許容できる場合、どの関数を使うか？",
+    "APPROX_COUNT_DISTINCT(user_id)",
+    "APPROX_COUNT_DISTINCT は HyperLogLog++ アルゴリズムで一意件数の近似値を計算し、大規模データに対する厳密な COUNT(DISTINCT ...) より高速かつ省メモリで動作します。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/approximate_aggregate_functions#approx_count_distinct"],
+    ["COUNT(user_id)", "COUNT(DISTINCT user_id)", "ROW_NUMBER() OVER (PARTITION BY user_id)"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "暦月単位への日付丸め集計",
+    "日次の注文日 order_date（DATE 型）から、2026年5月の全注文を '2026-05-01' のように月初日付へそろえて月次売上を集計したい。BigQuery SQL で使う関数はどれか？",
+    "DATE_TRUNC(order_date, MONTH)",
+    "DATE_TRUNC(date, MONTH) は日付をその月の1日に切り捨てるため、DATE 型を保ったまま月単位で GROUP BY できます。EXTRACT(MONTH ...) は年を区別しません。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/date_functions#date_trunc"],
+    ["EXTRACT(MONTH FROM order_date)", "DATE_DIFF(order_date, CURRENT_DATE(), MONTH)", "DATE_ADD(order_date, INTERVAL 1 MONTH)"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "カテゴリ値の列展開（ピボット）",
+    "BigQuery の四半期別・チャネル別売上表（縦持ちの行データ）を、各チャネル（'Web', 'App', 'Store'）が横方向の列になる集計表へ SQL で変換したい。どの演算子を使うか？",
+    "PIVOT 演算子",
+    "PIVOT 演算子は指定した列の固有値を新しい出力列へ変換し、対応する集計値を配置します。UNPIVOT は逆に列を行へ展開する演算子です。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax#pivot_operator"],
+    ["UNPIVOT 演算子", "UNNEST 演算子", "CROSS JOIN 演算子"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "JSON 列からの文字列抽出",
+    "BigQuery テーブルの JSON 型列 payload から、'$.customer.plan' に格納された会員プラン名を前後の引用符なしの STRING 値として取り出してグループ化したい。どの関数を使うか？",
+    "JSON_VALUE(payload, '$.customer.plan')",
+    "JSON_VALUE は JSON 内のスカラー値を引用符なしの STRING として返します。JSON_QUERY は JSON オブジェクトや配列の部分文字列を JSON 形式のまま返します。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions#json_value"],
+    ["JSON_QUERY(payload, '$.customer.plan')", "TO_JSON_STRING(payload)", "PARSE_JSON(payload)"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "自然言語と視覚 DAG による探索分析",
+    "BigQuery Studio 内で、自然言語の質問から Gemini に SQL を生成させたり、テーブル検索・結合・集計・グラフ描画までを有向非巡回グラフ（DAG）の画面上でつなげて探索分析したい。どの機能を使うか？",
+    "BigQuery データ キャンバス",
+    "BigQuery データ キャンバスは自然言語プロンプトによる SQL 生成や視覚的な DAG ワークフロー上でデータの検索・クエリ・可視化を一貫して行える機能です。",
+    ["https://docs.cloud.google.com/bigquery/docs/data-canvas"],
+    ["Cloud Data Fusion の Wrangler", "Pub/Sub のサブスクリプション画面", "Storage Transfer Service"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "頻出集計クエリの事前計算と透過的利用",
+    "数十億行の明細表に対する日次・部門別の集計クエリがダッシュボードから毎分呼ばれる。閲覧側の SQL を書き換えずにクエリ結果を自動増分維持・キャッシュし、コストと遅延を下げたい。何を作るか？",
+    "BigQuery のマテリアライズド ビュー",
+    "マテリアライズド ビューは集計結果を事前計算して保持し、元テーブルの更新に応じて自動増分リフレッシュされ、スマートチューニングにより既存クエリの応答を高速化します。",
+    ["https://docs.cloud.google.com/bigquery/docs/materialized-views-intro"],
+    ["通常の論理ビュー（CREATE VIEW）", "BigQuery テーブル スナップショット", "外部テーブル（CREATE EXTERNAL TABLE）"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "オンデマンド料金でのスキャン量削減",
+    "50列ある BigQuery テーブルから 3列だけを表示するクエリで、SELECT * ... LIMIT 100 を実行しても処理バイト数がほとんど減らなかった。スキャン量を削減する最も基本的な対策は何か？",
+    "SELECT * を避け、分析に必要な 3列だけを SELECT 句に明示する",
+    "BigQuery は列指向ストレージのため、読み取った列の容量に応じて課金されます。LIMIT 句は出力行数を絞るだけで全列のスキャン自体は減りません。",
+    ["https://docs.cloud.google.com/bigquery/docs/best-practices-costs"],
+    ["LIMIT 100 を LIMIT 10 にさらに小さくする", "ORDER BY を追加して出力順を固定する", "クエリの結果を別名でソートし直す"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "スプレッドシート上での大規模データ分析",
+    "財務部門の担当者が SQL を書かずに、BigQuery にある 1,000万行の売上テーブルを Google スプレッドシートのピボットテーブルや数式で直接集計・グラフ化したい。CSV エクスポートなしで実現する機能はどれか？",
+    "コネクテッド シート（Connected Sheets）",
+    "コネクテッド シートを使うと、スプレッドシートの制限行数を超える大規模な BigQuery テーブルへ直接接続し、ピボットや関数で対話的に分析できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/connected-sheets"],
+    ["bq extract による毎朝の CSV エクスポート", "LookML の derived_table", "Cloud Storage の署名付き URL"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "BI ダッシュボードのサブ秒応答化",
+    "Looker Studio や Looker から BigQuery を参照する社内ダッシュボードで、利用者がフィルタを切り替えるたびの待ち時間をサブ秒レベルへ短縮したい。BigQuery 側のインメモリ高速化機能はどれか？",
+    "BigQuery BI Engine",
+    "BigQuery BI Engine は SQL インターフェースと連携する高速インメモリ分析サービスで、BigQuery 上のテーブルに対する BI ツールのクエリ応答を大幅に高速化します。",
+    ["https://docs.cloud.google.com/bigquery/docs/bi-engine-intro"],
+    ["BigQuery Data Transfer Service", "Storage Transfer Service", "Datastream"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Python での大規模データ処理のプッシュダウン",
+    "データサイエンティストが Colab Enterprise で数億行の BigQuery テーブルを pandas とよく似た Python コードで集計したいが、VM のメモリへ全件ダウンロードすると容量不足になる。どのライブラリを使うか？",
+    "BigQuery DataFrames（bigframes）",
+    "BigQuery DataFrames（bigframes）は pandas 互換 API の操作を BigQuery の分散 SQL 実行へ変換してプッシュダウンするため、大容量データを VM に読み込まずに処理できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/bigquery-dataframes"],
+    ["pandas.read_csv() での全件ローカル読込", "Cloud Storage への手動エクスポート", "Looker Studio のファイルアップロード"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "ノートブック セルでの SQL 直接実行",
+    "Colab Enterprise のノートブック上で、SQL クエリの記述と実行結果をそのまま Python の変数（DataFrame）に格納する作業を 1 つのコードセルで簡潔に行いたい。どのセルマジックを使うか？",
+    "%%bigquery",
+    "ノートブックのセル先頭に %%bigquery 変数名 と記述すると、そのセル内の SQL を BigQuery で実行し、結果を pandas DataFrame として変数へ受け取れます。",
+    ["https://docs.cloud.google.com/bigquery/docs/notebooks-intro"],
+    ["%%bash", "%%timeit", "%%html"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Looker Studio で複数ソースを結合",
+    "Looker Studio の 1 つのグラフ上で、BigQuery の「店舗別売上」と Google スプレッドシートの「店舗別目標予算」を店舗 ID で結合し、実績と目標を並べて表示したい。どの機能を使うか？",
+    "データの統合（ブレンド）",
+    "Looker Studio のデータ統合（ブレンド）を使うと、最大 5 つの異なるデータソースを共通キーで結合し、1 つのグラフや表にまとめて表示できます。",
+    ["https://docs.cloud.google.com/looker/docs/studio/blend"],
+    ["BigQuery Data Transfer Service", "Datastream の CDC", "Pub/Sub の BigQuery サブスクリプション"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "レポート側でのカスタム指標追加",
+    "Looker Studio のレポート作成者が、元の BigQuery テーブルに列を追加する権限を持たないまま、既存の「売上」と「原価」を使って「粗利率」の指標をレポート上で定義したい。どの機能を使うか？",
+    "Looker Studio の計算フィールド",
+    "計算フィールドを使うと、データソース側を変更せずに既存フィールドを用いた数式や関数を定義し、新しい指標やディメンションとしてグラフに利用できます。",
+    ["https://docs.cloud.google.com/looker/docs/studio/connect-to-google-bigquery"],
+    ["BigQuery のマテリアライズド ビュー", "LookML の datagroup", "Dataform のアサーション"]
+  ],
+  [
+    "d2",
+    "term",
+    "LookML の集計項目定義",
+    "Looker の LookML ビューにおいて、合計売上（sum）や一意ユーザー数（count_distinct）などの集計指標を定義し、Explore で再計算可能な KPI として公開するパラメータはどれか？",
+    "measure",
+    "LookML では集計前の属性や分類軸を dimension として定義し、件数や合計・平均などの集計計算を行う指標を measure として定義します。",
+    ["https://docs.cloud.google.com/looker/docs/reference/param-field-measure"],
+    ["dimension", "sql_on", "datagroup"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "LookML での事前集計テーブル保持",
+    "Looker の Explore で複数テーブルを結合する重い集計が毎回走り遅延が大きい。LookML 内で中間集計クエリを定義し、データ更新トリガーに応じてデータベース上へ実体化（永続化）して高速化するには何を使うか？",
+    "永続派生テーブル（PDT）",
+    "永続派生テーブル（Persistent Derived Table）は LookML の derived_table に永続化トリガーを設定し、集計済みテーブルをデータベース内に書き出して再利用する仕組みです。",
+    ["https://docs.cloud.google.com/looker/docs/derived-tables"],
+    ["一時的な共通テーブル式（ephemeral）", "dimension_group", "Cloud Storage のライフサイクル ルール"]
+  ],
+  [
+    "d2",
+    "term",
+    "Looker のキャッシュと再構築制御",
+    "Looker の LookML モデルにおいて、Explore のクエリキャッシュ保持期間や永続派生テーブル（PDT）の再構築タイミングを、SQL トリガーや最大保持時間に基づいて一元管理するパラメータはどれか？",
+    "datagroup",
+    "datagroup は sql_trigger や max_cache_age などを定義し、Explore のキャッシュ失効と PDT の再構築をデータ更新に合わせて同期制御できます。",
+    ["https://docs.cloud.google.com/looker/docs/reference/param-explore-datagroup"],
+    ["dimension", "sql_on", "view"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "しきい値超過時の自動通知",
+    "Looker の日次ダッシュボードで、毎朝決まった時刻に送るのではなく「返品率が 5% を超えたときだけ」責任者へ自動メール通知を送りたい。どの機能を設定するか？",
+    "Looker のアラート（Alerts）",
+    "アラートはタイルの数値が指定した条件（しきい値超過や変化）を満たしたときに通知を送る機能で、無条件の定時配信であるスケジュール配信とは用途が異なります。",
+    ["https://docs.cloud.google.com/looker/docs/creating-alerts"],
+    ["ダッシュボードのスケジュール配信", "Looker Studio の PDF エクスポート", "LookML の derived_table"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "2変数の相関関係を表すグラフ選択",
+    "500店舗について「月間広告費（連続値）」と「月間売上高（連続値）」の間にどのような相関関係や外れ値があるかを視覚的に確認したい。最も適したグラフ形式はどれか？",
+    "散布図",
+    "散布図は 2 つの連続的な数値変数を縦軸・横軸にプロットするため、相関傾向、クラスター、外れ値の有無を直感的に把握するのに適しています。",
+    ["https://docs.cloud.google.com/looker/docs/studio/connect-to-google-bigquery"],
+    ["円グラフ", "100% 積み上げ棒グラフ", "単一指標のスコアカード"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "二値分類モデルの SQL 学習",
+    "サブスクリプションサービスの BigQuery 履歴データから、顧客が翌月解約するか（TRUE / FALSE）の確率を予測するモデルを BigQuery ML で学習したい。どの MODEL_TYPE を指定するか？",
+    "MODEL_TYPE='LOGISTIC_REG'",
+    "LOGISTIC_REG は二値または多クラスの分類モデルを学習し、各クラスへの所属確率を出力します。LINEAR_REG は連続数値の回帰予測、KMEANS は教師なしクラスタリングに使います。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-logistic"],
+    ["MODEL_TYPE='LINEAR_REG'", "MODEL_TYPE='KMEANS'", "MODEL_TYPE='ARIMA_PLUS'"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "学習と推論での特徴量変換の統一",
+    "BigQuery ML で顧客データの対数変換やバケット分割を行う際、学習時と ML.PREDICT の推論時で変換式が食い違うミス（スキュー）を防ぎ、モデル定義内に前処理を組み込みたい。CREATE MODEL のどの句を使うか？",
+    "TRANSFORM 句",
+    "CREATE MODEL 文の TRANSFORM 句に前処理関数を定義すると、その変換ロジックがモデルに保存され、ML.EVALUATE や ML.PREDICT 実行時にも自動適用されます。",
+    ["https://docs.cloud.google.com/bigquery/docs/bigqueryml-transform"],
+    ["HAVING 句", "QUALIFY 句", "PARTITION BY 句"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "誤検知を最小化したい分類指標",
+    "不正アカウント自動停止モデルの評価で、健全なユーザーを誤って「不正（陽性）」と判定して停止するミス（偽陽性）を極力減らしたい。陽性と予測した中の正答率を確認するにはどの指標を重視するか？",
+    "Precision（適合率）",
+    "Precision は TP / (TP + FP) で計算され、モデルが陽性と予測した件数のうち実際に陽性だった割合を示します。偽陽性のコストが高い場面では Precision を重視します。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-evaluate"],
+    ["Recall（再現率）", "RMSE（二乗平均平方根誤差）", "決定係数（R²）"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "不均衡データの少数クラス重み補正",
+    "不良品が全体の 1% しか含まれない検査データで BigQuery ML の分類モデルを学習すると、すべて良品と予測しても精度が高く見えてしまう。学習時に少数クラスへの重みを自動補正するオプションはどれか？",
+    "AUTO_CLASS_WEIGHTS = TRUE",
+    "AUTO_CLASS_WEIGHTS = TRUE を指定すると、各クラスの出現頻度に反比例した重みが学習時の損失計算に自動で与えられ、クラス不均衡による少数クラス軽視を抑えられます。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-create-logistic"],
+    ["EARLY_STOP = FALSE", "DATA_SPLIT_METHOD = 'NO_SPLIT'", "MAX_ITERATIONS = 1"]
+  ],
+  [
+    "d2",
+    "scenario",
+    "個別予測の根拠となる特徴量寄与度",
+    "BigQuery ML の解約予測モデルで、ある特定の顧客に対して「なぜ解約リスクが高いと予測されたのか」を示す特徴量ごとの寄与度スコアを、予測値と一緒に出力したい。どの関数を使うか？",
+    "ML.EXPLAIN_PREDICT",
+    "ML.EXPLAIN_PREDICT は各入力行の予測結果に加えて、どの特徴量が予測をどの方向に押し上げたかという寄与度（Explainable AI）を返します。",
+    ["https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-explain-predict"],
+    ["ML.PREDICT", "ML.EVALUATE", "ML.FORECAST"]
+  ],
+
+  [
+    "d3",
+    "scenario",
+    "重なり合う移動平均ウィンドウ",
+    "Dataflow のストリーミングパイプラインで、IoT 機器の温度データから「直近 10 分間の移動平均」を 1 分ごとに連続更新して出力したい。どのウィンドウ設定を選ぶか？",
+    "幅 10 分・スライド間隔 1 分のスライディング ウィンドウ",
+    "スライディング ウィンドウは一定幅の区間を短い間隔でずらしながら作成するため、同じイベントが複数の重なるウィンドウに含まれ、移動平均の算出に適します。",
+    ["https://docs.cloud.google.com/dataflow/docs/concepts/streaming-pipelines"],
+    ["幅 10 分の固定ウィンドウ", "ギャップ 1 分のセッション ウィンドウ", "グローバル ウィンドウ"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "無通信間隔で区切るユーザー行動集計",
+    "Web サイトの閲覧イベントを Dataflow で処理し、同じユーザーから 15 分以上操作が途切れたら 1 回の訪問（セッション）を区切って滞在時間や閲覧ページ数を集計したい。どのウィンドウを使うか？",
+    "ギャップ期間 15 分のセッション ウィンドウ",
+    "セッション ウィンドウはキーごとにイベント間隔を監視し、指定した無通信ギャップを超えた時点で区間を分割するため、利用者ごとの活動単位の集計に向いています。",
+    ["https://docs.cloud.google.com/dataflow/docs/concepts/streaming-pipelines"],
+    ["幅 15 分の固定ウィンドウ", "幅 15 分・間隔 5 分のスライディング ウィンドウ", "グローバル ウィンドウ"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "ウォーターマーク後の遅延データ救済",
+    "モバイル端末のオフライン復帰により、イベント発生時刻が Dataflow のウィンドウのウォーターマーク通過後数分遅れて届くことがある。遅延データを即座に捨てず既存ウィンドウ結果を更新するには何を設定するか？",
+    "allowedLateness（許容遅延時間）を設定する",
+    "allowedLateness を設定すると、ウォーターマークを過ぎて到着した遅延データも指定期限内であれば破棄されず、対象ウィンドウの集計結果が再計算・出力されます。",
+    ["https://docs.cloud.google.com/dataflow/docs/concepts/streaming-with-cloud-dataflow"],
+    ["固定ウィンドウの幅を 1 秒に短くする", "Pub/Sub のデッドレター トピックを外す", "Dataflow ワーカーのディスク容量だけを増やす"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Docker 梱包型の再利用可能パイプライン",
+    "開発した Apache Beam パイプラインと依存ライブラリをコンテナイメージにまとめ、開発環境なしの運用者や Cloud Composer が実行時パラメータを変えて Dataflow ジョブを起動できるようにしたい。どの方式を選ぶか？",
+    "Dataflow Flex テンプレート",
+    "Dataflow Flex テンプレートはパイプラインと実行環境を Docker イメージとしてパッケージ化し、実行時にパラメータを渡して柔軟にグラフを構築・起動できます。",
+    ["https://docs.cloud.google.com/dataflow/docs/guides/templates/using-flex-templates"],
+    ["Dataflow のローカル DirectRunner 実行", "BigQuery のスケジュール済みクエリ", "Cloud Scheduler からの SSH 接続"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Pub/Sub から Cloud Storage への直接保存",
+    "Pub/Sub トピックに流れる監査ログを、変換処理なしでそのまま 5 分ごとなどのバッチ単位で Cloud Storage バケットへ Avro またはテキスト形式で保管したい。Dataflow ジョブを組まずに実現する方法はどれか？",
+    "Pub/Sub の Cloud Storage サブスクリプションを設定する",
+    "Cloud Storage サブスクリプションを使うと、Pub/Sub がメッセージを一定条件でまとめて Cloud Storage バケットへ直接書き込むため、Dataflow のパイプライン運用が不要です。",
+    ["https://docs.cloud.google.com/pubsub/docs/cloud-storage-subscriptions"],
+    ["Pub/Sub の BigQuery サブスクリプションを設定する", "Managed Service for Apache Spark で常設クラスタを立てる", "Cloud SQL のリードレプリカを作成する"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "属性フィルタによる配信メッセージ選別",
+    "全地域の店舗イベントが 1 つの Pub/Sub トピックに集まる。日本向け集計パイプラインのサブスクリプションでは、メッセージ属性 region が 'jp' のものだけを受け取り、不要な配信と処理コストを省きたい。どう設定するか？",
+    "サブスクリプションにメッセージ フィルタ（attributes.region = \"jp\"）を設定する",
+    "Pub/Sub のサブスクリプション フィルタリングを設定すると、条件に一致しないメッセージは Pub/Sub 側で自動的に確認応答され、サブスクライバーへ配信されません。",
+    ["https://docs.cloud.google.com/pubsub/docs/filtering"],
+    ["全メッセージを受信し BigQuery ロード後に DELETE で消す", "トピックのメッセージ保持期間を最短にする", "デッドレター トピックの最大試行回数を 1 にする"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Push と Pull サブスクリプションの使い分け",
+    "認証付き HTTPS エンドポイントとして公開した Cloud Run サービスへ、Pub/Sub トピックにメッセージが届くたびに自動で HTTP POST 送信して軽量なパイプライン処理を駆動したい。どの配信方式を選ぶか？",
+    "Push サブスクリプション",
+    "Push サブスクリプションでは Pub/Sub 側が登録済みの HTTPS エンドポイントへメッセージを能動的に配信するため、常駐の受信ループを持たない Cloud Run などと相性が良いです。",
+    ["https://docs.cloud.google.com/pubsub/docs/push"],
+    ["Pull サブスクリプション", "Cloud Storage サブスクリプション", "BigQuery サブスクリプション"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "パートナーファイル到着を待つ DAG 制御",
+    "Cloud Composer の日次 Airflow DAG で、外部パートナーが Cloud Storage バケットへ当日分の売上ファイルを配置し終えてから、後続の BigQuery ロードタスクを開始させたい。待機に使う Airflow の仕組みはどれか？",
+    "GCSObjectExistenceSensor などの Airflow センサー",
+    "Airflow のセンサー（Sensor）は指定した条件（対象オブジェクトの出現など）が満たされるまで待機してから後続タスクへ進むため、時刻不定の到着待ちに適しています。",
+    ["https://docs.cloud.google.com/composer/docs/workflow-management/writing-dags"],
+    ["PythonOperator 内で time.sleep(3600) を固定実行する", "BigQuery のドライランを実行する", "Dataform のアサーションを無効化する"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Airflow XCom に大容量データを渡さない理由",
+    "Cloud Composer の DAG で、前段タスクが抽出した数ギガバイトのテーブル行データそのものを Airflow の XCom に格納して次タスクへ渡す設計が避けられる理由は何か？",
+    "XCom はメタデータなど小さな値向けであり、大容量データは外部ストレージや DB に置くべきだから",
+    "Airflow の XCom はメタデータ DB に保存されるため、タスク間ではファイルパスや件数など小さな制御情報だけを渡し、実データは Cloud Storage や BigQuery に置くのが原則です。",
+    ["https://docs.cloud.google.com/composer/docs/workflow-management/writing-dags"],
+    ["XCom は 1 日 1 回しか値を書き込めないため", "XCom は文字列以外の数値型を扱えないため", "Cloud Composer では XCom が完全に禁止されているため"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Composer での大規模処理の外部委譲",
+    "Cloud Composer の日次 DAG で 1 TB の生ログを集計したい。Airflow ワーカーの Python メモリ上で全件処理してメモリ不足を起こさないようにするには、どの構成にするか？",
+    "BigQueryInsertJobOperator や Dataflow オペレータを使い、実際の計算を外部サービスに委譲する",
+    "Cloud Composer はオーケストレーターとしてジョブの起動と依存管理を担当し、大容量データの変換処理自体は BigQuery、Dataflow、Managed Spark へ委譲するのが定石です。",
+    ["https://docs.cloud.google.com/composer/docs/composer-3/composer-overview"],
+    ["Airflow の PythonOperator 内で pandas に 1 TB を読み込む", "XCom に 1 TB の配列を分割保存して受け渡す", "Cloud Scheduler に全ログ集計処理を移す"]
+  ],
+  [
+    "d3",
+    "term",
+    "Dataform の増分テーブル",
+    "Dataform の SQLX 定義で、数十億行のログテーブルを毎回ゼロから再構築するのではなく、前回実行以降に増えた新着データだけを処理・追記してコストを抑えるテーブルタイプはどれか？",
+    "増分テーブル（type: \"incremental\"）",
+    "type: \"incremental\" を指定し ${when(incremental(), ...)} で差分条件を記述すると、初回以降は増分データのみを読み込んで更新でき、スキャン量を大幅に削減できます。",
+    ["https://docs.cloud.google.com/dataform/docs/overview"],
+    ["通常テーブル（type: \"table\"）", "ビュー（type: \"view\"）", "ソース宣言（type: \"declaration\"）"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Dataform 外部にある入力表の宣言",
+    "Dataform リポジトリの外側（Datastream など）で作られた生データ用の BigQuery テーブルを、Dataform 内の下流モデルから ref() 関数で安全に参照できるようにしたい。SQLX で何を設定するか？",
+    "type: \"declaration\"（または declare()）でデータソースを宣言する",
+    "Dataform 管理外の既存 BigQuery テーブルは type: \"declaration\" として宣言登録することで、下流モデルから ref() で参照しリネージや依存関係を明示できます。",
+    ["https://docs.cloud.google.com/dataform/docs/create-tables"],
+    ["type: \"assertion\" で空のテストを作る", "self() 関数で自分自身を参照する", "Cloud Composer の XCom にテーブル名を保存する"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Dataform 単独での定期コンパイルと実行",
+    "Cloud Composer を別途立てず、Dataform だけで本番ブランチの SQLX コードを毎日コンパイルし、'daily' タグ付きのモデル群を午前 6 時に自動実行したい。どの機能を設定するか？",
+    "Dataform のリリース構成とワークフロー構成",
+    "リリース構成で Git ブランチのコンパイル頻度を定義し、それに紐づけたワークフロー構成でスケジュール（Cron）や実行対象タグを指定して自動実行できます。",
+    ["https://docs.cloud.google.com/dataform/docs/overview"],
+    ["BigQuery のマテリアライズド ビュー", "Cloud Data Fusion の Preview", "Pub/Sub のデッドレター ポリシー"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Cloud Data Fusion での実行日時パラメータ化",
+    "Cloud Data Fusion の日次バッチ パイプラインで、毎日書き換えることなく「ジョブの論理開始日」に応じた入力フォルダパス（例：logs/YYYY-MM-DD/）を動的に指定したい。どの仕組みを使うか？",
+    "マクロ（${logicalStartTime(...)}）を使う",
+    "Cloud Data Fusion のマクロ機能を使うと、プラグイン設定内の ${logicalStartTime(...)} などのプレースホルダが実行時の日時やランタイム引数へ動的に置換されます。",
+    ["https://docs.cloud.google.com/data-fusion/docs/concepts/macros"],
+    ["Wrangler で昨日の日付を固定文字列に書き換える", "Preview 画面から毎日手動で起動する", "Cloud Storage の保持ポリシーでパスを書き換える"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Dataflow での破損メッセージ分離",
+    "Pub/Sub から JSON を読む Dataflow ストリーミングジョブで、書式不正の 1 件が例外を起こしてパイプライン全体の処理が詰まるのを防ぎ、不正レコードだけを別経路で Cloud Storage に保存して後で調査したい。どのパターンを使うか？",
+    "サイド出力（TupleTag）で正常経路とエラー出力経路（デッドレター）を分岐する",
+    "Apache Beam のサイド出力を使うと、例外が起きた不正要素だけを別の PCollection に振り分けて Cloud Storage や BigQuery のエラー用テーブルへ逃がし、正常処理を止めずに済みます。",
+    ["https://docs.cloud.google.com/dataflow/docs/concepts/streaming-with-cloud-dataflow"],
+    ["不正レコードが出たらジョブ全体を即停止させる", "固定ウィンドウの幅を 24 時間に広げる", "Dataflow の自動スケーリングを無効化する"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "エラーログ件数の推移監視と通知",
+    "パイプラインのタイムアウトを示す特定エラーログの発生件数を時系列でグラフ化し、10分間の発生数が 5 件を超えたら Cloud Monitoring から運用者へ自動通知したい。まず何を作成するか？",
+    "ログベースの指標（Log-based Metric）を作成し、それに対するアラート ポリシーを設定する",
+    "Cloud Logging でログのフィルタ条件に一致する件数をログベースの指標として定義すると、Cloud Monitoring で推移を可視化し、しきい値に基づくアラートを設定できます。",
+    ["https://docs.cloud.google.com/logging/docs/logs-based-metrics"],
+    ["Logs Explorer で毎日手動検索する", "Cloud Storage のオブジェクト ライフサイクルを設定する", "BigQuery の承認済みビューを作る"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "パイプラインのジョブ履歴とコスト調査",
+    "先月実行されたすべての BigQuery バッチパイプラインについて、ジョブごとの実行時間、スロット使用量、課金バイト数、失敗時のエラーメッセージを SQL で一覧集計したい。どのビューを参照するか？",
+    "INFORMATION_SCHEMA.JOBS ビュー",
+    "BigQuery の INFORMATION_SCHEMA.JOBS ビューには過去のジョブ実行履歴・状態・処理バイト数・スロット時間・エラー詳細が記録されており、SQL で分析できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/information-schema-jobs"],
+    ["Cloud Storage のバケット一覧", "Dataform の declaration 一覧", "Pub/Sub のトピック スキーマ"]
+  ],
+  [
+    "d3",
+    "scenario",
+    "BigQuery 完了ログを起点にした手順実行",
+    "BigQuery の特定ロードジョブが完了した監査イベントを受け取ったら、ポーリングなしで自動的に複数ステップの HTTP 通知・後続処理を実行する Workflows を起動したい。どの連携を使うか？",
+    "Cloud Audit Logs をイベントソースにした Eventarc トリガー",
+    "Eventarc は Cloud Audit Logs に記録される BigQuery ジョブ完了などの API 操作イベントを検知し、Workflows の実行を直接トリガーできます。",
+    ["https://docs.cloud.google.com/eventarc/standard/docs/workflows/route-storage-workflows"],
+    ["Cloud Scheduler で 1 分ごとにジョブ完了をポーリングする", "BigQuery ML の ML.PREDICT を実行する", "Looker のスケジュール配信を設定する"]
+  ],
+
+  [
+    "d4",
+    "scenario",
+    "元テーブルを非公開にした結果共有",
+    "機密の顧客明細が入ったデータセット A の参照権限を営業企画チームに与えずに、部署別に集計したデータセット B の特定ビューだけを営業企画チームにクエリさせたい。何を設定するか？",
+    "集計ビューをデータセット A の承認済みビュー（Authorized View）として登録する",
+    "承認済みビューを使うと、元データセットへの BigQuery Data Viewer 権限を持たない利用者にも、許可されたビュー経由でのみ集計結果を安全に参照させられます。",
+    ["https://docs.cloud.google.com/bigquery/docs/authorized-views"],
+    ["営業企画チームにデータセット A の BigQuery Data Viewer を付与する", "データセット A に BigQuery Job User を付与する", "集計ビューに署名付き URL を発行する"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "複数ビュー群への一括データアクセス承認",
+    "分析用データセット B に何十個もの公開ビューを頻繁に追加しており、元データセット A へビューを 1 つずつ承認済みビューとして登録し直す運用負担をなくしたい。どの方法を使うか？",
+    "データセット B をデータセット A の承認済みデータセット（Authorized Dataset）に設定する",
+    "承認済みデータセットを設定すると、データセット B 内に含まれるビューや今後追加されるビューに対して、元データセット A へのアクセスをまとめて許可できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/authorized-datasets"],
+    ["データセット A に全社グループの BigQuery Admin を付与する", "全テーブルを毎月別プロジェクトへコピーする", "Cloud Storage の Uniform bucket-level access を有効にする"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "権限に応じた列値の動的マスキング",
+    "BigQuery の顧客テーブルを一般アナリストにもクエリさせたいが、メールアドレス列だけは一般アナリストには SHA-256 ハッシュ化した値を返し、カスタマーサポート担当には平文のまま返したい。どう設定するか？",
+    "ポリシータグにデータ マスキング ルールを定義したデータ ポリシーを設定し、権限を分ける",
+    "動的データ マスキングでは、Fine-Grained Reader を持つユーザーには元の値を返し、Masked Reader を持つユーザーにはハッシュ化やマスク済みの値を動的に返せます。",
+    ["https://docs.cloud.google.com/bigquery/docs/data-masking"],
+    ["一般アナリストに BigQuery Admin を付与する", "メールアドレス列を別テーブルに分けず行レベル ポリシーだけ設定する", "テーブルに 30 日の有効期限を設定する"]
+  ],
+  [
+    "d4",
+    "term",
+    "IAM リソース階層の権限継承",
+    "Google Cloud の組織またはフォルダのレベルでユーザーに BigQuery Data Viewer ロールを付与したとき、配下にあるプロジェクト内のデータセットへの権限はどう扱われるか？",
+    "親階層で付与した許可は下位のすべてのプロジェクト・データセットへ継承される",
+    "IAM ポリシーは「組織 → フォルダ → プロジェクト → リソース」の階層に沿って下位へ継承されるため、最小権限を保つには必要な下位リソース範囲で付与します。",
+    ["https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control"],
+    ["下位プロジェクトごとに同じロールを再付与しないと有効にならない", "プロジェクト側で同じロールを拒否設定にすれば親の許可を無効化できる", "フォルダレベルのロールは Cloud Storage にだけ継承される"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "期間とプレフィックスを絞るアクセス制御",
+    "外部パートナーのサービス アカウントに対し、同じバケット内の特定プレフィックス配下かつ来月末までの期間限定でのみ Cloud Storage オブジェクトの読み取りを許可したい。バケットを分けずに実現する方法はどれか？",
+    "IAM ポリシー バインディングに IAM Conditions（IAM の条件）を設定する",
+    "IAM Conditions を使うと、リソース名のプレフィックス条件や有効期限のタイムスタンプ条件をロール付与に組み合わせ、時間・対象を絞った権限管理ができます。",
+    ["https://docs.cloud.google.com/iam/docs/conditions-overview"],
+    ["組織全体に Storage Object Viewer を無期限で付与する", "オブジェクトごとに従来の ACL を個別編集する", "バケットの公開アクセス防止を解除する"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "秘密鍵ファイルを使わない安全な認証",
+    "外部システムや開発者スクリプトから BigQuery API を呼び出す際、漏洩リスクやローテーション負担が大きいサービス アカウントの JSON 秘密鍵ファイルを配布・保存しない運用にしたい。どの方法を選ぶか？",
+    "サービス アカウントの権限借用または Workload Identity 連携を使う",
+    "権限借用（Token Creator）や Workload Identity 連携を利用すると、静的な秘密鍵を発行せずに短命な認証トークンでサービス アカウントとして安全に操作できます。",
+    ["https://docs.cloud.google.com/iam/docs/service-account-impersonation"],
+    ["JSON 秘密鍵をダウンロードし Git リポジトリに暗号化せず保管する", "全社員にプロジェクト Owner ロールを付与する", "バケットを allUsers に公開する"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "組織境界外へのデータ持ち出し防止",
+    "たとえ社員の認証情報や権限が誤用された場合でも、機密プロジェクトの BigQuery テーブルや Cloud Storage バケットから外部の個人プロジェクト等へデータがコピー・持ち出しされるのを防ぎたい。どの仕組みを使うか？",
+    "VPC Service Controls でサービス境界を構成する",
+    "VPC Service Controls は BigQuery や Cloud Storage などのマネージド サービスを囲むサービス境界を作成し、境界をまたぐデータの持ち出し（データ流出）を遮断します。",
+    ["https://docs.cloud.google.com/vpc-service-controls/docs/overview"],
+    ["Uniform bucket-level access だけを有効にする", "BigQuery のドライランを必須にする", "Cloud Scheduler の認証を OIDC にする"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "データセット自体の削除を除く編集権限",
+    "データ連携パイプライン用のサービス アカウントに、特定の BigQuery データセット内でテーブルの作成・更新・削除を行わせたいが、データセット自体の削除や IAM 権限の変更は許可したくない。どのロールを付与するか？",
+    "対象データセットに BigQuery Data Editor（roles/bigquery.dataEditor）",
+    "BigQuery Data Editor はデータセット内のテーブルやビューの作成・更新・削除を許可しますが、Data Owner と異なりデータセットの削除や権限変更はできません。",
+    ["https://docs.cloud.google.com/bigquery/docs/access-control"],
+    ["BigQuery Data Viewer", "BigQuery Data Owner", "BigQuery Admin"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "オブジェクト操作に限定したバケット権限",
+    "バッチ処理用サービス アカウントに、指定した Cloud Storage バケット内のファイル作成・読み取り・上書き・削除は許可したいが、バケット自体の削除や IAM ポリシー変更は許可しない方針だ。どのロールが適切か？",
+    "対象バケットに Storage Object User",
+    "Storage Object User はバケット内のオブジェクトの作成・読取・更新・削除を許可しますが、バケットの管理や IAM ポリシー変更（Storage Object Admin 等の一部権限）は含みません。",
+    ["https://docs.cloud.google.com/storage/docs/access-control/iam-roles"],
+    ["Storage Object Creator", "Storage Object Viewer", "Storage Admin"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "テーブル参照履歴の監査ログ記録",
+    "セキュリティ監査で「誰がいつ機密テーブルに対して SELECT クエリを実行したか」を Cloud Audit Logs で追跡したい。管理操作ログと異なり既定では記録されないため、何を有効化する必要があるか？",
+    "BigQuery に対する Data Access（データ アクセス）監査ログを有効にする",
+    "Admin Activity 監査ログは既定で記録されますが、テーブル読取やデータ参照を記録する Data Access 監査ログは BigQuery 向けに明示的に有効化する必要があります。",
+    ["https://docs.cloud.google.com/logging/docs/audit"],
+    ["Admin Activity 監査ログの設定変更を待つのみにする", "Cloud Monitoring の CPU 使用率指標を有効にする", "BigQuery のパーティション有効期限を有効にする"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "カラム変更前の影響範囲と由来調査",
+    "BigQuery の売上マート テーブルの列名を変更する前に、この表がどの Cloud Storage や Dataflow から作られ、下流のどの表や Looker 元表へ流れているかを自動で可視化して調べたい。何を使うか？",
+    "データ リネージ（Knowledge Catalog / Dataplex）",
+    "データ リネージ機能を有効にすると、BigQuery や Dataflow・Composer 等をまたいだデータの生成元と利用先（上流・下流の依存関係）をグラフで確認できます。",
+    ["https://docs.cloud.google.com/knowledge-catalog/docs/data-lineage-overview"],
+    ["Cloud Storage のオブジェクト バージョニング", "BigQuery のタイムトラベル", "Sensitive Data Protection のマスキング"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "四半期アクセス向けの保管クラス",
+    "災害対策用のログ原本を Cloud Storage に保管し、四半期（90日）に 1 回程度の頻度で読み出す予定だ。Nearline より保管単価を抑えつつ、最小保存期間が Archive（365日）より短いクラスはどれか？",
+    "Coldline Storage",
+    "Coldline Storage は四半期に 1 回以下の低頻度アクセス向けで、最小保存期間は 90 日です。Nearline（30日）と Archive（365日）の中間に位置します。",
+    ["https://docs.cloud.google.com/storage/docs/storage-classes"],
+    ["Nearline Storage", "Archive Storage", "Standard Storage"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "経過日数によるストレージクラスの自動降格",
+    "日次出力されるファイルを Cloud Storage に保存し、アクセス実績に基づく Autoclass は使わず、単純なルールとして「作成 30 日後に Nearline、90 日後に Coldline へ変更する」設定にしたい。何を使うか？",
+    "オブジェクト ライフサイクル管理の SetStorageClass アクション",
+    "オブジェクト ライフサイクル管理で Age 条件（30日・90日）とアクション SetStorageClass を設定すると、経過日数に応じて自動的に下位ストレージクラスへ移行できます。",
+    ["https://docs.cloud.google.com/storage/docs/lifecycle"],
+    ["ライフサイクル管理の Delete アクション", "バケットのソフトデリート設定", "Turbo replication の有効化"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "上書き保護と旧世代数の上限管理",
+    "設定ファイルの誤上書きに備えて Cloud Storage で過去バージョンを復元可能にしたいが、無限に旧バージョンが増えて課金が膨らむのは避け、最新の非現行バージョン 3 世代だけを残したい。どの組み合わせが適切か？",
+    "オブジェクト バージョニングを有効にし、numNewerVersions=3 で削除するライフサイクルを設定する",
+    "オブジェクト バージョニングで上書き時の旧世代を保持しつつ、ライフサイクル条件の NumberOfNewerVersions（numNewerVersions）で 3 世代より古い非現行バージョンを自動削除できます。",
+    ["https://docs.cloud.google.com/storage/docs/object-versioning"],
+    ["ソフトデリートだけを有効にし、保持日数を 3 日にする", "保持ポリシーを設定して Bucket Lock でロックする", "Uniform bucket-level access を無効にする"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "監査・訴訟対象ファイルの個別削除保護",
+    "バケットの保持ポリシーやライフサイクル削除対象となっているファイルのうち、現在監査調査中の数件の契約書ファイルだけ、調査完了まで削除や上書きを一時停止したい。どの機能を使うか？",
+    "オブジェクト保持（Temporary hold または Event-based hold）を設定する",
+    "オブジェクト単位で保持（Hold）を設定すると、バケット全体の保持期間を変更せずに、そのオブジェクトの解除が行われるまで削除や置換を防げます。",
+    ["https://docs.cloud.google.com/storage/docs/object-holds"],
+    ["バケットの保持期間を 100 年に延長してロックする", "ソフトデリートの期間を 0 日に設定する", "Signed URL を新しく発行する"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "パーティション絞り込みの強制",
+    "数テラバイトある日付パーティション分割済みの BigQuery テーブルで、利用者が WHERE 句に日付条件を書き忘れて全件スキャンし高額課金が発生するのを防ぎたい。テーブル側の設定はどれか？",
+    "require_partition_filter = true を設定する",
+    "require_partition_filter を有効にすると、パーティション列を絞り込む WHERE 句を含まないクエリは実行前に拒否され、意図しない全テーブル スキャンを防げます。",
+    ["https://docs.cloud.google.com/bigquery/docs/managing-partitioned-tables"],
+    ["テーブルの有効期限を 1 日に設定する", "すべての列を STRING 型に変更する", "BigQuery Data Viewer を取り消す"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "高カーディナリティ列によるブロック刈込",
+    "日付パーティション済みの BigQuery アクセスログ表に対し、アナリストは毎回特定の customer_id や device_type で絞り込むが、パーティション数上限のため customer_id でのパーティション分割は適さない。スキャン量をさらに減らす設定はどれか？",
+    "customer_id と device_type を指定したクラスタリング（CLUSTER BY）を設定する",
+    "クラスタリングは最大 4 つの高カーディナリティ列の並び順でブロックを整理するため、パーティション内で該当列をフィルタした際のスキャンバイト数とコストを削減できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/clustered-tables"],
+    ["customer_id 列で新しい整数範囲パーティションを作る", "全列にポリシータグを割り当てる", "テーブルを CSV 外部テーブルへ変換する"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "7日を超える読み取り専用スナップショット",
+    "BigQuery の月末締め処理の直前のテーブル状態を、タイムトラベルの上限（7日間）を超えて 90 日間読み取り専用で保存したい。しかも全データを丸ごと複製するコストは抑えたい場合、何を作るか？",
+    "BigQuery テーブル スナップショット",
+    "テーブル スナップショットは特定時点の読み取り専用バックアップを長期保持でき、元テーブルと共通のデータ部分は二重課金されず差分バイト分だけ課金されます。",
+    ["https://docs.cloud.google.com/bigquery/docs/table-snapshots-intro"],
+    ["CREATE TABLE AS SELECT による全件フルコピー", "BigQuery テーブル クローン", "論理ビュー（CREATE VIEW）"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "検証用の軽量な書き込み可能コピー",
+    "本番の巨大 BigQuery テーブルを使って、検証環境で UPDATE や DELETE を伴うテストを安全に行いたい。作成時点での追加ストレージ料金を発生させず、変更した差分だけに課金される機能はどれか？",
+    "BigQuery テーブル クローン",
+    "テーブル クローンはベーステーブルから独立して書き込み可能な軽量コピーを作成します。変更が加わった差分データにのみ課金されるため開発・検証に適しています。",
+    ["https://docs.cloud.google.com/bigquery/docs/table-clones-intro"],
+    ["BigQuery テーブル スナップショット", "BigQuery 承認済みビュー", "Cloud Storage の署名付き URL"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "高圧縮データセットのストレージ課金最適化",
+    "データの重複が多く圧縮率が非常に高い一方、更新や削除（タイムトラベル・フェイルセーフ消費）が少ない BigQuery データセットで、月額ストレージ料金を下げたい。どの設定変更を検討するか？",
+    "データセットのストレージ課金モデルを論理バイトから物理バイト（Physical）に変更する",
+    "物理バイト課金モデルは圧縮後の実ディスク使用量（＋タイムトラベル/フェイルセーフ分）に基づくため、圧縮率が高いテーブルでは論理バイト課金より大幅に安くなる場合があります。",
+    ["https://docs.cloud.google.com/bigquery/docs/datasets-billing-models"],
+    ["オンデマンド クエリをすべて SELECT * にする", "タイムトラベル保持時間を最大に増やす", "テーブルを毎日 Cloud Storage へ書き出す"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "ステージング表のタイムトラベル短縮",
+    "毎日全行洗い替え（Truncate & Load）する中間ステージング用 BigQuery データセットで、物理バイト課金下でのタイムトラベル用ストレージ負担を減らすため、復元可能期間を既定の 7 日から最小の 2 日へ縮めたい。何を設定するか？",
+    "データセットの max_time_travel_hours を 48 に設定する",
+    "BigQuery のタイムトラベル期間はデータセットまたはテーブル単位で 48 時間（2日）から 168 時間（7日）の範囲で調整でき、不要な履歴保持容量を抑えられます。",
+    ["https://docs.cloud.google.com/bigquery/docs/time-travel"],
+    ["partition_expiration_days を 2 に設定する", "require_partition_filter を有効にする", "ストレージ クラスを Archive に変える"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "BigQuery データセットの災害対策複製",
+    "東京リージョン（asia-northeast1）で運用中の重要 BigQuery データセットについて、リージョン障害時にも大阪リージョン（asia-northeast2）からデータを読み出して事業継続できるよう非同期複製したい。どの機能を使うか？",
+    "BigQuery のクロスリージョン データセット レプリケーション",
+    "クロスリージョン データセット レプリケーションを使うと、別リージョンへデータセットの読み取り専用レプリカを継続的に維持し、障害時にセカンダリを昇格できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/replication-intro"],
+    ["BigQuery Data Transfer Service の Cloud Storage コネクタ", "同一リージョン内でのテーブル クローン", "BigQuery 承認済みビュー"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "別リージョン障害に備える DB バックアップ配置",
+    "Cloud SQL for PostgreSQL のプライマリが置かれたリージョン全体が停止した場合でも、バックアップデータ自体を別リージョンから取り出して新規インスタンスへ復元できるようにしておきたい。何を設定するか？",
+    "自動バックアップを有効にし、バックアップの保存場所（ロケーション）に別リージョンを指定する",
+    "Cloud SQL の自動バックアップ保存先をインスタンスと異なるリージョンまたはマルチリージョンに設定しておけば、主リージョン停止時にも別リージョンで復元可能です。",
+    ["https://docs.cloud.google.com/sql/docs/postgres/backup-recovery/backing-up"],
+    ["同一リージョン内の別ゾーンに HA 構成だけを置く", "バックアップ保存先を主リージョンと同じ単一リージョンにする", "Cloud SQL のメンテナンス時間帯を変更する"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "定常的な大規模クエリ負荷の容量予約",
+    "社内数百人のダッシュボードと夜間 ETL で BigQuery のクエリ実行量が極めて大きく安定している。処理バイト数ごとの従量課金ではなく、スロット容量と自動スケーリング上限を決めてコストを予測管理するには何を使うか？",
+    "BigQuery Reservations（スロット予約）",
+    "BigQuery Reservations（エディションに基づく容量ベース料金）では、必要なスロット容量と自動スケーリング範囲を予約・割り当てし、大規模クエリ負荷の費用とリソースを予測管理できます。",
+    ["https://docs.cloud.google.com/bigquery/docs/reservations-intro"],
+    ["オンデマンド料金のままドライランのみ行う", "データセットを論理バイト課金にする", "BigQuery Storage Write API を使う"]
+  ],
+  [
+    "d4",
+    "scenario",
+    "プロジェクト横断での機密データ自動検出",
+    "ガバナンス強化の第一歩として、どの BigQuery テーブルにクレジットカード番号やメールアドレスなどの個人識別情報（PII）が含まれているかをプロジェクト横断で自動走査し、機密度プロファイルを把握したい。どの機能を使うか？",
+    "Sensitive Data Protection のディスカバリ サービス（データ プロファイル検出）",
+    "Sensitive Data Protection のディスカバリ サービスは BigQuery や Cloud SQL 等を自動スキャンし、どのテーブル・列に機密情報（infoType）が存在するかを継続的に可視化します。",
+    ["https://docs.cloud.google.com/sensitive-data-protection/docs/discovery"],
+    ["BigQuery のドライラン", "Cloud Storage の署名付き URL", "Cloud Composer の Airflow センサー"]
+  ]
+]

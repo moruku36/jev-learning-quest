@@ -1,0 +1,1005 @@
+[
+  [
+    "aws-clf-d1-25",
+    "d1",
+    "term",
+    "容量の推測をやめる",
+    "AWSの6つの利点の1つ「容量の推測をやめる」とは、具体的に何を解消できる利点か？",
+    "需要に合わせてリソースを増減でき、事前の過剰調達や容量不足による機会損失を防げること。",
+    "オンプレミスでは将来のピークを見込んで設備投資する必要があるが、クラウドでは必要な分だけを即時に確保・解放できる。",
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html"
+  ],
+  [
+    "aws-clf-d1-26",
+    "d1",
+    "term",
+    "AWS リージョン",
+    "AWSのグローバルインフラストラクチャにおける「AWSリージョン」とは何か？",
+    "複数の独立したアベイラビリティーゾーン（AZ）で構成される、世界各地の独立した地理的エリア。",
+    "リージョン同士は互いに分離されており、データ所在地や遅延、利用可能なサービスなどを踏まえて配置先を選ぶ。",
+    "https://aws.amazon.com/about-aws/global-infrastructure/regions_az/"
+  ],
+  [
+    "aws-clf-d1-27",
+    "d1",
+    "scenario",
+    "リージョン選定の観点",
+    "新しいシステムの配置先AWSリージョンを選定するとき、一般的にあわせて検討すべき4つの主な観点は？",
+    "コンプライアンスとデータ所在地、ユーザーへの遅延、利用可能サービスの有無、料金。",
+    "法令でデータ保管地域が決まっている場合はその要件を優先し、あわせて遅延やサービス対応状況・リージョン間の料金差を確認する。",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+  ],
+  [
+    "aws-clf-d1-28",
+    "d1",
+    "term",
+    "AWS Local Zones",
+    "既存リージョンから離れた大都市圏などのユーザー近郊へVPC基盤を延伸し、1桁ミリ秒レベルの低遅延を提供する配置先は？",
+    "AWS Local Zones。",
+    "親リージョンの一部機能を大都市の近くへ拡張する仕組みで、リージョン全体を新設せずに局所的な超低遅延要件へ対応できる。",
+    "https://docs.aws.amazon.com/local-zones/latest/ug/"
+  ],
+  [
+    "aws-clf-d1-29",
+    "d1",
+    "term",
+    "AWS Wavelength",
+    "5G通信事業者のネットワークエッジ内にAWSの計算・ストレージ基盤を組み込み、モバイル端末向けの超低遅延を実現する基盤は？",
+    "AWS Wavelength。",
+    "5G端末からの通信がインターネットを経由せず通信事業者エッジ内のWavelengthゾーンに届くため、対話型映像やIoT制御の遅延を抑えられる。",
+    "https://docs.aws.amazon.com/wavelength/latest/developerguide/"
+  ],
+  [
+    "aws-clf-d1-30",
+    "d1",
+    "scenario",
+    "Well-Architected: セキュリティの柱",
+    "データ保護や強力な認証認可、トレーサビリティ、リスク評価を組み込んで資産を守る設計見直しは、Well-Architectedのどの柱に沿うか？",
+    "セキュリティの柱。",
+    "最小権限の適用や多層防御、保存時・転送時の暗号化、セキュリティイベントへの備えなどが設計原則に含まれる。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/"
+  ],
+  [
+    "aws-clf-d1-31",
+    "d1",
+    "scenario",
+    "Well-Architected: 信頼性の柱",
+    "障害からの自動復旧や複数AZ分散、負荷変動への自動追従を取り入れてシステムを止めにくくする見直しは、どの柱に沿うか？",
+    "信頼性の柱。",
+    "単一障害点の排除や復旧手順の事前テスト、変更管理を通じて、想定外の障害が起きても継続稼働できる構成を目指す。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/"
+  ],
+  [
+    "aws-clf-d1-32",
+    "d1",
+    "scenario",
+    "Well-Architected: パフォーマンス効率の柱",
+    "負荷特性に合うインスタンスやサーバーレス基盤を選び、継続的な計測と新技術活用で性能効率を保つ見直しは、どの柱に沿うか？",
+    "パフォーマンス効率の柱。",
+    "需要や技術の進化に合わせてリソース選択を見直し、過度な構成を抱えずに必要な処理性能を引き出す考え方。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/performance-efficiency-pillar/"
+  ],
+  [
+    "aws-clf-d1-33",
+    "d1",
+    "scenario",
+    "Well-Architected: コスト最適化の柱",
+    "利用量の可視化や適切な購入オプションの選定、不要資源の停止により最小の支出で事業価値を最大化する取り組みは、どの柱に沿うか？",
+    "コスト最適化の柱。",
+    "単に支出を削るのではなく、ビジネス成果に見合った従量課金や割引モデル・リソース適正化を継続的に実践する。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html"
+  ],
+  [
+    "aws-clf-d1-34",
+    "d1",
+    "term",
+    "AWS Well-Architected Tool",
+    "Well-Architected Frameworkのベストプラクティスに沿って自社ワークロードを評価し、高・中リスク項目と改善策を特定できるツールは？",
+    "AWS Well-Architected Tool。",
+    "コンソール上で質問に答えてレビューを記録でき、設計上のリスク可視化やマイルストーン管理に利用できる。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/userguide/"
+  ],
+  [
+    "aws-clf-d1-35",
+    "d1",
+    "scenario",
+    "移行戦略: リロケート",
+    "オンプレミスのVMware仮想マシン基盤などをアプリ改修やハード買い替えなしでそのまま互換クラウド基盤へ移す移行戦略（7Rs）は？",
+    "リロケート（Relocate）。",
+    "ハイパーバイザー単位やコンテナ基盤をそのまま移設するため、OSやアプリケーションの変更を伴うリプラットフォームより変更を抑えられる。",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+  ],
+  [
+    "aws-clf-d1-36",
+    "d1",
+    "term",
+    "AWS CAF のビジネス成果",
+    "AWS Cloud Adoption Framework（CAF）を組織導入へ活用することで期待される代表的なビジネス上の効果は？",
+    "ビジネスリスクの低減、ESGパフォーマンスの改善、収益向上と運用効率の向上。",
+    "CAFは技術面だけでなく組織・人材・ガバナンスを整えることで、クラウド投資を具体的な事業成果へ結び付ける。",
+    "https://aws.amazon.com/cloud-adoption-framework/"
+  ],
+  [
+    "aws-clf-d1-37",
+    "d1",
+    "term",
+    "ハイブリッドクラウド展開",
+    "オンプレミスの既存資産を一部残しつつ、AWSクラウド上のリソースと接続して連携運用するクラウド展開モデルは？",
+    "ハイブリッドクラウド展開。",
+    "段階的なクラウド移行やデータ所在地の制約に対応しやすい形態で、オールインクラウドやオンプレミス単独運用と区別する。",
+    "https://aws.amazon.com/types-of-cloud-computing/"
+  ],
+  [
+    "aws-clf-d1-38",
+    "d1",
+    "scenario",
+    "IaaS・PaaS・SaaSの区分",
+    "仮想マシン基盤を自分で管理するAmazon EC2（IaaS）に対し、実行基盤の管理を任せてコード配置へ集中できる形態は何に近いか？",
+    "PaaS（Platform as a Service）。",
+    "IaaSは自由度が高い反面OS等の管理責任が広く、SaaSは完成済みソフトを利用する。PaaSはアプリ開発と運用に集中しやすい。",
+    "https://aws.amazon.com/types-of-cloud-computing/"
+  ],
+  [
+    "aws-clf-d1-39",
+    "d1",
+    "scenario",
+    "マネージドサービスの経済性",
+    "EC2上にデータベースを自前構築・運用する代わりにAmazon RDSのようなマネージドサービスを選ぶ主なクラウド経済上の利点は？",
+    "バックアップやパッチ適用などの基盤運用工数を減らし、開発・事業へ人員を振り向けられること。",
+    "運用保守の負荷をAWS側へ委ねることで、間接的な人件費や障害対応リスクを抑えて総保有コストを下げやすい。",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+  ],
+  [
+    "aws-clf-d1-40",
+    "d1",
+    "term",
+    "サーバーレスの利点",
+    "待機中の仮想サーバーへ常時課金するのではなく、処理が動いた分だけリソース消費と課金が発生する設計アプローチは？",
+    "サーバーレスコンピューティング。",
+    "AWS Lambdaなどのサーバーレス基盤では基盤のパッチや容量管理が不要になり、利用が少ない時間帯の無駄なコストを抑えられる。",
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/compute-services.html"
+  ],
+  [
+    "aws-clf-d1-41",
+    "d1",
+    "term",
+    "疎結合アーキテクチャ",
+    "システム内のサービス同士を直接つなぐのではなく、メッセージキューなどを挟んで依存関係を減らす設計原則は？",
+    "疎結合（Loose Coupling）。",
+    "一方の処理が遅延・停止してもキューが緩衝材となり、障害連鎖を防いで各コンポーネントを独立してスケールできる。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/"
+  ],
+  [
+    "aws-clf-d1-42",
+    "d1",
+    "scenario",
+    "ステートレス設計",
+    "Auto ScalingでEC2台数が動的に増減・置換されても利用者の作業状態が消えないようにする、Web層の基本設計は？",
+    "セッション状態をEC2内に保持せず、外部のDBやキャッシュへ保存するステートレス設計。",
+    "どのインスタンスが後続リクエストを受けても処理を継続でき、障害時の自動復旧や柔軟なスケールインが容易になる。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_stateless.html"
+  ],
+  [
+    "aws-clf-d1-43",
+    "d1",
+    "term",
+    "垂直と水平のスケーリング",
+    "単一インスタンスのCPU・メモリを増強する拡張と、同じ役割のインスタンス台数を増やして負荷分散する拡張はそれぞれ何か？",
+    "性能増強が垂直スケーリング（スケールアップ）、台数増加が水平スケーリング（スケールアウト）。",
+    "クラウドでは単一障害点を避け需要変化へ柔軟に追随するため、複数AZへ分散する水平スケーリングを基本とすることが多い。",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+  ],
+  [
+    "aws-clf-d1-44",
+    "d1",
+    "term",
+    "障害を想定した設計",
+    "ハードウェアやネットワークは必ず故障し得る前提で、単一障害点をなくし自動復旧を組み込むクラウド設計思想は？",
+    "障害を想定した設計（Design for Failure）。",
+    "ヘルスチェックや複数AZ配置、自動再試行を組み込むことで、部品レベルの故障がシステム全体の停止につながらないようにする。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/"
+  ],
+  [
+    "aws-clf-d1-45",
+    "d1",
+    "scenario",
+    "オンプレミスの隠れたコスト",
+    "オンプレミスとAWSの総保有コスト（TCO）を比較する際、サーバー本体価格以外に見落としやすい主な維持コストは？",
+    "データセンターの電力・空調・施設費、ハード保守契約費、運用人件費、ソフトウェアライセンス費。",
+    "利用ピークに合わせて抱えた遊休リソースのコストも含めて比較することで、クラウド移行による費用の変化を正しく把握できる。",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain1.html"
+  ],
+  [
+    "aws-clf-d1-46",
+    "d1",
+    "term",
+    "クラウド財務管理（FinOps）",
+    "コストの可視化・予算統制・技術面と財務面の連携を通じて、クラウド支出に対するビジネス価値を継続的に最適化する実践は？",
+    "クラウド財務管理（Cloud Financial Management / FinOps）。",
+    "コスト削減のみを目的とせず、利用部門の責任明確化と適切なリソース配分によって投資対効果を高める。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html"
+  ],
+  [
+    "aws-clf-d1-47",
+    "d1",
+    "term",
+    "AWS Prescriptive Guidance",
+    "クラウド移行やモダナイゼーションに向けて、AWSとパートナーがまとめた検証済みの戦略・デザインパターンを提供する公式リソースは？",
+    "AWS Prescriptive Guidance。",
+    "7Rsの移行戦略や分散システムの設計パターンなど、実践的な導入手順を調べる際の指針になる。",
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html"
+  ],
+  [
+    "aws-clf-d1-48",
+    "d1",
+    "scenario",
+    "サステナビリティの責任分担",
+    "Well-Architectedのサステナビリティの柱において、環境負荷低減に向けたAWSと利用者の役割分担はどう整理されるか？",
+    "AWSは施設電力や冷却効率・再エネ調達を担い、利用者は不要資源の削減や効率的な構成選択を担う。",
+    "クラウドの省エネ性に加え、利用者側でもアイドル資源の停止や適切なサービス選定を行うことで環境負荷と費用を同時に抑えられる。",
+    "https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html"
+  ],
+
+  [
+    "aws-clf-d2-31",
+    "d2",
+    "scenario",
+    "責任共有モデル: Amazon S3",
+    "Amazon S3を利用する際の責任共有モデルにおいて、バケットの公開制御やアクセス権限、データ分類は誰が責任を持つか？",
+    "利用者の責任（AWSはS3インフラの物理保全や可用性基盤を担う）。",
+    "マネージドなオブジェクトストレージであっても、どのデータを誰に公開・許可するか、暗号化をどう設定するかは利用者側の管理対象となる。",
+    "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  ],
+  [
+    "aws-clf-d2-32",
+    "d2",
+    "scenario",
+    "責任共有モデル: AWS Lambda",
+    "AWS Lambdaでアプリケーションを運用する場合、実行ランタイムや基盤OSのパッチ適用と、関数コードおよびIAM実行ロール管理は誰の責任か？",
+    "基盤OSとランタイムのパッチ適用はAWS、関数コードの安全性とIAMロール権限設定は利用者。",
+    "サーバーレスにより基盤管理はAWSへ移るが、コード内の脆弱性やライブラリ管理、必要最小限の権限設計は利用者側の責任として残る。",
+    "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  ],
+  [
+    "aws-clf-d2-33",
+    "d2",
+    "scenario",
+    "責任共有モデル: RDSのパッチ管理",
+    "Amazon RDSを使う環境で、基盤OSおよびデータベースエンジンのパッチ適用と、DB内のユーザー権限・セキュリティグループ設定はどちらが担うか？",
+    "基盤OSとDBエンジンのパッチ適用はAWS、DB内の権限管理とネットワーク制御は利用者。",
+    "EC2上の自前DBではOSやDBソフトのパッチも利用者負担だが、RDSでは基盤の保守作業をAWSが引き受ける。",
+    "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  ],
+  [
+    "aws-clf-d2-34",
+    "d2",
+    "term",
+    "共有のコントロール",
+    "責任共有モデルにおいて、AWSがインフラ層を、利用者が自社環境やアプリ層をそれぞれ担う「共有（共通）のコントロール」の代表例は？",
+    "パッチ管理、構成管理、セキュリティ意識向上とトレーニング。",
+    "たとえば構成管理ではAWSがインフラ装置の構成を管理し、利用者がゲストOSやAWSサービス設定の構成管理を担う。",
+    "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  ],
+  [
+    "aws-clf-d2-35",
+    "d2",
+    "term",
+    "S3 パブリックアクセスブロック",
+    "アカウントやバケット単位で有効化し、ACLやバケットポリシーの設定ミスによるS3の意図しない一般公開を一括防止できる機能は？",
+    "Amazon S3 パブリックアクセスブロック。",
+    "他の権限設定より優先してパブリックアクセスを遮断できるため、機密データの意図しない公開を防ぐ基本対策として有効。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+  ],
+  [
+    "aws-clf-d2-36",
+    "d2",
+    "term",
+    "AWS Security Hub",
+    "GuardDuty・Inspector・Macieなどの検出結果を一つの画面に集約し、セキュリティ基準への適合状況を一元評価できるサービスは？",
+    "AWS Security Hub。",
+    "複数アカウント・複数サービスから届くセキュリティアラートを正規化して優先度付けでき、統合的なセキュリティ態勢管理に役立つ。",
+    "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+  ],
+  [
+    "aws-clf-d2-37",
+    "d2",
+    "scenario",
+    "AWS Firewall Manager",
+    "AWS Organizations配下の全アカウント・新規作成リソースに対し、WAFルールやShield Advanced等の防御設定を中央から自動適用したい。使うサービスは？",
+    "AWS Firewall Manager。",
+    "個別のWeb ACLを定義するAWS WAFに対し、Firewall Managerは組織全体のアカウントへ統一ルールを強制・維持する役割を持つ。",
+    "https://docs.aws.amazon.com/firewall-manager/latest/devguide/what-is-firewall-manager.html"
+  ],
+  [
+    "aws-clf-d2-38",
+    "d2",
+    "scenario",
+    "AWS Network Firewall",
+    "VPCの出入り口を通過するネットワーク通信に対し、ステートフル検査やドメイン名フィルタリング、侵入防止（IPS）を適用したい。適するサービスは？",
+    "AWS Network Firewall。",
+    "Webアプリケーション層の通信を検査するAWS WAFと異なり、VPC境界のネットワークトラフィック全般をきめ細かく制御・監視できる。",
+    "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+  ],
+  [
+    "aws-clf-d2-39",
+    "d2",
+    "scenario",
+    "Amazon Detective",
+    "GuardDutyで不審な活動の検出アラートを受けた後、CloudTrailやVPCフローログを関連付けて原因や影響範囲を視覚的に調査したい。使うサービスは？",
+    "Amazon Detective。",
+    "脅威を検知するGuardDutyの後段として、関係するアカウント・IP・リソースのつながりを自動で整理しインシデント調査を支援する。",
+    "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+  ],
+  [
+    "aws-clf-d2-40",
+    "d2",
+    "scenario",
+    "AWS CloudHSM",
+    "コンプライアンスや規制要件上、他社とハードウェアを共有しない専有（シングルテナント）のハードウェアセキュリティモジュールで暗号鍵を管理したい。適するサービスは？",
+    "AWS CloudHSM。",
+    "マルチテナント型のAWS KMSと異なり専用のHSMアプライアンスが割り当てられ、鍵の生成や管理を利用者自身が直接統制する。",
+    "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+  ],
+  [
+    "aws-clf-d2-41",
+    "d2",
+    "scenario",
+    "Parameter Store と Secrets Manager",
+    "設定値や軽微なパラメータを階層構造で保管したい場合と、DBパスワードを自動ローテーション機能付きで管理したい場合のサービス使い分けは？",
+    "設定値の階層管理はSystems Manager Parameter Store、自動ローテーション付きの機密管理はAWS Secrets Manager。",
+    "Parameter StoreもKMSによる暗号化文字列を扱えるが、RDS等と連携した認証情報の自動ローテーションにはSecrets Managerが適する。",
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+  ],
+  [
+    "aws-clf-d2-42",
+    "d2",
+    "term",
+    "AWS Shield Advanced",
+    "標準で有効なAWS Shield Standardに対し、有料のAWS Shield Advancedを契約することで追加される主な保護要素は？",
+    "高度なDDoS緩和、24時間体制のAWS Shieldレスポンスチーム（SRT）支援、攻撃時のスケール費用保護。",
+    "大規模で高度なDDoS攻撃への専門対応や詳細な可視化・コスト保護が求められる重要公開システムで採用を検討する。",
+    "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html"
+  ],
+  [
+    "aws-clf-d2-43",
+    "d2",
+    "scenario",
+    "ルートユーザーのアクセスキー",
+    "新規作成したAWSアカウントの初期セキュリティ対策として、ルートユーザーのプログラム用アクセスキーはどのように扱うのが推奨されるか？",
+    "原則として作成せず、既に存在するアクセスキーは無効化して削除する。",
+    "ルートユーザーはアカウント全体の強大な権限を持つため、CLIやAPI操作には権限を絞ったIAMロールや一時的な認証情報を使う。",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+  ],
+  [
+    "aws-clf-d2-44",
+    "d2",
+    "term",
+    "一時的セキュリティ認証情報（STS）",
+    "IAMロールを引き受けた際などに有効期限付きで発行され、長期アクセスキーをコードやサーバーに置かずに済む仕組みは？",
+    "一時的なセキュリティ認証情報（AWS Security Token Service）。",
+    "一定時間経過すると自動失効するため、仮に漏えいしても長期的な被害リスクを大幅に減らせる。",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+  ],
+  [
+    "aws-clf-d2-45",
+    "d2",
+    "term",
+    "2種類のIAMポリシー",
+    "IAMユーザーやロール側へ関連付けるポリシーと、S3バケットやKMSキーなどの対象リソース側へ直接設定するポリシーはそれぞれ何か？",
+    "主体側がアイデンティティベースポリシー、対象側がリソースベースポリシー。",
+    "リソースベースポリシーでは対象リソースの所有者側から「どの主体（Principal）に操作を許可するか」を明示できる。",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+  ],
+  [
+    "aws-clf-d2-46",
+    "d2",
+    "scenario",
+    "クロスアカウントの権限委任",
+    "別のAWSアカウントや外部パートナーのシステムへ自アカウント内S3への一時アクセスを許可する際、IAMユーザーを増やさずに安全に実現する方法は？",
+    "相手アカウントを信頼する信頼ポリシー付きのIAMロールを作成し、引き受けさせる。",
+    "長期認証情報をやり取りする必要がなく、必要なアクションと有効期限に絞ってアクセスを制御できる。",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_third-party.html"
+  ],
+  [
+    "aws-clf-d2-47",
+    "d2",
+    "scenario",
+    "IAM 認証情報レポート",
+    "アカウント内の全IAMユーザーについて、パスワードやアクセスキーの最終使用日、MFA設定状況を一覧で棚卸し・監査したい。使う機能は？",
+    "IAM 認証情報レポート（Credential Report）。",
+    "CSV形式でアカウント内の認証情報状態をまとめて出力でき、長期間使われていないアクセスキーやMFA未設定の発見に役立つ。",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_getting-report.html"
+  ],
+  [
+    "aws-clf-d2-48",
+    "d2",
+    "term",
+    "Permissions Boundary",
+    "他の開発者へIAMロール作成を許可しつつ、作成されたロールが取得できる最大権限の上限をあらかじめ制限するIAM機能は？",
+    "アクセス許可の境界（Permissions Boundary）。",
+    "単体では権限を付与せず、アイデンティティベースポリシーと境界ポリシーの双方で許可された範囲だけが有効になる。",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+  ],
+  [
+    "aws-clf-d2-49",
+    "d2",
+    "scenario",
+    "CloudTrail ログの改ざん検知",
+    "監査要件として、S3に蓄積したCloudTrailの操作ログが後から改ざん・削除されていないことを検証できるようにしたい。有効化すべき設定は？",
+    "CloudTrail のログファイル整合性検証。",
+    "SHA-256ハッシュを含むダイジェストファイルを定期的に生成するため、配信後のログ変更や欠落の有無を検証できる。",
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html"
+  ],
+  [
+    "aws-clf-d2-50",
+    "d2",
+    "term",
+    "CloudTrail イベントの区分",
+    "CloudTrailで、IAM設定変更やEC2起動などの制御操作を記録する区分と、S3オブジェクト読み書きやLambda呼び出しを記録する区分は？",
+    "制御操作が管理イベント、オブジェクト操作や関数呼び出しがデータイベント。",
+    "管理イベントは標準で記録されるが、発生量の多いデータイベントは必要なリソースに絞って明示的に有効化・課金管理する。",
+    "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html"
+  ],
+  [
+    "aws-clf-d2-51",
+    "d2",
+    "scenario",
+    "Amazon VPC フローログ",
+    "VPC内のEC2に対する通信がセキュリティグループやネットワークACLで許可または拒否された記録を収集し、通信障害を調査したい。使う機能は？",
+    "VPC フローログ（VPC Flow Logs）。",
+    "VPC・サブネット・ENI単位でIPトラフィックのメタデータを記録でき、CloudWatch LogsやS3へ出力して分析できる。",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+  ],
+  [
+    "aws-clf-d2-52",
+    "d2",
+    "term",
+    "AWS Audit Manager",
+    "AWS環境の利用状況からコンプライアンス監査に必要な証跡を継続的に自動収集し、規制基準へのリスク評価を簡素化するサービスは？",
+    "AWS Audit Manager。",
+    "CloudTrailやConfig、Security Hubなどから自動でエビデンスを集め、手作業による監査資料準備の負担を減らす。",
+    "https://docs.aws.amazon.com/audit-manager/latest/userguide/what-is.html"
+  ],
+  [
+    "aws-clf-d2-53",
+    "d2",
+    "scenario",
+    "AWS Artifact Agreements",
+    "HIPAAの事業提携契約（BAA）など、AWSとのコンプライアンス関連契約をオンラインで確認・承諾・管理したい。使うAWS Artifactの機能は？",
+    "AWS Artifact の Agreements（契約管理）。",
+    "第三者監査レポートをダウンロードするReports機能と並び、組織やアカウント単位での契約確認・承諾に利用する。",
+    "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+  ],
+  [
+    "aws-clf-d2-54",
+    "d2",
+    "term",
+    "組織単位（OU）",
+    "AWS Organizationsで本番環境や開発環境などの複数アカウントを論理グループへまとめ、SCPをまとめて適用する管理単位は？",
+    "組織単位（Organizational Unit：OU）。",
+    "組織のルート配下に階層構造で作成でき、部門や環境ポリシーに応じた統制ルールを効率よく適用できる。",
+    "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+  ],
+  [
+    "aws-clf-d2-55",
+    "d2",
+    "scenario",
+    "S3暗号化: SSE-S3 と SSE-KMS",
+    "S3のサーバー側暗号化を選ぶ際、暗号鍵の使用履歴をCloudTrailで監査し、鍵の無効化や権限分離も制御したい場合に適する方式は？",
+    "SSE-KMS（AWS KMSキーを用いたサーバー側の暗号化）。",
+    "S3が完全自動で鍵管理するSSE-S3は手軽だが、鍵の監査証跡や細かなキーポリシー制御が必要な場合はSSE-KMSを選ぶ。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html"
+  ],
+  [
+    "aws-clf-d2-56",
+    "d2",
+    "scenario",
+    "サードパーティ製セキュリティ導入",
+    "AWS純正のセキュリティサービスに加え、既存の自社基準に沿ったベンダー製ファイアウォール等を調達しAWS請求へ統合したい。どこから入手するか？",
+    "AWS Marketplace。",
+    "認定ベンダーのセキュリティ製品をEC2 AMIやSaaS形式で迅速に導入でき、利用料の支払いもAWSアカウントの請求へまとめられる。",
+    "https://docs.aws.amazon.com/marketplace/latest/buyerguide/"
+  ],
+  [
+    "aws-clf-d2-57",
+    "d2",
+    "scenario",
+    "セキュリティ情報の公式入手先",
+    "AWSのセキュリティ勧告や最新の保護ベストプラクティス、各コンプライアンスプログラムへの対応情報を公式に確認したいときの参照先は？",
+    "AWS セキュリティセンター、AWS セキュリティブログ、AWS 公式ドキュメント。",
+    "非公式ブログだけに頼らず公式情報源を参照することで、最新の責任境界やセキュリティ推奨事項を正確に確認できる。",
+    "https://aws.amazon.com/security/"
+  ],
+  [
+    "aws-clf-d2-58",
+    "d2",
+    "scenario",
+    "規制準拠と顧客側の審査",
+    "AWSが決済基準などのコンプライアンス認証を取得している環境上でEC2決済アプリを動かすとき、なぜ利用者自身の監査対応も不可欠なのか？",
+    "AWSの認証はインフラ基盤に限られ、OS・アプリ・アクセス制御などクラウド内の設定や運用は利用者責任で評価されるため。",
+    "AWS Artifactの報告書はインフラ側の根拠として使えるが、最終的な準拠証明は利用者の構成を含めて評価する必要がある。",
+    "https://aws.amazon.com/compliance/shared-responsibility-model/"
+  ],
+  [
+    "aws-clf-d2-59",
+    "d2",
+    "term",
+    "侵入テストのポリシー",
+    "顧客が自社所有のEC2やRDS等に対してセキュリティテスト（侵入テスト）を実施する場合、AWSポリシー上の基本的な前提は？",
+    "許可された対象サービスと手法なら事前承認なしで実施できるが、DDoS模擬などの禁止行為やAWS基盤自体への攻撃は禁止。",
+    "テスト前には必ず公式のペネトレーションテストポリシーを確認し、対象外サービスや禁止アクティビティを避ける。",
+    "https://aws.amazon.com/security/penetration-testing/"
+  ],
+  [
+    "aws-clf-d2-60",
+    "d2",
+    "scenario",
+    "Trusted Advisorのセキュリティ診断",
+    "S3バケットの意図しない公開やルートアカウントのMFA未設定など、基本的なセキュリティ設定ミスを手早く点検したい。確認すべきツールは？",
+    "AWS Trusted Advisor のセキュリティチェック。",
+    "主要なセキュリティ・コアチェックはすべてのサポートプランで利用でき、設定不備の早期是正に役立つ。",
+    "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+  ],
+
+  [
+    "aws-clf-d3-35",
+    "d3",
+    "term",
+    "AWSへの3つの操作手段",
+    "AWSリソースを操作する基本手段のうち、Web画面で対話操作するもの、コマンドでスクリプト化するもの、アプリコードから呼ぶものは？",
+    "Web画面がAWSマネジメントコンソール、コマンド操作がAWS CLI、コード連携がAWS SDK。",
+    "いずれも内部ではAWS APIを呼び出しており、手作業の確認・運用自動化・アプリケーション組み込みといった目的に応じて使い分ける。",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain3.html"
+  ],
+  [
+    "aws-clf-d3-36",
+    "d3",
+    "scenario",
+    "AWS CloudShell",
+    "ローカルPCへCLIツールや認証情報を設定することなく、AWSコンソールを開いたブラウザ上からそのままシェルコマンドを実行したい。使う機能は？",
+    "AWS CloudShell。",
+    "サインイン中のIAM権限を引き継いだブラウザベースのシェル環境が即座に起動し、AWS CLI等をすぐ利用できる。",
+    "https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html"
+  ],
+  [
+    "aws-clf-d3-37",
+    "d3",
+    "term",
+    "AWS CDK",
+    "JSONやYAMLのテンプレートを直接記述する代わりに、TypeScriptやPythonなど通常のプログラミング言語でAWSインフラを定義できるツールは？",
+    "AWS Cloud Development Kit（AWS CDK）。",
+    "プログラムからCloudFormationテンプレートを合成してデプロイできるため、型チェックや再利用性の高いインフラ構築が可能。",
+    "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+  ],
+  [
+    "aws-clf-d3-38",
+    "d3",
+    "scenario",
+    "AWS CodeDeploy",
+    "EC2・ECS・Lambdaへのアプリ配布を自動化し、Blue/Greenデプロイによる安全な切り替えや失敗時の自動ロールバックを実現したい。使うサービスは？",
+    "AWS CodeDeploy。",
+    "手作業のサーバー接続や手動配置ミスを減らし、トラフィック制御を伴う計画的なリリースを支援する。",
+    "https://docs.aws.amazon.com/codedeploy/latest/userguide/what-is-codedeploy.html"
+  ],
+  [
+    "aws-clf-d3-39",
+    "d3",
+    "scenario",
+    "EC2 メモリ最適化インスタンス",
+    "インメモリデータベースや大規模キャッシュ、リアルタイムビッグデータ解析など、大量のメモリ容量を処理する用途に適するEC2ファミリーは？",
+    "メモリ最適化インスタンス。",
+    "CPU計算比率が高いコンピューティング最適化とは異なり、1vCPUあたりのメモリ容量が大きい構成を提供する。",
+    "https://docs.aws.amazon.com/ec2/latest/instancetypes/mo.html"
+  ],
+  [
+    "aws-clf-d3-40",
+    "d3",
+    "scenario",
+    "Amazon Lightsail",
+    "複雑なVPCやIAMの詳細設計を行わずに、分かりやすい定額料金で小規模Webサイトや開発用VPSを手早く立ち上げたい。適するサービスは？",
+    "Amazon Lightsail。",
+    "仮想マシン・SSDストレージ・固定データ転送枠がパッケージ化されており、小規模ワークロードや学習環境の立ち上げに向く。",
+    "https://docs.aws.amazon.com/lightsail/latest/userguide/what-is-amazon-lightsail.html"
+  ],
+  [
+    "aws-clf-d3-41",
+    "d3",
+    "term",
+    "Amazon ECS と Amazon EKS",
+    "AWSのコンテナオーケストレーションサービスのうち、AWS独自のシンプルな管理基盤と、Kubernetes互換のマネージド基盤はそれぞれ何か？",
+    "AWS独自のオーケストレーションがAmazon ECS、マネージドKubernetesがAmazon EKS。",
+    "どちらもコンテナ実行基盤としてEC2またはサーバーレスのAWS Fargateを選択でき、要件や既存のKubernetes運用経験で選ぶ。",
+    "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+  ],
+  [
+    "aws-clf-d3-42",
+    "d3",
+    "term",
+    "Amazon ECR",
+    "DockerやOCI形式のコンテナイメージを安全に保管・バージョン管理し、ECS・EKS・Lambdaへ配布できるフルマネージドレジストリは？",
+    "Amazon Elastic Container Registry（Amazon ECR）。",
+    "IAMによるリポジトリ権限管理やイメージスキャン機能と連携し、独自レジストリの運用負担を省ける。",
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html"
+  ],
+  [
+    "aws-clf-d3-43",
+    "d3",
+    "scenario",
+    "AWS Batch",
+    "科学計算やメディア変換など大量のコンテナ化バッチジョブを投入すると、キュー管理と必要な計算リソースの自動確保・実行を行うサービスは？",
+    "AWS Batch。",
+    "ジョブ間の依存関係管理や、オンデマンド・スポット・Fargateを用いた計算環境の動的プロビジョニングを自動化する。",
+    "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+  ],
+  [
+    "aws-clf-d3-44",
+    "d3",
+    "scenario",
+    "Amazon RDS リードレプリカ",
+    "Amazon RDSで参照クエリの集中によりプライマリDB負荷が高まっているとき、読み取り負荷を分散するために作成する機能は？",
+    "Amazon RDS リードレプリカ。",
+    "非同期複製による読み取り専用の複製を作成する機能で、障害時の自動フェイルオーバーを担うMulti-AZ配置とは役割が異なる。",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+  ],
+  [
+    "aws-clf-d3-45",
+    "d3",
+    "scenario",
+    "Amazon DocumentDB",
+    "JSONドキュメントを扱う既存のMongoDB互換アプリケーションを、最小限の変更でスケーラブルなマネージドDBへ移したい。適するサービスは？",
+    "Amazon DocumentDB（MongoDB互換）。",
+    "表形式のリレーショナルDBであるRDSや、独自APIを使うDynamoDBと異なり、MongoDB互換のドキュメント指向DBを提供する。",
+    "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+  ],
+  [
+    "aws-clf-d3-46",
+    "d3",
+    "term",
+    "パブリックとプライベートサブネット",
+    "VPC内でインターネットゲートウェイへのルートを持つサブネットと、インターネットから直接接続させずバックエンド資源を置くサブネットは？",
+    "直接インターネット接続可能な側がパブリックサブネット、分離された側がプライベートサブネット。",
+    "ロードバランサーや踏み台構成等をパブリック側に、アプリサーバーやデータベースをプライベートサブネットに配置するのが基本設計。",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+  ],
+  [
+    "aws-clf-d3-47",
+    "d3",
+    "scenario",
+    "NAT ゲートウェイ",
+    "プライベートサブネット内のEC2から外部インターネットへOS更新などを取りに行かせたいが、外部からの新規受信接続は一切許したくない。使う資源は？",
+    "NAT ゲートウェイ。",
+    "プライベートサブネットからインターネット向きのアウトバウンド通信のみを中継し、外部からの直接アクセスを遮断するマネージド資源。",
+    "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  ],
+  [
+    "aws-clf-d3-48",
+    "d3",
+    "scenario",
+    "VPC エンドポイント（PrivateLink）",
+    "VPC内のリソースからAmazon S3や対応AWSサービスへアクセスする際、インターネット経路を通さずAWSプライベート網だけで安全に接続したい。使う機能は？",
+    "VPC エンドポイント（AWS PrivateLink）。",
+    "インターネットゲートウェイやNATゲートウェイを経由せずに済むため、セキュリティ向上と通信経路の単純化に役立つ。",
+    "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+  ],
+  [
+    "aws-clf-d3-49",
+    "d3",
+    "scenario",
+    "AWS Transit Gateway",
+    "多数のVPCとオンプレミス拠点を1対1でピアリング接続する代わりに、ハブ＆スポーク型の中央ハブで一元接続・ルーティング管理したい。使うサービスは？",
+    "AWS Transit Gateway。",
+    "VPC数が増えても接続網がメッシュ状に複雑化せず、Direct ConnectやSite-to-Site VPNも含めて統合管理できる。",
+    "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+  ],
+  [
+    "aws-clf-d3-50",
+    "d3",
+    "scenario",
+    "AWS Global Accelerator",
+    "固定のエニーキャストIPとAWSグローバルネットワークを使い、世界中のユーザーからTCP/UDPアプリケーションへの通信性能と可用性を高めたい。適するサービスは？",
+    "AWS Global Accelerator。",
+    "HTTP静的コンテンツをエッジにキャッシュするCloudFrontと異なり、トランスポート層で最寄りエッジからAWS網へ引き込んで遅延を抑える。",
+    "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+  ],
+  [
+    "aws-clf-d3-51",
+    "d3",
+    "scenario",
+    "Amazon API Gateway",
+    "Lambdaやバックエンドの前段に配置し、REST・HTTP・WebSocket APIの公開・認証認可・流量制限（スロットリング）を担うサービスは？",
+    "Amazon API Gateway。",
+    "サーバーレスAPIのフロントドアとして機能し、大量アクセス時のバックエンド保護やキャッシュ・バージョン管理を一元化する。",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  ],
+  [
+    "aws-clf-d3-52",
+    "d3",
+    "scenario",
+    "ALB と NLB の使い分け",
+    "URLパスやホスト名に応じたWebトラフィックの振り分けを行いたい場合と、TCP/UDPを極めて低遅延・高スループットで転送したい場合のELB選択は？",
+    "HTTP/HTTPSの高度な振り分けはApplication Load Balancer（ALB）、L4の超低遅延はNetwork Load Balancer（NLB）。",
+    "一般的なWebアプリはALBを選び、非HTTP通信や突発的大規模スパイク・固定IP要件にはNLBを検討する。",
+    "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+  ],
+  [
+    "aws-clf-d3-53",
+    "d3",
+    "scenario",
+    "Amazon S3 Glacier クラス",
+    "監査対応のため長期保管が必要でほとんど読み出さないアーカイブデータを、取り出し時間の許容と引き換えに極めて低い保管単価で置きたい。使うS3階層群は？",
+    "S3 Glacier ストレージクラス（Instant / Flexible Retrieval / Deep Archive）。",
+    "即時取り出しが必要なものから、数時間〜半日程度の復元時間を許容して保管コストを極小化するクラスまで用途別に選べる。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+  ],
+  [
+    "aws-clf-d3-54",
+    "d3",
+    "term",
+    "S3 バージョニングとライフサイクル",
+    "S3で誤削除・上書きに備えて複数世代のオブジェクトを保持する機能と、経過時間に応じて安価なクラスへ自動移行・削除する機能は？",
+    "世代保持がS3バージョニング、自動階層移行や期限削除がS3ライフサイクル管理。",
+    "両者を組み合わせることで、最新世代を高速クラスに保ちつつ旧世代を自動アーカイブ・削除してコスト増加を抑えられる。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+  ],
+  [
+    "aws-clf-d3-55",
+    "d3",
+    "scenario",
+    "Amazon S3 レプリケーション",
+    "コンプライアンスや災害対策のため、S3バケットへ保存されたオブジェクトを別リージョンや同一リージョン別アカウントのバケットへ自動複製したい。使う機能は？",
+    "S3 レプリケーション（CRR / SRR）。",
+    "別リージョンへの複製がクロスリージョンレプリケーション（CRR）、同一リージョン内複製が同一リージョンレプリケーション（SRR）。",
+    "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+  ],
+  [
+    "aws-clf-d3-56",
+    "d3",
+    "scenario",
+    "EC2 インスタンスストア",
+    "EC2ホスト物理サーバーへ直結され非常に高速だが、インスタンス停止・終了や物理障害時にデータが消える一時的ブロックストレージは？",
+    "EC2 インスタンスストア。",
+    "永続保存にはAmazon EBSを使い、インスタンスストアは再生成可能なキャッシュや一時作業領域に限定して利用する。",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+  ],
+  [
+    "aws-clf-d3-57",
+    "d3",
+    "scenario",
+    "Amazon EBS スナップショット",
+    "EBSボリュームの特定時点の状態をAmazon S3へ増分バックアップし、別AZでのボリューム復元や別リージョンへのコピーに使いたい。利用する機能は？",
+    "Amazon EBS スナップショット。",
+    "変更ブロックのみを増分保存するため容量効率が高く、AMIの元データや災害復旧用の複製基盤としても活用される。",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+  ],
+  [
+    "aws-clf-d3-58",
+    "d3",
+    "scenario",
+    "Amazon Comprehend",
+    "顧客アンケートの自由記述テキストから、感情（ポジティブ／ネガティブ）や固有名詞・重要フレーズを機械学習知識なしで自動抽出したい。使うサービスは？",
+    "Amazon Comprehend。",
+    "自然言語処理（NLP）に特化した事前学習済みサービスで、テキストの意味や傾向をAPI呼び出しだけで分析できる。",
+    "https://docs.aws.amazon.com/whitepapers/latest/aws-overview/machine-learning.html"
+  ],
+  [
+    "aws-clf-d3-59",
+    "d3",
+    "scenario",
+    "Amazon SageMaker AI",
+    "独自データを用いて、前処理から機械学習モデルの構築・学習・チューニング・推論エンドポイントの展開までを一貫して行いたい。中核となるサービスは？",
+    "Amazon SageMaker AI。",
+    "事前学習済みの個別APIと異なり、自社固有のデータと要件に合わせたカスタムMLモデルのライフサイクル全般を支援する。",
+    "https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html"
+  ],
+  [
+    "aws-clf-d3-60",
+    "d3",
+    "scenario",
+    "Amazon Rekognition",
+    "画像や動画データから物体・テキスト・顔や不適切コンテンツを、独自モデルの学習なしで自動認識・検出したい。適するサービスは？",
+    "Amazon Rekognition。",
+    "コンピュータビジョンの事前学習済みモデルをAPIで呼び出せるため、コンテンツ審査や画像検索の仕組みを手早く構築できる。",
+    "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+  ],
+  [
+    "aws-clf-d3-61",
+    "d3",
+    "scenario",
+    "Amazon Bedrock",
+    "推論サーバーを管理することなく、API経由で複数の主要基盤モデル（FM）を選んで生成AIアプリケーションを構築・カスタマイズしたい。使うサービスは？",
+    "Amazon Bedrock。",
+    "RAG構成やガードレール等の機能も統合されており、入力データを基盤モデル提供者の再学習に利用させず安全に構築できる。",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html"
+  ],
+  [
+    "aws-clf-d3-62",
+    "d3",
+    "scenario",
+    "Amazon Kinesis",
+    "IoTセンサーやWebサイトのクリックストリームから毎秒届く連続データを、リアルタイムに取り込み・処理・配信したい。使うサービス群は？",
+    "Amazon Kinesis。",
+    "S3上の蓄積データをアドホックSQLで調べるAthenaと異なり、流れ続けるストリーミングデータを遅延なく取り込み分析する。",
+    "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+  ],
+  [
+    "aws-clf-d3-63",
+    "d3",
+    "scenario",
+    "Amazon QuickSight",
+    "S3・Athena・Redshiftなどのデータを可視化し、サーバー管理不要で経営層や部門へインタラクティブなBIダッシュボードを共有したい。使うサービスは？",
+    "Amazon QuickSight。",
+    "スケーラブルなサーバーレスBIサービスで、可視化レポートの作成・定期配信やWebアプリへの組み込みに対応している。",
+    "https://docs.aws.amazon.com/quicksight/latest/user/welcome.html"
+  ],
+  [
+    "aws-clf-d3-64",
+    "d3",
+    "scenario",
+    "Amazon OpenSearch Service",
+    "大量のアプリケーションログのリアルタイム検索・可視化や、ECサイト向けの全文検索機能をマネージド基盤で動かしたい。適するサービスは？",
+    "Amazon OpenSearch Service。",
+    "表データの集計分析に向くRedshiftに対し、テキスト検索やログの高速フィルタリング・可視化ダッシュボード用途に向く。",
+    "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+  ],
+  [
+    "aws-clf-d3-65",
+    "d3",
+    "scenario",
+    "AWS DataSync",
+    "オンプレミスのNFS／SMB共有ストレージにある大容量データを、整合性検証と暗号化を保ったままネットワーク経由でS3やEFSへ高速移行・同期したい。使うサービスは？",
+    "AWS DataSync。",
+    "専用エージェントを介して転送を自動化・高速化でき、移行後の一時的な同期だけでなく継続的なデータ複製にも対応する。",
+    "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+  ],
+  [
+    "aws-clf-d3-66",
+    "d3",
+    "scenario",
+    "AWS Database Migration Service",
+    "オンプレミスで稼働中のデータベースをほぼ無停止のままAWSへ移行し、必要に応じて異なるDBエンジン間（例：商用DBからPostgreSQL）でも移行したい。使うサービスは？",
+    "AWS Database Migration Service（AWS DMS）。",
+    "継続的なデータ複製により切り替え時のダウンタイムを最小化でき、異種DB移行時はスキーマ変換機能（SCT等）と併用する。",
+    "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+  ],
+  [
+    "aws-clf-d3-67",
+    "d3",
+    "scenario",
+    "AWS Application Migration Service",
+    "オンプレミスや他クラウド上の物理・仮想サーバー群を、最小限の停止時間でそのままAWSのEC2環境へリフト＆シフト移行したい。推奨される主要サービスは？",
+    "AWS Application Migration Service（AWS MGN）。",
+    "レプリケーションによって現行環境を維持したままAWS側へ連続複製し、テスト切り替えを経て本番カットオーバーを行える。",
+    "https://docs.aws.amazon.com/mgn/latest/ug/what-is-application-migration-service.html"
+  ],
+  [
+    "aws-clf-d3-68",
+    "d3",
+    "scenario",
+    "AWS CodePipeline",
+    "ソースコード変更を検知して自動でビルド・テスト・デプロイまでのリリース工程を一貫して実行する、フルマネージドなCI/CDサービスは？",
+    "AWS CodePipeline。",
+    "CodeBuildによるビルドやCodeDeployによる配布などの工程をつなぎ、人手によるリリース作業の遅延やミスを減らす。",
+    "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html"
+  ],
+
+  [
+    "aws-clf-d4-13",
+    "d4",
+    "term",
+    "リザーブドインスタンス（RI）",
+    "特定のインスタンスファミリーやリージョンを一定期間利用する契約と引き換えに、オンデマンドより大幅な割引やキャパシティ予約を得られる購入方式は？",
+    "リザーブドインスタンス（RI）。",
+    "全額前払い・一部前払い・前払いなしを選べる。使用量コミット型のSavings Plansと比較して柔軟性やキャパシティ予約有無の違いを押さえる。",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html"
+  ],
+  [
+    "aws-clf-d4-14",
+    "d4",
+    "scenario",
+    "Dedicated Hosts",
+    "物理ソケットやコア数に紐づく既存ソフトウェアライセンス（BYOL）の条件や厳格な物理分離要件を満たすため、EC2物理サーバーを1社専用で確保したい。選ぶ方式は？",
+    "Dedicated Hosts（専有ホスト）。",
+    "同一ホストを他社と共有しないだけでなく、物理ソケット・コア数が見えるためサーバー単位のライセンス要件に対応できる。",
+    "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/dedicated-hosts.html"
+  ],
+  [
+    "aws-clf-d4-15",
+    "d4",
+    "term",
+    "データ転送料金の基本",
+    "AWSとインターネット間のデータ転送について、一般的な課金対象（受信インバウンドと送信アウトバウンド）の原則はどうなっているか？",
+    "インターネットからの受信（インバウンド）は原則無料で、インターネットへの送信（アウトバウンド）に料金が発生する。",
+    "なお異なるリージョン間の転送や、同一リージョン内でもAZを跨ぐデータ転送には料金が発生する点も設計時に考慮する。",
+    "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02-domain4.html"
+  ],
+  [
+    "aws-clf-d4-16",
+    "d4",
+    "scenario",
+    "Billing and Cost Management コンソール",
+    "毎月のAWS請求書（インボイス）をダウンロードし、支払い方法の設定や無料利用枠の現在の消費状況を確認したいときに開く管理画面は？",
+    "AWS Billing and Cost Management コンソール。",
+    "事前見積もりのPricing Calculatorや過去傾向のグラフ分析を行うCost Explorerとは異なり、実際の請求書や支払設定を管理する。",
+    "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-what-is.html"
+  ],
+  [
+    "aws-clf-d4-17",
+    "d4",
+    "term",
+    "AWS Free Tier の運用",
+    "AWSの無料利用枠（AWS Free Tier）を試用・検証で活用する際、意図しない課金を防ぐために利用者が必ず把握し管理すべき点は？",
+    "対象サービスごとの無料枠の上限・適用期間・条件を確認し、AWS Budgets等で消費量を監視すること。",
+    "無料利用枠には常時無料や期間限定、短期トライアルなどがあり、適用条件や上限を超過した利用分には通常の従量課金が発生する。",
+    "https://aws.amazon.com/free/"
+  ],
+  [
+    "aws-clf-d4-18",
+    "d4",
+    "scenario",
+    "AWS Cost Anomaly Detection",
+    "設定ミスや意図しないリソース急増によりAWSコストが普段のパターンから異常に跳ね上がった際、機械学習で自動検知し通知してくれるサービスは？",
+    "AWS Cost Anomaly Detection。",
+    "固定しきい値の予算アラートを出すAWS Budgetsと組み合わせることで、予算到達前でも異常な支出急増を素早く察知できる。",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html"
+  ],
+  [
+    "aws-clf-d4-19",
+    "d4",
+    "term",
+    "Basic サポート",
+    "すべてのAWSアカウントに無料で付帯するBasicサポートで利用できる主なサポート範囲は？",
+    "請求・アカウント関連の問い合わせ、公式ドキュメントやre:Postの利用、Trusted Advisorの基本チェック等。",
+    "技術トラブルに関する1対1のサポートエンジニアへのケース起票は対象外であり、技術支援が必要な場合は有料プランを選択する。",
+    "https://aws.amazon.com/support/plans/"
+  ],
+  [
+    "aws-clf-d4-20",
+    "d4",
+    "scenario",
+    "Enterprise Support と TAM",
+    "ミッションクリティカルな本番システム向けに、専任のテクニカルアカウントマネージャー（TAM）による継続的助言や重大障害時の最優先応答を得たい。適する支援は？",
+    "AWS Enterprise Support（または上位エンタープライズサポート）。",
+    "TAMがアーキテクチャレビューや大規模イベント準備を支援し、ビジネスクリティカル障害への迅速な対応やプロアクティブな監視を提供する。",
+    "https://aws.amazon.com/support/plans/"
+  ],
+  [
+    "aws-clf-d4-21",
+    "d4",
+    "scenario",
+    "有料サポートプランへの移行",
+    "本番運用を始めるにあたり、いつでも技術サポートへ問い合わせできる窓口とTrusted Advisorの全チェック項目を利用したい。取るべき対応は？",
+    "本番稼働に適した有料のAWSサポートプランへ加入・アップグレードすること。",
+    "無料プランでは技術ケース起票や全チェックが利用できない。プラン体系や条件は改定されるため、契約前に公式比較ページで最新仕様を確認する。",
+    "https://aws.amazon.com/support/plans/"
+  ],
+  [
+    "aws-clf-d4-22",
+    "d4",
+    "scenario",
+    "AWS Health Dashboard",
+    "AWS全体のサービス稼働情報だけでなく、自分のアカウント内のEC2やRDS等に影響する障害や予定メンテナンスを個別に確認したい。使うサービスは？",
+    "AWS Health Dashboard。",
+    "アカウント固有のイベント通知をAmazon EventBridgeと連携すれば、障害発生やメンテナンス通知をチャットやチケットへ自動転送できる。",
+    "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+  ],
+  [
+    "aws-clf-d4-23",
+    "d4",
+    "scenario",
+    "AWS re:Post と Knowledge Center",
+    "サポートへ連絡する前に、一般的なエラーの解決策や設計上のよくある疑問についてAWS公式の技術ナレッジ記事やコミュニティQ&Aを探したい。参照先は？",
+    "AWS re:Post（AWS Knowledge Centerを含む公式Q&A・ナレッジ基盤）。",
+    "検証済みのナレッジセンター記事や専門家の回答が蓄積されており、トラブルシュートや設計調査の自己解決に役立つ。",
+    "https://aws.amazon.com/premiumsupport/knowledge-center/"
+  ],
+  [
+    "aws-clf-d4-24",
+    "d4",
+    "scenario",
+    "AWS Marketplace と APN",
+    "サードパーティ製ソフトウェアをAWS請求へ統合して導入する仕組みと、クラウド移行・構築を支援する認定パートナーエコシステムはそれぞれ何か？",
+    "製品調達のデジタルカタログがAWS Marketplace、支援企業網がAWS Partner Network（APN）。",
+    "自社だけで構築・内製するのではなく外部の製品や専門知見を活用したい場合に、導入目的に応じて両者を使い分ける。",
+    "https://aws.amazon.com/marketplace/"
+  ]
+]

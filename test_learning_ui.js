@@ -317,7 +317,7 @@ const {QUIZ_CARDS}=require('./lib/content');
       }
       await page.locator('#gcpLibraryCourse').selectOption('adp');
       const adpCourse = page.locator('#gcpCourseGrid [data-course="adp"]');
-      assert.match(await adpCourse.locator('.count-label').textContent(),/1 \/ 100問/);
+      assert.match(await adpCourse.locator('.count-label').textContent(),/1 \/ 200問/);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'No page-wide overflow on the GCP course card');
       await page.locator('#libraryCount').selectOption('20');
       await adpCourse.getByRole('button',{name:'▶ はじめる',exact:true}).click();
@@ -365,7 +365,7 @@ const {QUIZ_CARDS}=require('./lib/content');
         assert.equal(progress.wrong,index === 0 ? 1 : 0);
       }
       assert.equal(adpSaved.history.filter(h=>h.category==='gcp' && h.title.includes('Associate Data Practitioner')).length,2);
-      console.log(`ADP 100 eligible; two disjoint 20-card runs (recall and choices), 19/1 saved on the latter; legacy progress retained (${width}px)`);
+      console.log(`ADP 200 eligible; two disjoint 20-card runs (recall and choices), 19/1 saved on the latter; legacy progress retained (${width}px)`);
       await page.getByRole('button',{name:'📝 試験問題',exact:true}).click();
       await page.locator('#librarySection').selectOption('ipa');
       await page.locator('#libFormat').selectOption('self');

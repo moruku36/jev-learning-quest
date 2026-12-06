@@ -4,11 +4,10 @@ const {buildDeck,applyAnswers,quizStats,MAX_DECK_SIZE}=require('./lib/quiz');
 const courses=[...AWS_COURSES,...GCP_COURSES,...CLAUDE_COURSES];
 assert.equal(MAX_DECK_SIZE,100);
 assert.equal(courses.length,13);
-const expandedGcp=new Set(['gcp-pcse','gcp-psoe','gcp-pmle']);
 assert.equal(new Set(QUIZ_CARDS.map(c=>c.id)).size,QUIZ_CARDS.length);
 for(const course of courses){
  const cards=QUIZ_CARDS.filter(c=>c.exam===course.exam);
- const courseSize=expandedGcp.has(course.exam)?200:100;
+ const courseSize=200;
  const deckSize=Math.min(courseSize,MAX_DECK_SIZE);
  assert.equal(cards.length,courseSize,course.exam+' size');
  assert.equal(new Set(cards.map(c=>c.question.normalize('NFKC').replace(/\s/g,''))).size,courseSize,course.exam+' duplicate question');

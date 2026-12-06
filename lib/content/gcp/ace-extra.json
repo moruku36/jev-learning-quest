@@ -1,0 +1,1202 @@
+[
+  [
+    "d1",
+    "term",
+    "プロジェクトIDの性質",
+    "新規作成したプロジェクトで後から変更できず、Google Cloud全体で一意にする必要がある識別子はどれか？",
+    "プロジェクトID。",
+    "プロジェクト名は後から変更でき、プロジェクト番号はGoogle Cloudが自動採番するが、プロジェクトIDは一意かつ作成後の変更ができない。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/resource-manager/docs/creating-managing-projects"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "プロジェクトの誤削除保護",
+    "共有VPCホストプロジェクトなど重要なプロジェクトが誤って削除されないよう、オーナー権限を持つ利用者からの削除操作もブロックする保護設定は何か？",
+    "Resource Managerのリーエン（Lien）を設定する。",
+    "プロジェクトに削除防止のリーエンを付けると、オーナー権限であってもリーエンを解除するまでプロジェクトを削除できない。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/resource-manager/docs/protecting-a-project-with-liens"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "削除済みプロジェクトの復元",
+    "誤って削除したプロジェクトを復旧したい。削除から30日間の保留期間内であれば、元の状態へ戻すために実行する操作は何か？",
+    "gcloud projects undelete等で削除保留中のプロジェクトを復元する。",
+    "削除直後のプロジェクトは30日間の保留期間に入り復元できるが、請求先とのリンクや一部サービス設定の再確認が必要になる場合がある。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/resource-manager/docs/creating-managing-projects"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "組織リソースの導入条件",
+    "独自ドメイン配下の社員アカウントを統合し、Google Cloudの組織（Organization）リソースを作成するには事前に何が必要か？",
+    "Google WorkspaceまたはCloud Identityのドメイン登録と紐付け。",
+    "個人の無料Googleアカウントだけでは組織リソースは作れず、Cloud Identity等でドメインを検証すると組織リソースが自動生成される。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/resource-manager/docs"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "Resource Managerタグの活用",
+    "フォルダ構造を変えずにプロジェクトへ環境区分（例：env=prod）を付与し、IAM条件や組織ポリシーの適用対象を出し分けたい。何を使うか？",
+    "Resource Managerタグを作成する。",
+    "請求レポート分類向けのラベルとは異なり、Resource ManagerタグはIAMポリシーバインディングや組織ポリシーの条件式で評価できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/resource-manager/docs/tags/tags-overview"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "予算アラートの自動連携",
+    "予算しきい値に達したらメール通知だけでなく、チャット転送や自動制御スクリプトをプログラムから駆動させたい。Cloud Billingの予算設定で何を接続するか？",
+    "予算アラートの通知先としてPub/Subトピックを接続する。",
+    "予算通知をPub/Subへ送信すると、Cloud Run functions等と連携してチャット通知や開発環境の自動停止などの自動化処理を組める。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/billing/docs/how-to/budgets"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "請求先アカウントへのリンク権限",
+    "プロジェクト管理者に新規プロジェクトを会社の請求先アカウントへ関連付けさせたいが、支払い方法の変更は許したくない。請求先側で付与するロールは何か？",
+    "Billing Account User（請求先アカウントユーザー）ロール。",
+    "請求先アカウントユーザーは既存請求先へプロジェクトを関連付ける権限のみを持ち、支払い設定変更や他プロジェクトの費用閲覧はできない。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/billing/docs/how-to/billing-access"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "予算管理専用ロールの分離",
+    "財務担当者に支払い方法の変更や請求アカウントのユーザー管理権限は与えず、予算の作成とコスト分析管理だけを任せたい。どの請求ロールを選ぶか？",
+    "Billing Account Costs Managerロール。",
+    "Billing Account Administratorより権限を絞り、予算・アラート設定やコストレポート管理のみに役割を限定できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/billing/docs/how-to/billing-access"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "確約利用割引の選択",
+    "今後1〜3年間、Compute EngineやGKEなどで一定量以上の継続稼働が見込まれる。オンデマンド単価より利用料を大きく抑える契約方法は何か？",
+    "確約利用割引（Committed Use Discounts: CUD）を購入する。",
+    "リソースベースCUDや柔軟な支出ベース（Spend-based）CUDを契約することで、継続稼働する定常ワークロードの費用を大幅に割引できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/billing/docs/how-to/cuds-overview"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "導入前の月額コスト試算",
+    "想定するVM台数・ディスク容量・外向き通信量から、リソースを作成する前にGoogle Cloudの予想月額費用を見積もりたい。何を使うか？",
+    "Google Cloud Pricing Calculator（料金計算ツール）を使う。",
+    "リージョン、マシンタイプ、稼働時間、ストレージ種別を入力して概算コストを算出し、構成比較や予算申請の根拠にできる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/billing/docs/how-to/cost-estimator"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "共有VPCの役割分担",
+    "複数のアプリ開発プロジェクトにまたがって単一の管理されたVPCネットワークとサブネットを共有利用させたい。どのネットワーク構成を採用するか？",
+    "共有VPC（Shared VPC）を構成し、ホストプロジェクトとサービスプロジェクトを接続する。",
+    "ネットワークチームがホストプロジェクトでサブネットやファイアウォールを一元管理し、各アプリチームはサービスプロジェクトにVMやGKEを配置できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/vpc/docs/shared-vpc"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "限定公開のGoogleアクセス",
+    "外部IPを持たないVMからパブリックインターネットへ出さずにCloud StorageやBigQueryのAPIへ接続させたい。サブネットで何を有効にするか？",
+    "限定公開のGoogleアクセス（Private Google Access）を有効にする。",
+    "サブネット単位で有効化すると、外部IPなしのVMでもGoogle内部ネットワーク経由でGoogle APIおよびサービスのエンドポイントへ通信できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/vpc/docs/configure-private-google-access"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "GKE用セカンダリIP範囲",
+    "新規作成するVPCサブネットで後にGKEのVPCネイティブクラスタを展開する予定だ。ノード用プライマリ範囲に加えてサブネットへ何を事前設計するか？",
+    "Pod用およびService用のセカンダリIPv4範囲を設計する。",
+    "VPCネイティブクラスタではノードはプライマリ範囲、PodとServiceは重複しないセカンダリ範囲からエイリアスIPを取得する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/vpc/docs/subnets"
+    ]
+  ],
+  [
+    "d1",
+    "term",
+    "Cloud Shellの永続ストレージ",
+    "ブラウザ上のCloud Shellでセッションが終了し一時VMが破棄された後も、スクリプトや設定ファイルが保持される5GBの永続領域はどこか？",
+    "ホームディレクトリ（$HOME）。",
+    "Cloud ShellのVM自体は非アクティブ後に破棄されるが、$HOMEの5GB永続ディスクはセッション間で保持される。/tmp等のシステム領域は揮発する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/shell/docs/"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "gcloudの既定リージョン設定",
+    "gcloudコマンドでVMやディスクを作成するたび--zoneを指定する手間を省き、現在のCLI構成に既定の地域を保存したい。どの設定コマンドを使うか？",
+    "gcloud config set compute/zone（およびcompute/region）を実行する。",
+    "有効なconfigurationのcompute/zoneやcompute/regionプロパティに設定すると、以降のCompute系コマンドで既定値として参照される。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/sdk/docs/properties"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "gcloudへのkubectl導入",
+    "ローカル端末にGoogle Cloud CLIを導入した直後、GKE操作に必要なkubectlや認証プラグイン（gke-gcloud-auth-plugin）を追加したい。どう導入するか？",
+    "gcloud components installコマンドでコンポーネントを追加する。",
+    "追加ツール群はgcloud components installで導入でき、gcloud components updateで関連コンポーネントを一括更新できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/sdk/docs/components"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "複数プロジェクトの横断監視",
+    "本番・共有基盤・ネットワークなど複数プロジェクトのCloud Monitoring指標を一つの監視画面でまとめて可視化・アラート設定したい。何を構成するか？",
+    "監視用プロジェクトのMetrics Scopeに監視対象プロジェクトを追加する。",
+    "Metrics Scope（指標スコープ）に対象プロジェクトを紐付けると、スコーピングプロジェクト側から複数プロジェクトの時系列データを統合監視できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/monitoring/settings"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "クォータ使用率の事前監視",
+    "CPUや静的IPのクォータが上限に達して作成失敗する前に、使用率が80%を超えた時点で運用チームへ通知したい。どう備えるか？",
+    "Cloud Monitoringでクォータ使用率指標のアラートを設定し、必要に応じて引き上げ申請する。",
+    "エラー発生後の事後調査だけでなく、クォータ使用率メトリクスを監視して上限到達前にアラートを出し、余裕を持って増加申請を行う。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/docs/quotas"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "有効済みAPIの一覧確認",
+    "引き継いだプロジェクトで現在どのGoogle Cloud APIが有効化されており、他にどのAPIを利用できるかをCLIから確認したい。どのコマンドを使うか？",
+    "gcloud services list（--enabledまたは--available）を実行する。",
+    "Service Usage API経由でプロジェクト内の有効済みAPI一覧の取得や利用可能APIの検索、スクリプトによる一括有効化を行える。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/service-usage/docs/overview"
+    ]
+  ],
+  [
+    "d1",
+    "scenario",
+    "Cloud Identityでの組織ID管理",
+    "社内の既存ディレクトリで管理している社員とグループの増減をGoogle CloudのIAM管理に使うGoogleアカウントへ自動反映したい。どの基盤・仕組みと連携するか？",
+    "Cloud Identityで組織ディレクトリを構築し、プロビジョニングやGCDSで同期する。",
+    "入退社や異動に伴うアカウントとグループ所属の更新を自動化でき、Googleグループ単位のIAMロール運用と組み合わせて権限管理を簡素化できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/identity/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud Run functions",
+    "Cloud Storageへのファイル保存イベントをきっかけに、軽量な単一処理のコードだけをサーバーレスで自動実行したい。どの実行基盤を選ぶか？",
+    "Cloud Run functions（イベント駆動の関数実行）。",
+    "コンテナ一式を自作管理せずに単一関数をデプロイでき、Cloud StorageやPub/Subイベントに連動して自動スケール実行できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/functions/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "定期バッチのスケジューリング",
+    "毎日午前2時にCloud Run jobsやPub/Subトピックを確実に起動したい。常駐VMのcronを維持せずに実装するマネージドサービスは何か？",
+    "Cloud Schedulerで定期ジョブを構成する。",
+    "マネージドなcronスケジューラとしてHTTPターゲット、Cloud Run、Pub/Sub等へ時刻どおりにリクエストを発行でき、リトライも設定できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/scheduler/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "レート制御付き非同期実行",
+    "外部APIの呼び出し上限を超えないよう、非同期タスクの実行レート制限や遅延実行・再試行を細かく制御してHTTPワーカーへ渡したい。何を使うか？",
+    "Cloud Tasksのキューを構成する。",
+    "イベント通知配信のPub/Subとは異なり、Cloud Tasksは呼び出し先ターゲットを指定してディスパッチ速度やスケジュール遅延を直接制御できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/tasks/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "グローバル強整合性RDB",
+    "世界複数リージョンからの同時更新に対し、強い整合性（ACIDトランザクション）を保ったまま水平スケールするリレーショナルDBが必要だ。どれを選ぶか？",
+    "Cloud Spannerを採用する。",
+    "Cloud SQLは単一リージョン主系で垂直スケール中心であるのに対し、Spannerは複数リージョン構成と水平シャーディングによる強整合SQLを提供する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/spanner/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "超低遅延の時系列NoSQL",
+    "数百万台のIoT機器から毎秒届く時系列センサー値を単一キーでミリ秒単位に読み書きし、ペタバイト規模へ拡張したい。どのDBを選ぶか？",
+    "Cloud Bigtableを採用する。",
+    "ワイドカラム型NoSQLで高スループット・低遅延の単一キー参照や時系列書き込みに向く。SQL分析用のBigQueryやモバイル向けFirestoreとは用途が異なる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/bigtable/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "インメモリキャッシュの配置",
+    "頻繁に参照される商品マスタやセッション情報をメモリ上に置き、Cloud SQLへの負荷と応答遅延を1ミリ秒未満に抑えたい。どのサービスを使うか？",
+    "Memorystore（for Redis / Valkey）を配置する。",
+    "フルマネージドのインメモリデータストアによりVPC内部から高速にキャッシュへアクセスでき、バックエンドDBの読み取り負荷を軽減できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/memorystore/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "共有ファイルシステム(NFS)",
+    "複数のCompute Engine VMやGKE Podから同時に同じディレクトリへPOSIX互換のNFSとしてマウントし、ファイルを共有読み書きしたい。何を使うか？",
+    "Filestore（マネージドNFS）を作成する。",
+    "標準の永続ディスクは複数VMからの同時読み書き共有に適さず、Cloud StorageはPOSIXファイルシステムではないため、共有ファイルにはFilestoreを使う。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/filestore/docs"
+    ]
+  ],
+  [
+    "d2",
+    "term",
+    "Persistent DiskとLocal SSD",
+    "Compute EngineでVM停止後もデータを保持する永続ブロックストレージと、物理ホスト直結で超低遅延だがVM停止時にデータが消える一時領域はそれぞれ何か？",
+    "永続保存はPersistent Disk（またはHyperdisk）、一時高速領域はLocal SSD。",
+    "Local SSDは高IOPS・低遅延なスクラッチ用途に向くが、VM停止やホスト障害でデータが揮発するため永続データには使えない。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/disks"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Storageクラスのコスト最適化",
+    "法令対応で7年間保管し、年に1回未満しか読み出さない監査アーカイブをCloud Storageへ保存する。最も保存単価を抑えられるストレージクラスは何か？",
+    "Archiveクラスを選択する。",
+    "Nearline（月1回程度）、Coldline（四半期に1回程度）、Archive（年1回未満）は保管単価が下がる一方、最低保管日数（Archiveは365日）未満の削除等には早期削除料金がかかる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/storage/docs/storage-classes"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Storageロケーション設計",
+    "同一リージョンのGKEから低遅延かつリージョン間転送料なしで読むバケットと、複数地域に地理的冗長化したいバケットがある。ロケーションをどう分けるか？",
+    "低遅延重視はリージョン、地理的冗長化重視はデュアルリージョンまたはマルチリージョンを選ぶ。",
+    "Compute処理と同じリージョンにバケットを置くと遅延と地域間通信費を抑えられる。広域の可用性要件にはデュアル/マルチリージョンを選択する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/storage/docs/locations"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "マシンファミリーの適材適所",
+    "コスト重視の標準的なWebアプリ用VMと、大規模なインメモリデータベースを載せる高メモリVMをそれぞれ構成したい。マシンファミリーをどう選ぶか？",
+    "標準用途はE2（汎用コスト最適化）、大容量メモリ用途はM2またはM3（メモリ最適化）を選ぶ。",
+    "汎用（E2/N2）、コンピューティング最適化（C2/C3）、メモリ最適化（M2/M3）、アクセラレータ最適化（G2/A2）をワークロードのボトルネックに応じて選定する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/machine-resource"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "起動スクリプトによる初期化",
+    "MIGで新規VMが自動起動するたび、OS起動直後に必要なパッケージ導入とエージェント設定を自動で済ませたい。テンプレートのどこに設定を記述するか？",
+    "インスタンスメタデータにstartup-scriptを設定する。",
+    "手動SSHを行わずに起動時の初期構成を実行できる。さらにスケールアウト時間を短縮したい場合は事前構築したカスタムイメージを併用する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/startupscript"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "カスタムイメージの事前作成",
+    "起動スクリプトでのソフト導入に毎回10分かかり、オートスケール時の立ち上がりが間に合わない。新規VMの起動時間を短縮する改善策は何か？",
+    "必要なソフト導入済みのVMからカスタムイメージを作成し、テンプレートに指定する。",
+    "パッケージ導入や設定済みのゴールデンイメージを使うことで、起動時のビルド時間を削ってスケールアウトの応答性を高められる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/images/create-custom-image"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "GKE Service種別の選定",
+    "GKEクラスタ内でバックエンドPod群を他Podからのみ内部公開し、外部からのHTTP(S)通信はURLパス単位で振り分けて公開したい。どう構成するか？",
+    "バックエンドはClusterIP Serviceにし、外部公開にはIngressまたはGateway APIを使う。",
+    "ClusterIPはクラスタ内部IPのみを発行して外部公開せず、IngressやGateway APIでL7のURLパス・ホスト別ルーティングとTLS終端を行える。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/gateway-api"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "専用ノードプールへのPod隔離",
+    "GPU搭載の専用ノードプールへは推論用Podだけを配置し、通常のWeb Podが誤って載らないようにしたい。GKEでどの制御を組み合わせるか？",
+    "専用ノードプールにTaintを付け、推論用PodにTolerationとNodeSelector（またはNodeAffinity）を設定する。",
+    "TaintとTolerationで他Podのスケジュールを拒否しつつ、NodeSelector/Affinityで推論Podを確実にGPUノードへ誘導できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/how-to/workload-separation"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "GKE VPCネイティブ通信",
+    "オンプレミスや同一VPC内のVMから、NATを介さずGKEのPod IPへ直接ルーティングできるようにしたい。クラスタのネットワーク方式は何を選ぶか？",
+    "VPCネイティブクラスタ（エイリアスIP使用）を選択する。",
+    "PodにVPCサブネットのセカンダリ範囲からIPを割り当てるため、VPC内でネイティブに到達可能となりルートベースクラスタより拡張性も高い。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/vpc-native-cluster"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "GKE 限定公開クラスタ",
+    "セキュリティ要件によりGKEノードへパブリックIPを一切付与せず、ノードは社内VPC内のみで通信させたい。クラスタ構成は何を選ぶか？",
+    "限定公開クラスタ（Private Cluster / Private Nodes）を構成する。",
+    "ノードが外部IPを持たないためインターネットからの直接アクセスを遮断でき、Google APIへの通信にはPrivate Google Accessが使われる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/how-to/private-clusters"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "L7とL4ロードバランサの選定",
+    "URLパスに基づく振り分けやCloud CDN連携が必要なWebサービスと、送信元IPを維持したままUDP通信を捌きたいサービスがある。LBをどう選ぶか？",
+    "Webは外部Application Load Balancer、UDP透過は外部パススルーNetwork Load Balancerを選ぶ。",
+    "L7のHTTP(S)制御やCDN連携にはApplication LB、非HTTPプロトコルや元IP保持のL4負荷分散にはPassthrough Network LBが適する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/load-balancing/docs/choosing-load-balancer"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud CDNによる静的配信高速化",
+    "世界中の利用者がCloud Storageバケット内の画像や動画へアクセスする際の遅延とオリジンからのデータ転送負荷を減らしたい。何を有効にするか？",
+    "外部Application Load BalancerのバックエンドバケットでCloud CDNを有効にする。",
+    "Googleのエッジ拠点へ静的コンテンツをキャッシュすることで応答速度を向上させ、オリジンからのデータ読み出し負荷を抑えられる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/cdn/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud DNSのプライベートゾーン",
+    "特定VPC内のVM同士がdb.internal.exampleのような独自内部ドメイン名で通信し、インターネットからは名前解決できないようにしたい。何を作るか？",
+    "Cloud DNSで対象VPCに紐付けたプライベートマネージドゾーンを作成する。",
+    "パブリックゾーンとは分離されたVPC内部専用のDNS解決を提供でき、オンプレミス連携向けの転送ポリシーも構成できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/dns/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "VPCピアリングの非推移性",
+    "VPC-AとVPC-B、VPC-BとVPC-CをそれぞれVPCネットワークピアリングで接続した。この構成でVPC-AからVPC-Cへ直接通信できるか？",
+    "できない。VPCピアリングは推移的ではないため、AとCの間も直接ピアリングする必要がある。",
+    "ピアリングは1対1の直結関係のみ有効であり、中間VPCを経由した転送は行われない。拠点増時は直接メッシュやハブ構成を検討する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/vpc/docs/vpc-peering"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "大容量専用線ハイブリッド接続",
+    "オンプレミスから10Gbps級の大容量データを低遅延・高SLAでVPCへ送り続けたい。パブリックインターネット経由のVPNに代わる接続方式は何か？",
+    "Cloud Interconnect（DedicatedまたはPartner Interconnect）を導入する。",
+    "インターネット経路を避けた物理接続により安定した広帯域・低遅延を実現でき、必要に応じてVLANアタッチメント上で暗号化も併用できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/interconnect/docs/concepts/overview"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud Routerによる動的経路交換",
+    "オンプレミスとHA VPNを接続する際、拠点側のサブネット追加を手動ルート更新なしで自動反映し、障害時にも自動で別経路へ切り替えたい。何を使うか？",
+    "Cloud Routerを配置してBGPで動的ルーティングを構成する。",
+    "静的ルートと異なり、Cloud Routerはオンプレミス側ルータとBGPで経路情報を自動交換し、リンク障害時の自動フェイルオーバーに対応する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/router/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "ネットワークタグとファイアウォール",
+    "同じサブネット内にWebサーバとDBサーバが混在している。インターネットからのHTTPS（443）許可をWebサーバVMだけに限定するにはどう設定するか？",
+    "Web用VMに特定のネットワークタグ（または専用SA）を付け、ファイアウォールルールのターゲットに指定する。",
+    "サブネット全体や全インスタンス対象にするとDBサーバまで通信が許可されるため、タグまたはサービスアカウントで適用対象を絞る。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/vpc/docs/firewalls"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud RunからのVPC内部接続",
+    "Cloud Runサービスから外部IPを持たないCloud SQL（プライベートIPのみ）へ直接通信させたい。追加のネットワーク送信設定は何を選ぶか？",
+    "Cloud RunでDirect VPC Egress（またはServerless VPC Accessコネクタ）を構成する。",
+    "サーバーレス基盤からVPC内のプライベートIPへ到達できるようになり、データベースをインターネットへ公開せずに済む。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/run/docs/configuring/vpc-direct-vpc"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "TerraformによるIaC状態管理",
+    "複数人のエンジニアがTerraformで同じGoogle CloudプロジェクトのVPCやGKEを管理する。状態ファイル（tfstate）の競合や破損を防ぐ構成は何か？",
+    "Cloud StorageバケットをTerraformのリモートバックエンドに指定し、バージョニングを有効化する。",
+    "ローカルPCにtfstateを置くとチーム間で状態が乖離するため、GCSバックエンドで状態ロックと変更履歴の保全を一元管理する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/docs/terraform"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Infrastructure Managerでの自動構築",
+    "Terraform構成（HCL）をそのまま使いつつ、状態管理や実行環境そのものの運用も含めてGoogle Cloud側のマネージドサービスに任せたい。何を使うか？",
+    "Infrastructure Managerを利用する。",
+    "自前でCI上のTerraform実行環境や状態ストレージを個別に維持せず、TerraformデプロイメントとステートをGoogle Cloud上で一元管理できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/infrastructure-manager/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud Buildでのイメージビルド",
+    "Gitリポジトリへのプッシュをトリガーに、Dockerfileからコンテナイメージを自動ビルドしてArtifact Registryへ登録したい。使うCIサービスは何か？",
+    "Cloud Buildのビルドトリガーを構成する。",
+    "cloudbuild.yaml等に基づきサーバーレスでテストとイメージビルドを実行し、脆弱性スキャンや後続のCloud Deployへつなげられる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/build/docs"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "BigQueryクラスタリングの併用",
+    "日付パーティション化されたBigQueryテーブルに対し、毎回特定のcustomer_idで絞り込むクエリのスキャン量と処理時間をさらに減らしたい。どう設計するか？",
+    "customer_id列でテーブルをクラスタリングする。",
+    "パーティション分割とクラスタリングを併用すると、ブロック単位のソート・プルーニングにより高カーディナリティ列での絞り込みがさらに効率化される。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/bigquery/docs/clustered-tables"
+    ]
+  ],
+  [
+    "d2",
+    "scenario",
+    "Cloud Storage外部データの直接参照",
+    "Cloud Storage上の大量のParquetファイルをBigQueryストレージへコピー・ロードせずに、一時的または横断的にSQLで直接参照したい。どの機能を使うか？",
+    "BigQueryの外部テーブル（またはBigLakeテーブル）を作成する。",
+    "データを複製せずCloud Storage上のファイルを直接クエリでき、BigLakeを使えばきめ細かなアクセス制御やメタデータキャッシュも利用できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/bigquery/docs/external-data-sources"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "IAP経由のSSH接続",
+    "外部IPを持たないCompute EngineのVMへ、踏み台サーバを立てずにローカル端末から安全にSSH接続したい。どの方法で接続するか？",
+    "IAP TCPフォワーディング（gcloud compute ssh --tunnel-through-iap）を使う。",
+    "35.235.240.0/20からのTCP:22許可とIAP-secured Tunnel Userロールを付与することで、外部IPやVPNなしに安全にSSHできる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/connect/iap-ssh"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "スナップショットスケジュール",
+    "本番VMの永続ディスクについて、毎日深夜に自動バックアップを取得し14日間だけ保持したい。どの仕組みを構成するか？",
+    "スナップショットスケジュール（リソースポリシー）を作成してディスクへアタッチする。",
+    "手動スナップショットや自前cronスクリプトを使わずに、取得頻度・開始時刻・最大保持日数を宣言的に自動管理できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/disks/scheduled-snapshots"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "永続ディスクのオンライン拡張",
+    "稼働中VMの永続ディスク容量をCloud Consoleから100GBから200GBへ拡張したが、OS上のdfコマンドでは増えた容量が見えない。次に何を行うか？",
+    "VM内のOS上でパーティションとファイルシステムを拡張する。",
+    "Compute Engineでのディスク拡張はブロック容量を増やすのみであり、OS側でgrowpartやresize2fs / xfs_growfs等を実行する必要がある。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/disks/resize-persistent-disk"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "シリアルコンソールによる復旧調査",
+    "OS設定変更後にVMへSSH接続できなくなった。ネットワークやSSHデーモンの起動エラーをコンソール画面から確認したい。何を見るか？",
+    "VMのシリアルポート出力（または対話型シリアルコンソール）を確認する。",
+    "SSHデーモンが起動していない状態でも、ブートログやカーネルメッセージをシリアルコンソールから確認して原因を特定できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/instances/interacting-with-serial-console"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "ホストメンテナンス時のVM挙動",
+    "GPUを接続したCompute Engine VMでメンテナンスポリシーを設定しようとしたが、ライブマイグレーションを選べない。どのような動作になるか？",
+    "メンテナンス時にVMが一度停止され、必要に応じて再起動される（TERMINATE）。",
+    "通常のCPUのみVMは無停止でライブマイグレーションできるが、GPUやLocal SSD付きなど一部構成はホスト保守時に停止・再起動が走る。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/instances/live-migration-process"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "VMの稼働スケジュール管理",
+    "平日の業務時間（9時〜19時）だけ動かし夜間と休日は自動停止させたい開発用VMがある。OS内のcron以外でどう自動化するか？",
+    "Compute Engineのインスタンススケジュール（リソースポリシー）を設定する。",
+    "開始・停止のcronスケジュールとタイムゾーンを指定してVMへ適用でき、待機時のコンピューティング課金を削減できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/instances/schedule-instance-start-stop"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "GKEクラスタ認証情報の取得",
+    "ローカル環境やCloud Shellから新しく作成したGKEクラスタへkubectlで接続したい。最初に実行するgcloudコマンドは何か？",
+    "gcloud container clusters get-credentialsを実行する。",
+    "指定クラスタの接続先と認証プラグイン設定がローカルのkubeconfigに書き込まれ、現在のコンテキストが切り替わる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/how-to/deploying-workloads"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "GKEロールアウトの切り戻し",
+    "GKEのDeploymentを新イメージへ更新した直後にエラーが多発した。即座に直前の安定版リビジョンへ戻すkubectlコマンドは何か？",
+    "kubectl rollout undo deploymentを実行する。",
+    "Kubernetesが保持するReplicaSetの履歴を使って迅速に前リビジョンへ切り戻せる。状態確認にはkubectl rollout statusを使う。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/how-to/deploying-workloads"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "ImagePullBackOffの切り分け",
+    "GKEへ新しいPodをデプロイしたが、ステータスがImagePullBackOffから進まない。kubectl describe podで確認すべき代表的原因は何か？",
+    "イメージ名・タグの誤り、またはノード用SAのArtifact Registry読み取り権限不足を確認する。",
+    "クラスタノードがArtifact Registry（別プロジェクト含む）からイメージを取得できない場合、ImagePullBackOffやErrImagePullが発生する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/troubleshooting"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "CrashLoopBackOffとOOMKilled調査",
+    "GKEのPodが起動と再起動を繰り返しCrashLoopBackOffになった。終了理由がメモリ不足（OOMKilled）か起動失敗かを見分ける手順は？",
+    "kubectl describe podでLast State（Exit Code 137やReason）を見、kubectl logs --previousで直前ログを見る。",
+    "現在稼働中のコンテナでは直前のクラッシュログが消えているため、--previousフラグとPodイベント・終了状態を確認する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/troubleshooting"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "ノード保守時のPod退避制御",
+    "GKEノードのアップグレードやメンテナンスで複数ノードが同時に停止され、Webサービスの稼働Pod数が一時的にゼロになるのを防ぎたい。何を設定するか？",
+    "PodDisruptionBudget（PDB）を定義して最小稼働数や最大同時停止数を指定する。",
+    "PDBを設定すると、ノードのドレインや自動アップグレードなどの自発的中断において最小限のPod稼働数が維持されるよう制御される。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/how-to/disruption-ready"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "Vertical Pod Autoscalerの役割",
+    "GKEでPodのレプリカ数ではなく、実使用量に基づきコンテナのCPUやメモリ要求量（requests）を自動調整または推奨値提示する機能は何か？",
+    "Vertical Pod Autoscaler（VPA）。",
+    "レプリカ台数を増減するHPAとは異なり、VPAは単一Podあたりのリソース要求値を最適化する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kubernetes-engine/docs/concepts/verticalpodautoscaler"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Cloud Runのコールドスタート抑制",
+    "トラフィックが少ない時間帯でも、Cloud Runサービスの初回アクセス応答時間を安定させたい。サービス設定で何を調整するか？",
+    "最小インスタンス数（min-instances）を1以上に設定する。",
+    "アイドル時も指定数のインスタンスをウォーム待機させ、コールドスタートを回避する。コスト上限管理には最大インスタンス数も併用する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/run/docs/configuring/min-instances"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Cloud Runの同時実行数調整",
+    "Cloud Runの1コンテナがメモリを多く使う処理を行っており、1インスタンスに複数リクエストが同時到着するとメモリ不足になる。何を変更するか？",
+    "最大同時実行数（concurrency）を1または小さい値に引き下げる。",
+    "デフォルトでは1インスタンスが複数リクエストを並列処理するため、メモリ集約処理では同時実行数を絞って安定稼働させる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/run/docs/configuring/concurrency"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Cloud Storageの高速並列転送",
+    "ローカルサーバにある数千個のログファイルや数GBの大容量ファイルをCLIでCloud Storageへ高速アップロードしたい。現行の推奨CLIはどれか？",
+    "gcloud storage cp（またはrsync）コマンドを使う。",
+    "gcloud storageは並列処理やマルチスレッドが標準で最適化されており、従来のgsutilより高速かつ一貫した操作性を提供する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/storage/docs/discover-object-storage-gcloud"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "別クラウドや定期同期による移行",
+    "Amazon S3や別バケットにある数十TBのデータを、VMを経由せずマネージドかつ定期的にCloud Storageへコピーしたい。何を使うか？",
+    "Storage Transfer Serviceで転送ジョブを構成する。",
+    "転送用VMの構築・運用なしに、AWS S3・Azure・HTTPS・他バケットからの一括移行や日次差分同期を自動化できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/storage-transfer/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "誤削除オブジェクトの復旧",
+    "バージョニングを無効にしていたCloud Storageバケットから重要なファイルを誤って削除した。7日以内であれば復旧に使える保護機能は何か？",
+    "Soft Delete（削除復元可能）機能からオブジェクトを復元する。",
+    "Soft Deleteが有効な保持期間内であれば、削除されたオブジェクトが内部的に保持されておりgcloud storage restore等で戻せる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/storage/docs/soft-delete"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "期間限定の安全な外部共有",
+    "Googleアカウントを持たない取引先に、非公開バケット内の特定の請求書PDFだけを1時間限定でダウンロードさせたい。バケットを公開せずどう実現する？",
+    "対象オブジェクトの署名付きURL（Signed URL）を発行する。",
+    "IAMロールやバケット全体の公開を行わずに、期限付きの暗号署名入りURLを発行して限定的な読み取り・書き込みを許可できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/storage/docs/using-signed-urls"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Cloud SQLの安全な接続方法",
+    "社内端末やGKEコンテナからCloud SQLへ接続する際、許可IPリストの手動管理やクライアント証明書の配布を避けたい。何を使うか？",
+    "Cloud SQL Auth Proxy（または言語用コネクタ）経由で接続する。",
+    "IAMに基づく認証とTLS暗号化トンネルを自動で提供するため、固定IPの許可リスト運用なしで安全に接続できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/sql/docs/postgres/sql-proxy"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "Cloud SQLのディスク枯渇予防",
+    "データ増加が激しいCloud SQLインスタンスでディスク容量不足による停止を防ぎ、さらに更新再起動を業務時間外へ限定したい。何を設定するか？",
+    "ストレージの自動増量（automatic storage increase）とメンテナンスウィンドウを設定する。",
+    "空き容量がしきい値を下回ると自動でディスク拡張され停止を防げる。ただし一度増えた容量の縮小は容易でない点に留意する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/sql/docs/postgres/edit-instance"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "外部からのWeb死活監視",
+    "自社APIのHTTPSエンドポイントが世界の複数地域から正常に200応答を返しているか定期的にチェックし、失敗時に通知したい。どの機能を使うか？",
+    "Cloud Monitoringの稼働時間チェック（Uptime Check）を設定する。",
+    "Googleの世界各地のプローバーからHTTP/HTTPS/TCPの到達性と応答内容を定期検証し、アラートポリシーと連動できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/monitoring/uptime-checks"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "ログ件数からのアラート化",
+    "アプリケーションのログに「PaymentTimeout」が5分間で10回以上出力されたらアラートを出したい。Cloud LoggingとMonitoringをどう繋ぐか？",
+    "ログベースの指標（Log-based Metric）を作成し、その指標にアラートポリシーを設定する。",
+    "Cloud Loggingのクエリ条件に一致したログ出現回数や抽出値を時系列メトリクス化することで、ダッシュボード表示や閾値アラートに利用できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/logging/docs/logs-based-metrics"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "計画メンテナンス中のアラート抑制",
+    "深夜のデータベースメンテナンス中に想定内の切断アラート通知が当番へ飛ぶのを一時的に止めたい。既存のアラートポリシーを削除せずに行う操作は何か？",
+    "Cloud Monitoringのスヌーズ（Snooze）を作成する。",
+    "期間と対象アラートポリシーを指定してスヌーズを設定すると、設定変更や削除をせずに指定時間だけインシデント作成と通知を抑止できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/monitoring/alerts/snooze"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "不要ログ取り込み費の削減",
+    "開発環境のヘルスチェック成功ログやDEBUGログが大量でCloud Loggingの取り込み課金がかさんでいる。設定で取り込み量を減らすにはどうするか？",
+    "_Defaultログバケット等で除外フィルタ（Exclusion Filter）を設定する。",
+    "指定条件に一致するログの保存・取り込みを除外（またはサンプリング）して費用を抑えられる。なおログシンクは除外評価前に転送される。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/logging/docs/exclusions"
+    ]
+  ],
+  [
+    "d3",
+    "term",
+    "分散トレースによる遅延特定",
+    "Cloud RunからPub/Sub、バックエンドAPIと複数サービスをまたぐリクエスト1件の中で、どの呼び出し区間がボトルネックかを可視化するツールは何か？",
+    "Cloud Trace。",
+    "リクエストごとのスパン（処理区間）の所要時間を時系列で可視化し、外部API待ちや特定サービス内の遅延箇所を特定できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/trace/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "本番アプリのCPU消費箇所分析",
+    "本番GKE上で動くGoやJavaサービスのCPU使用率とメモリ割り当てが常に高く、どの関数・コード行が負荷源か低オーバーヘッドで継続解析したい。何を使うか？",
+    "Cloud Profilerを導入する。",
+    "本番環境でも低負荷でサンプリングプロファイルを収集し、フレームグラフからCPUやヒープを多く消費するメソッドを特定できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/profiler/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "例外・スタックトレースの集約",
+    "複数VMやCloud Runから出力される同じ例外スタックトレースを自動的にグループ化し、新しいエラー種別の出現を検知したい。何を使うか？",
+    "Error Reportingを利用する。",
+    "Cloud Loggingへ出力された例外情報を自動解析・集約し、発生回数や影響バージョン、初回発生エラーの通知を一元確認できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/error-reporting/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "通信経路の事前疎通診断",
+    "サブネット間のVM通信やVPN越しの接続が通らない。実際のパケット送信やVMログインをせずに、ルートとファイアウォール設定をトレースして遮断理由を調べる機能は？",
+    "Network Intelligence CenterのConnectivity Testsを実行する。",
+    "送信元・宛先・ポートを指定するとVPC構成やファイアウォール・ルートを静的に解析し、どのルールや設定でドロップされるかを特定する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/network-intelligence-center/docs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "サブネット通信量とドロップ調査",
+    "VPC内でどのVM同士が大量のネットワーク通信（トップトーカー）を発生させているか調査し、通信パターンを分析したい。サブネットで有効にする機能は何か？",
+    "VPCフローログ（VPC Flow Logs）を有効にする。",
+    "サブネットを通過するVMの送受信フローがサンプリング記録され、Cloud LoggingやBigQueryへ送って帯域消費や異常通信を分析できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/vpc/docs/using-flow-logs"
+    ]
+  ],
+  [
+    "d3",
+    "scenario",
+    "BigQueryクエリの実行前見積り",
+    "巨大なテーブルに対するSQLクエリを実行する前に、構文エラーの有無と課金対象になるスキャン予定バイト数を課金なしで調べたい。何を行うか？",
+    "クエリのドライラン（--dry_runまたはコンソールのバリデータ）を実行する。",
+    "ドライランはデータを読み取らずに検証とバイト数見積りのみを返すため、想定外の高額スキャンを実行前に防げる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/bigquery/docs/dry-run-queries"
+    ]
+  ],
+  [
+    "d4",
+    "term",
+    "基本ロールを避ける理由",
+    "IAMのOwner・Editor・Viewerといった基本ロール（Basic roles）を本番環境で使うのが推奨されない理由は何か？",
+    "すべてのGoogle Cloudサービスに跨がる数千の広範な権限を含み、最小権限の原則に反するため。",
+    "本番環境ではサービス・操作別に権限が絞られた事前定義ロール（Predefined role）やカスタムロールを優先して使用する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/iam/docs/understanding-roles"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "IAM Denyポリシーの優先",
+    "上位の組織やフォルダから管理者ロールが継承されていても、本番プロジェクトで特定リソースの削除権限だけは全員から確実に禁止したい。どの仕組みを使うか？",
+    "IAM拒否ポリシー（Deny Policy）を設定する。",
+    "Allowポリシーと独立して評価され、Denyルールに一致した権限はどの階層でAllowされていても常に拒否される。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/iam/docs/deny-policies"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "IAM Conditionsによる期限付き付与",
+    "外部ベンダーの支援担当者へ特定バケットの参照権限を今週金曜18時までだけ与え、期限後に自動失効させたい。ロールバインディングに何を追加するか？",
+    "IAM Conditionsで有効期限（request.timeの条件式）を指定する。",
+    "条件付きバインディングを使うことで、人手によるロール削除忘れを防ぎ、時刻やリソース名・タグ等の属性に応じたアクセス制御を実現できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/iam/docs/conditions-overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "一時的な特権昇格(PAM)",
+    "運用担当者は平時は閲覧権限のみとし、緊急障害時だけ理由入力と承認を経て一定時間だけ管理者ロールを取得できるようにしたい。何を使うか？",
+    "Privileged Access Manager（PAM）のエンタイトルメントを構成する。",
+    "常時特権を付与するリスクをなくし、Just-in-Timeで承認と監査ログ付きの一時的権限昇格を実施できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/iam/docs/privileged-access-manager-overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "サービスアカウントの割り当て権限",
+    "開発者が専用サービスアカウントをVMやCloud Runに紐付けてデプロイしようとして権限エラーになった。開発者へそのSAに対して付与すべきロールは何か？",
+    "Service Account User（roles/iam.serviceAccountUser）ロール。",
+    "開発者に過剰なプロジェクトOwner権限を与えなくても、特定のサービスアカウントをリソースへアタッチできる範囲を絞って許可できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/iam/docs/service-accounts"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "サービスアカウント鍵作成の禁止",
+    "組織内のどのプロジェクトでも、長期有効なJSON形式のサービスアカウント鍵ファイルを新規作成できないよう一括制限したい。どの組織ポリシーを強制するか？",
+    "constraints/iam.disableServiceAccountKeyCreationを適用する。",
+    "漏えいリスクの高い長期JSON鍵の発行を組織全体で防ぎ、メタデータサーバやWorkload Identity Federationの短期認証へ統一できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/resource-manager/docs/organization-policy/overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "デフォルトSAの過剰権限対策",
+    "新規プロジェクトでCompute Engine APIを有効化すると自動作成されるデフォルトSAにEditorロールが付くのを防ぎたい。組織ポリシーで何を適用するか？",
+    "constraints/iam.automaticIamGrantsForDefaultServiceAccountsを適用する。",
+    "デフォルトSAへの自動Editor付与を止め、ワークロードごとに最小権限を付けた専用サービスアカウントを作成する運用を徹底できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/iam/docs/service-accounts"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Data Access監査ログの有効化",
+    "誰がCloud Storageの機密オブジェクトを読み取ったか、また誰がBigQueryのデータを参照したかを記録したい。どの監査ログ設定を有効にする必要があるか？",
+    "Cloud Audit Logsのデータアクセス（Data Access）監査ログを有効にする。",
+    "管理アクティビティログは常時有効だが、データ読み取り等を記録するData Accessログは既定で無効であり、対象サービスを選んで有効化する（課金対象）。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/logging/docs/audit"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "過剰権限の自動検出と縮小",
+    "数十人のメンバーに付与した事前定義ロールのうち、過去90日間に実際には使われていない権限を特定し、より狭いロールへ見直したい。何を使うか？",
+    "IAM Recommender（ロールの推奨事項）を確認する。",
+    "実際のアクセス履歴を分析して不要な権限を持つプリンシパルを検出し、最小権限に近い代替ロールやカスタムロールを提案してくれる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/policy-intelligence/docs/role-recommendations-overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "CMEKと鍵のローテーション",
+    "Cloud SQLとCloud Storageの暗号鍵を自社管理（CMEK）にし、90日ごとに鍵を自動ローテーションした。ローテーション前に保存したデータは読めるか？",
+    "読める。既存の鍵バージョンが有効のまま保持され復号に使われるため。",
+    "Cloud KMSのローテーションは新しい暗号鍵バージョンをプライマリにする操作であり、旧バージョンを無効化・破棄しない限り既存データも復号できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/kms/docs/key-rotation"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "CMEKとCSEKの鍵管理境界",
+    "Cloud KMSにも暗号鍵を保存せず、自社オンプレミスで保管した生鍵をAPIリクエストの都度渡してCloud Storageを暗号化したい。どの方式を使うか？",
+    "顧客指定の暗号鍵（CSEK: Customer-Supplied Encryption Keys）を使う。",
+    "Google側で鍵を保管するCMEKと異なり、CSEKは利用者が鍵を保持するため鍵紛失時はGoogleでも復号できない点に注意する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/storage/docs/encryption/customer-supplied-keys"
+    ]
+  ],
+  [
+    "d4",
+    "term",
+    "VPC Service Controlsの境界防御",
+    "仮にIAM権限を持つ認証情報が漏えいしても、指定したマネージドサービス境界の外へCloud StorageやBigQueryのデータを持ち出せないようにする仕組みは何か？",
+    "VPC Service Controls（サービス境界）。",
+    "IAMがアイデンティティ単位の制御であるのに対し、VPC Service ControlsはサービスAPI境界を築きデータ持ち出しリスクを軽減する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/vpc-service-controls/docs"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Cloud ArmorによるWAF防御",
+    "外部Application Load Balancer配下のWebサイトを、SQLインジェクションやXSS攻撃、特定国からの異常な連続アクセスから保護したい。どのセキュリティポリシーを使うか？",
+    "Cloud Armorのセキュリティポリシーをバックエンドサービスに適用する。",
+    "エッジでIP拒否・地域制限・事前設定済みWAFルール・レート制限を評価し、不正トラフィックがバックエンドへ届く前に遮断できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/armor/docs/security-policy-overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "IAPによるWebアプリの認証保護",
+    "Compute Engine上の社内管理画面を外部Application LB越しに社員へ公開する際、VPNなしでGoogleアカウント認証と端末・IP条件の認可を強制したい。何を使うか？",
+    "Identity-Aware Proxy（IAP）を有効にしてアクセスを認可する。",
+    "アプリ自体に認証機構を作り込まずに、LB前段でユーザーIDとアクセスコンテキストを検証してからバックエンドへ通せる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/iap/docs"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Cloud Storageの公開防止強制",
+    "うっかりallUsersやallAuthenticatedUsersに権限を付けてバケットをインターネット公開してしまう事故を根本的に防ぎたい。どの設定を使うか？",
+    "Public Access Prevention（公開アクセスの防止）を強制する。",
+    "バケット単位の設定または組織ポリシー制約（constraints/storage.publicAccessPrevention）により、公開バインディングやACLをブロックできる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/storage/docs/public-access-prevention"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "VM外部IP付与の組織禁止",
+    "開発者が誤ってパブリックIP付きのCompute Engine VMを作成し外部へ直接晒すのを防ぎ、通信をCloud NATやLB経由に統一したい。どの組織ポリシー制約を使うか？",
+    "constraints/compute.vmExternalIpAccessを制限（Deny all）する。",
+    "外部IPを持つVMの作成自体をポリシーで抑止し、必要な接続にはIAPやCloud NATを使わせる設計を強制できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/resource-manager/docs/organization-policy/overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "Shielded VMによる改ざん検知",
+    "Compute Engine VMのブートローダーやカーネルがルートキット等で改ざんされていないかを起動時に検証・検知したい。どのVMセキュリティ機能を有効にするか？",
+    "Shielded VM（セキュアブート、vTPM、整合性モニタリング）を有効にする。",
+    "ファームウェアからOS起動までの暗号的検証とブート整合性の継続監視により、永続的なブートレベルマルウェアを検知・防御できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/compute/docs/instances/shielded-vm/shielded-vms"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "コンテナ脆弱性スキャン",
+    "Artifact Registryへプッシュされたコンテナイメージに既知のOSやパッケージ脆弱性（CVE）が含まれていないか自動検査したい。どの機能を使うか？",
+    "Artifact Analysisのオンデマンドまたは自動脆弱性スキャンを有効にする。",
+    "プッシュ時にOSパッケージ等のCVEを検出でき、後段のBinary Authorizationと組み合わせれば重大な脆弱性を含むデプロイも阻止できる。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/artifact-analysis/docs"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "信頼済みイメージのみのGKE配備",
+    "CIのテストと脆弱性チェックを通過して署名されたコンテナイメージだけを本番GKEクラスタへデプロイ許可したい。どの仕組みを使うか？",
+    "Binary Authorizationを有効にして認証者（Attestor）の署名検証を要求する。",
+    "ポリシーで指定した承認・署名を欠くイメージのPod作成をアドミッション時点でブロックし、未検証コンテナの稼働を防ぐ。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/binary-authorization/docs/overview"
+    ]
+  ],
+  [
+    "d4",
+    "scenario",
+    "サービスエージェント権限の注意",
+    "GKEやCloud KMS連携などでGoogle Cloudサービスが内部動作する際、誤ってGoogle管理のサービスエージェントからロールを削除した。どんな影響と対処が必要か？",
+    "当該サービスがKMS鍵アクセスやVPC作成等の自動処理に失敗するため、必要なサービスエージェントロールを復元する。",
+    "service-<project-number>@...形式のGoogle管理エージェントには専用権限が必要であり、最小権限整理時も不用意に削除しないよう注意する。",
+    [
+      "https://services.google.com/fh/files/misc/associate_cloud_engineer_exam_guide_english.pdf",
+      "https://cloud.google.com/iam/docs/service-agents"
+    ]
+  ]
+]
