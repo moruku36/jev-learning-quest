@@ -359,7 +359,7 @@ function initFilterPills() {
   selectPill('claudeCoursePills', STATE.conditions.claudeCourse);
   const countSelect = document.getElementById('studyCount');
   const savedCount = Number(storageGet('jlq.studyCount'));
-  STATE.conditions.count = [5,10,20,30,50,100].includes(savedCount) ? savedCount : 20;
+  STATE.conditions.count = [1,5,10,20,30,50,100].includes(savedCount) ? savedCount : 20;
   countSelect.value = String(STATE.conditions.count);
   countSelect.addEventListener('change', () => {
     STATE.conditions.count = Number(countSelect.value);
@@ -1162,9 +1162,8 @@ function grassLevel(count) {
   if (!count) return 0;
   if (count === 1) return 1;
   if (count <= 5) return 2;
-  if (count <= 10) return 3;
-  if (count <= 20) return 4;
-  return 5;
+  if (count <= 15) return 3;
+  return 4;
 }
 
 function initActivityGrass() {
@@ -1177,6 +1176,11 @@ function initActivityGrass() {
   };
   host.addEventListener('mouseover', showDetail);
   host.addEventListener('click', showDetail);
+}
+
+function refreshActivityGrassDisplay() {
+  const host = document.getElementById('activityGrass');
+  if (host) renderActivityGrass(host, STATE.historyData?.history || []);
 }
 
 async function loadActivityGrass({ force = false } = {}) {
@@ -1203,47 +1207,52 @@ function renderActivityGrass(host, history) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const todayKey = localDateKey(today);
-  const baseMonth = new Date(today.getFullYear(), today.getMonth() - 11, 1);
-  const pad = n => String(n).padStart(2, '0');
+  const livePending = (!STATE.quiz?.practice && Array.isArray(STATE.quiz?.answers)) ? STATE.quiz.answers.length : 0;
+  if (livePending > 0) counts.set(todayKey, (counts.get(todayKey) || 0) + livePending);
+  const start = new Date(today);
+  start.setDate(today.getDate() - today.getDay() - 52 * 7);
 
-  const weekdays = '<div class="grass-weekdays" aria-hidden="true"><span class="grass-month-label">&nbsp;</span><span>日</span><span></span><span>火</span><span></span><span>木</span><span></span><span>土</span></div>';
+  const weekdays = '<div class="grass-weekdays" aria-hidden="true"><span class="grass-month">&nbsp;</span><span></span><span>月</span><span></span><span>水</span><span></span><span>金</span><span></span></div>';
   let totalQuestions = 0;
   let activeDays = 0;
-  const monthBlocks = [];
-  for (let mOffset = 0; mOffset < 12; mOffset++) {
-    const monthStart = new Date(baseMonth.getFullYear(), baseMonth.getMonth() + mOffset, 1);
-    const year = monthStart.getFullYear();
-    const month = monthStart.getMonth();
-    const firstDow = monthStart.getDay();
-    const daysInBlock = mOffset === 11 ? today.getDate() : new Date(year, month + 1, 0).getDate();
-    const numCols = Math.ceil((firstDow + daysInBlock) / 7);
-    const monthLabel = month === 0 ? `${year}/1月` : `${month + 1}月`;
-    const cols = [];
-    for (let col = 0; col < numCols; col++) {
-      const cells = [];
-      for (let row = 0; row < 7; row++) {
-        const dayNum = col * 7 + row - firstDow + 1;
-        if (dayNum < 1 || dayNum > daysInBlock) {
-          cells.push('<span class="grass-cell outside" aria-hidden="true"></span>');
-          continue;
-        }
-        const key = `${year}-${pad(month + 1)}-${pad(dayNum)}`;
-        const count = counts.get(key) || 0;
-        const isToday = key === todayKey;
-        if (count > 0) { totalQuestions += count; activeDays++; }
-        const label = `${year}年${month + 1}月${dayNum}日: ${count}問`;
-        cells.push(`<span class="grass-cell lv${grassLevel(count)}${isToday ? ' today' : ''}" data-label="${label}" title="${label}"></span>`);
-      }
-      cols.push(`<div class="grass-week">${cells.join('')}</div>`);
+  let prevMonth = null;
+  const weeks = [];
+  for (let w = 0; w < 53; w++) {
+    const weekStart = new Date(start);
+    weekStart.setDate(start.getDate() + w * 7);
+    const month = weekStart.getMonth();
+    let monthLabel = '';
+    if (w === 0) {
+      const week2 = new Date(start);
+      week2.setDate(start.getDate() + 2 * 7);
+      if (week2.getMonth() === month) monthLabel = `${month + 1}月`;
+    } else if (month !== prevMonth) {
+      monthLabel = `${month + 1}月`;
     }
-    monthBlocks.push(`<div class="grass-month-block"><span class="grass-month-label">${monthLabel}</span><div class="grass-month-cols">${cols.join('')}</div></div>`);
+    prevMonth = month;
+    const cells = [];
+    for (let d = 0; d < 7; d++) {
+      const date = new Date(weekStart);
+      date.setDate(weekStart.getDate() + d);
+      if (date > today) {
+        cells.push('<span class="grass-cell future" aria-hidden="true"></span>');
+        continue;
+      }
+      const key = localDateKey(date);
+      const count = counts.get(key) || 0;
+      const isToday = key === todayKey;
+      if (count > 0) { totalQuestions += count; activeDays++; }
+      const label = `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日: ${count}問`;
+      cells.push(`<span class="grass-cell lv${grassLevel(count)}${isToday ? ' today' : ''}" data-label="${label}" title="${label}"></span>`);
+    }
+    weeks.push(`<div class="grass-week"><span class="grass-month">${monthLabel}</span>${cells.join('')}</div>`);
   }
-  host.innerHTML = weekdays + monthBlocks.join('');
+  host.innerHTML = weekdays + weeks.join('');
   const scrollEl = document.getElementById('activityScroll');
   if (scrollEl && typeof scrollEl.scrollWidth === 'number') scrollEl.scrollLeft = scrollEl.scrollWidth;
   const todayCount = counts.get(todayKey) || 0;
   const summaryEl = document.getElementById('activitySummary');
-  if (summaryEl) summaryEl.textContent = `直近12か月で ${totalQuestions}問・${activeDays}日学習（今日 ${todayCount}問）`;
+  if (summaryEl) summaryEl.textContent = `直近1年で ${totalQuestions}問・${activeDays}日学習（今日 ${todayCount}問）`;
 }
 
 async function loadItemList() {
@@ -1608,6 +1617,8 @@ function renderQuizCard() {
   setHidden('btnQuizReveal', false);
   const correct = answers.filter(a => a.correct).length;
   document.getElementById('quizScore').textContent = answers.length ? `⭕ ${correct} / ❌ ${answers.length - correct}` : '';
+  const quitBtn = document.getElementById('btnQuizQuit');
+  if (quitBtn) quitBtn.textContent = (!STATE.quiz.practice && answers.length > 0) ? 'ここまで保存・中断' : '中断する';
 }
 
 function revealQuizAnswer() {
@@ -1644,6 +1655,11 @@ function recordQuizAnswer(correct) {
   document.querySelectorAll('#quizConfidence .confidence-choice').forEach(btn => { btn.disabled = true; });
   setHidden('quizMistakeCheck', correct);
   document.getElementById('quizMistakeReason').value = '';
+  if (!quiz.practice) {
+    const quitBtn = document.getElementById('btnQuizQuit');
+    if (quitBtn) quitBtn.textContent = 'ここまで保存・中断';
+    refreshActivityGrassDisplay();
+  }
   return true;
 }
 
@@ -1737,6 +1753,7 @@ async function quitQuiz() {
 （キャンセルすると、このまま続けられます）`)) return;
   }
   STATE.quiz = null;
+  refreshActivityGrassDisplay();
   setHidden('quizRunCard', true);
   setHidden('questHeroCard', false);
 }
@@ -1873,7 +1890,7 @@ function initLibrary() {
   section.addEventListener('change',()=>showLibrarySection(section.value,true));
   const savedCount=Number(storageGet('jlq.libraryCount'));
   const countSelect=document.getElementById('libraryCount');
-  countSelect.value=String([5,10,20,30,50,100].includes(savedCount)?savedCount:STATE.conditions.count);
+  countSelect.value=String([1,5,10,20,30,50,100].includes(savedCount)?savedCount:STATE.conditions.count);
   countSelect.addEventListener('change',()=>storageSet('jlq.libraryCount',countSelect.value));
   for (const cloud of ['aws','gcp']) document.getElementById(cloud+'LibraryCourse').addEventListener('change',()=>renderCloudCourses(cloud,STATE.library?.[cloud]));
   for (const key of ['nw','written']) for (const [suffix,delta] of [['Prev',-1],['Next',1]]) {

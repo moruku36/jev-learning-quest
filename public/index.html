@@ -131,7 +131,7 @@
           </div>
           <div class="filter-group">
             <label class="filter-label" for="studyCount">問題数</label>
-            <select id="studyCount" class="simple-input study-count"><option value="5">5問</option><option value="10">10問</option><option value="20" selected>20問</option><option value="30">30問</option><option value="50">50問</option><option value="100">100問</option></select>
+            <select id="studyCount" class="simple-input study-count"><option value="1">1問</option><option value="5">5問</option><option value="10">10問</option><option value="20" selected>20問</option><option value="30">30問</option><option value="50">50問</option><option value="100">100問</option></select>
           </div>
           <p class="study-hint">Jev が問題を選びます。わからなければ、すぐに答えを見て大丈夫。</p>
         </div>
@@ -353,11 +353,13 @@
 
         <div class="card activity-card" id="activityCard">
           <div class="card-title-row"><h3 class="card-heading">🌱 学習の草</h3><span class="count-label" id="activitySummary"></span></div>
-          <p class="text-desc">1回でも問題を解いた日に草が生えます。解いた数が多い日ほど、青く濃くなります。</p>
-          <div class="activity-scroll" id="activityScroll"><div class="grass" id="activityGrass" role="img" aria-label="日ごとの学習量を表すグラフ"></div></div>
-          <div class="grass-footer">
-            <span class="grass-detail" id="activityDetail">マスに合わせる・押すと日付と解答数を表示します</span>
-            <div class="grass-legend"><span>少ない</span><span class="grass-cell lv0"></span><span class="grass-cell lv1"></span><span class="grass-cell lv2"></span><span class="grass-cell lv3"></span><span class="grass-cell lv4"></span><span class="grass-cell lv5"></span><span>多い</span></div>
+          <p class="text-desc">1問でも解いた日に草が生えます。解いた数が多い日ほど、緑が鮮やかになります。</p>
+          <div class="grass-frame">
+            <div class="activity-scroll" id="activityScroll"><div class="grass" id="activityGrass" role="img" aria-label="日ごとの学習量を表すグラフ"></div></div>
+            <div class="grass-footer">
+              <span class="grass-detail" id="activityDetail">マスに合わせる・押すと日付と解答数を表示します</span>
+              <div class="grass-legend"><span>少ない</span><span class="grass-cell lv0"></span><span class="grass-cell lv1"></span><span class="grass-cell lv2"></span><span class="grass-cell lv3"></span><span class="grass-cell lv4"></span><span>多い</span></div>
+            </div>
           </div>
         </div>
       </section>
@@ -371,7 +373,7 @@
 
         <div class="library-toolbar">
           <div><label class="input-label" for="librarySection">分野・一覧</label><select id="librarySection" class="simple-input"><option value="aws">AWS</option><option value="gcp">GCP</option><option value="claude">Claude</option><option value="nw">ネットワークスペシャリスト</option><option value="ipa">支援士・応用情報 一問一答</option><option value="written">支援士 記述式</option><option value="stats">分野別の正答率</option><option value="reports">報告した問題</option><option value="info">公式の試験案内</option></select></div>
-          <div><label class="input-label" for="libraryCount">問題数</label><select id="libraryCount" class="simple-input"><option value="5">5問</option><option value="10">10問</option><option value="20" selected>20問</option><option value="30">30問</option><option value="50">50問</option><option value="100">100問</option></select></div>
+          <div><label class="input-label" for="libraryCount">問題数</label><select id="libraryCount" class="simple-input"><option value="1">1問</option><option value="5">5問</option><option value="10">10問</option><option value="20" selected>20問</option><option value="30">30問</option><option value="50">50問</option><option value="100">100問</option></select></div>
         </div>
         <div data-library-section="claude" hidden>
         <div class="card" id="claudeCourseCard">

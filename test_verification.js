@@ -377,6 +377,7 @@ async function runVerification() {
   const cssBuf = fs.readFileSync(path.join(__dirname, 'public/styles.css'));
   const cssText = cssBuf.toString('utf8');
   assert.ok(Buffer.from(cssText, 'utf8').equals(cssBuf) && !cssText.includes('\uFFFD'), 'styles.css が正当な UTF-8 である');
+  assert.ok(cssText.includes('.grass-frame') && cssText.includes('.grass-cell.lv1 { background: #0e4429;') && cssText.includes('.grass-cell.lv4 { background: #39d353;'), '草の配色が GitHub の緑系になっている');
   console.log('✔ マニフェスト・アイコン・Service Worker が配信される');
 
   console.log('\n=== [5-i] 学習の草（ヒートマップ） ===');
@@ -384,6 +385,11 @@ async function runVerification() {
   for (const id of ['activityCard', 'activityScroll', 'activityGrass', 'activitySummary', 'activityDetail']) {
     assert.ok(homeHtml.includes(`id="${id}"`), `トップHTMLに ${id} がある`);
   }
+  assert.ok(homeHtml.includes('class="grass-frame"'), 'GitHub 風の外枠クラスがある');
+  assert.ok(homeHtml.includes('<option value="1">1問</option>'), '1問の選択肢がある');
+  assert.ok(homeHtml.includes('緑') && !homeHtml.includes('青く濃くなります') && !homeHtml.includes('grass-cell lv5'), '草の説明文・凡例が GitHub 緑系 5段階になっている');
+  const oneRec = await post('/api/quest/recommend', { category: 'claude', quickStudy: true, count: 1 });
+  assert.strictEqual(oneRec.data.quest.quiz.count, 1, '1問指定で1問のクエストが作られる');
   const grassNodes = new Map([
     ['activityGrass', { innerHTML: '', addEventListener() {} }],
     ['activityScroll', { scrollWidth: 980, scrollLeft: 0 }],
@@ -408,19 +414,28 @@ async function runVerification() {
   ];
   vm.runInContext("renderActivityGrass(document.getElementById('activityGrass'), __hist)", grassCtx);
   const grassHtml = grassNodes.get('activityGrass').innerHTML;
-  assert.strictEqual((grassHtml.match(/class="grass-month-block"/g) || []).length, 12, '直近12か月の月ブロックがある');
+  assert.strictEqual((grassHtml.match(/class="grass-week"/g) || []).length, 53, '53週分の列が連続して並ぶ');
+  const monthLabels = grassHtml.match(/<span class="grass-month">\d+月<\/span>/g) || [];
+  assert.ok(monthLabels.length >= 11 && monthLabels.length <= 13, '月ラベルが重ならず月ごとに並ぶ');
   assert.strictEqual((grassHtml.match(/class="grass-cell [^"]*today/g) || []).length, 1, '今日セルが1つだけ強調される');
   const todayLabel = `${gToday.getFullYear()}年${gToday.getMonth() + 1}月${gToday.getDate()}日: 4問`;
   const yestLabel = `${gYesterday.getFullYear()}年${gYesterday.getMonth() + 1}月${gYesterday.getDate()}日: 25問`;
   assert.ok(grassHtml.includes(`class="grass-cell lv2 today" data-label="${todayLabel}"`), '今日(4問)が lv2 + today で描画される');
-  assert.ok(grassHtml.includes(`class="grass-cell lv5" data-label="${yestLabel}"`), '昨日(25問)が lv5 で描画される');
-  assert.strictEqual(grassNodes.get('activitySummary').textContent, '直近12か月で 29問・2日学習（今日 4問）');
+  assert.ok(grassHtml.includes(`class="grass-cell lv4" data-label="${yestLabel}"`), '昨日(25問)が lv4 で描画される');
+  assert.strictEqual(grassNodes.get('activitySummary').textContent, '直近1年で 29問・2日学習（今日 4問）');
   assert.strictEqual(grassNodes.get('activityScroll').scrollLeft, 980, '表示時に右端（今日側）へスクロールされる');
   grassCtx.__one = [{ kind: 'quest', category: 'nw', completedAt: gToday.toISOString() }];
   vm.runInContext("renderActivityGrass(document.getElementById('activityGrass'), __one)", grassCtx);
   const oneLabel = `${gToday.getFullYear()}年${gToday.getMonth() + 1}月${gToday.getDate()}日: 1問`;
   assert.ok(grassNodes.get('activityGrass').innerHTML.includes(`class="grass-cell lv1 today" data-label="${oneLabel}"`), '1問の日も lv1 の草が生える');
-  console.log('✔ 学習の草（12か月ブロック・色段階・除外・スクロール）が正しく描画される');
+  vm.runInContext("STATE.quiz = { practice: false, answers: [{ id: 'c1', correct: true }] }; renderActivityGrass(document.getElementById('activityGrass'), [])", grassCtx);
+  assert.ok(grassNodes.get('activityGrass').innerHTML.includes(`class="grass-cell lv1 today" data-label="${oneLabel}"`), '1問解答中から即座に今日の草が緑(lv1)になる');
+  assert.strictEqual(grassNodes.get('activitySummary').textContent, '直近1年で 1問・1日学習（今日 1問）');
+  vm.runInContext("STATE.quiz = { practice: true, answers: [{ id: 'c1', correct: true }] }; renderActivityGrass(document.getElementById('activityGrass'), [])", grassCtx);
+  const zeroLabel = `${gToday.getFullYear()}年${gToday.getMonth() + 1}月${gToday.getDate()}日: 0問`;
+  assert.ok(grassNodes.get('activityGrass').innerHTML.includes(`class="grass-cell lv0 today" data-label="${zeroLabel}"`), '練習モードの解答では草が増えない');
+  vm.runInContext('STATE.quiz = null', grassCtx);
+  console.log('✔ 学習の草（53週連続・GitHub緑5段階・除外・スクロール）が正しく描画される');
 
   console.log('\n=== [6] Jev APIキーの保存・マスク・削除 ===');
   const badTest = await post('/api/settings/test-jev', { apiKey: 'jev_wrong_key_000000' });
