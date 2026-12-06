@@ -33,7 +33,8 @@ const STATE = {
   badgeAt: 0,
   reviewLoadedAt: 0,
   historyData: null,
-  historyAt: 0
+  historyAt: 0,
+  historyPromise: null
 };
 
 // 旧分野（AI・クラウド・セキュリティ）は、学習履歴などのデータには残すが画面・おすすめ・集計には出さない。
@@ -107,6 +108,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initAuthButtons();
   initQuiz();
   initLibrary();
+  initActivityGrass();
   initOffline();
   registerServiceWorker();
 
@@ -344,6 +346,7 @@ function switchTab(tabName) {
     checkJevStatus();
   } else if (tabName === 'quest') {
     updateReviewBadge();
+    loadActivityGrass();
   }
   // 切替の体感遅延を避けるため、スムーズスクロールではなく即時に戻す
   window.scrollTo(0, 0);
@@ -800,8 +803,8 @@ async function handleCompleteQuest() {
     }
     renderCompletion(data);
     invalidateLibrary();
-    updateReviewBadge({ force: true });
-    loadActivityGrass({ force: true });
+    updateReviewBadge();
+    loadActivityGrass();
   } catch (err) {
     showToast('保存中に通信エラーが発生しました', 'error');
   } finally {
@@ -960,9 +963,9 @@ async function loadReviewList() {
   container.innerHTML = '<p class="text-muted">読み込み中...</p>';
 
   try {
-    // 教材データはキャッシュ済みの一覧を再利用する（タブ切替ごとの大きな再取得を避ける）
+    // 教材データ・履歴はキャッシュ済みの一覧を再利用する（タブ切替ごとの大きな再取得を避ける）
     const [histData, itemData, contentData] = await Promise.all([
-      api('/api/history'), api('/api/registered-items'), loadLibrary().catch(() => null)
+      fetchHistory(), api('/api/registered-items'), loadLibrary().catch(() => null)
     ]);
     STATE.reviewLoadedAt = Date.now();
     // サーバーも旧分野を除いて返すが、古い画面や想定外の応答でも旧分野が復習・集計に再出現しないようここでも除く
@@ -1109,10 +1112,16 @@ function renderHistoryList(history) {
 
 async function fetchHistory({ force = false } = {}) {
   if (!force && STATE.historyData && Date.now() - STATE.historyAt < 30000) return STATE.historyData;
-  const data = await api('/api/history');
-  STATE.historyData = data;
-  STATE.historyAt = Date.now();
-  return data;
+  if (!force && STATE.historyPromise) return STATE.historyPromise;
+  const req = api('/api/history').then(data => {
+    STATE.historyData = data;
+    STATE.historyAt = Date.now();
+    return data;
+  }).finally(() => {
+    if (STATE.historyPromise === req) STATE.historyPromise = null;
+  });
+  STATE.historyPromise = req;
+  return req;
 }
 
 async function updateReviewBadge({ force = false } = {}) {
@@ -1151,9 +1160,23 @@ function grassLevel(count) {
   return 5;
 }
 
+function initActivityGrass() {
+  const host = document.getElementById('activityGrass');
+  if (!host || !host.addEventListener) return;
+  const showDetail = e => {
+    const cell = e.target?.closest?.('.grass-cell[data-label]');
+    const detail = cell && document.getElementById('activityDetail');
+    if (detail) detail.textContent = cell.getAttribute('data-label');
+  };
+  host.addEventListener('mouseover', showDetail);
+  host.addEventListener('click', showDetail);
+}
+
 async function loadActivityGrass({ force = false } = {}) {
   const host = document.getElementById('activityGrass');
-  if (!host || STATE.offline) return;
+  if (!host) return;
+  if (!host.innerHTML) renderActivityGrass(host, STATE.historyData?.history || []);
+  if (STATE.offline) return;
   try {
     const data = await fetchHistory({ force });
     renderActivityGrass(host, data.history || []);
@@ -1172,34 +1195,48 @@ function renderActivityGrass(host, history) {
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const start = new Date(today);
-  start.setDate(start.getDate() - today.getDay() - 51 * 7); // 直近52週・日曜始まり
+  const todayKey = localDateKey(today);
+  const baseMonth = new Date(today.getFullYear(), today.getMonth() - 11, 1);
+  const pad = n => String(n).padStart(2, '0');
 
+  const weekdays = '<div class="grass-weekdays" aria-hidden="true"><span class="grass-month-label">&nbsp;</span><span>日</span><span></span><span>火</span><span></span><span>木</span><span></span><span>土</span></div>';
   let totalQuestions = 0;
   let activeDays = 0;
-  let prevMonth = null;
-  const weeks = [];
-  for (let w = 0; w < 52; w++) {
-    const weekStart = new Date(start);
-    weekStart.setDate(start.getDate() + w * 7);
-    const month = weekStart.getMonth();
-    const isMonthStart = prevMonth !== null && month !== prevMonth;
-    prevMonth = month;
-    const cells = [];
-    for (let d = 0; d < 7; d++) {
-      const date = new Date(weekStart);
-      date.setDate(weekStart.getDate() + d);
-      const future = date > today;
-      const count = future ? 0 : counts.get(localDateKey(date)) || 0;
-      if (!future && count > 0) { totalQuestions += count; activeDays++; }
-      cells.push(`<span class="grass-cell lv${grassLevel(count)}${future ? ' future' : ''}" title="${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日: ${count}問"></span>`);
+  const monthBlocks = [];
+  for (let mOffset = 0; mOffset < 12; mOffset++) {
+    const monthStart = new Date(baseMonth.getFullYear(), baseMonth.getMonth() + mOffset, 1);
+    const year = monthStart.getFullYear();
+    const month = monthStart.getMonth();
+    const firstDow = monthStart.getDay();
+    const daysInBlock = mOffset === 11 ? today.getDate() : new Date(year, month + 1, 0).getDate();
+    const numCols = Math.ceil((firstDow + daysInBlock) / 7);
+    const monthLabel = month === 0 ? `${year}/1月` : `${month + 1}月`;
+    const cols = [];
+    for (let col = 0; col < numCols; col++) {
+      const cells = [];
+      for (let row = 0; row < 7; row++) {
+        const dayNum = col * 7 + row - firstDow + 1;
+        if (dayNum < 1 || dayNum > daysInBlock) {
+          cells.push('<span class="grass-cell outside" aria-hidden="true"></span>');
+          continue;
+        }
+        const key = `${year}-${pad(month + 1)}-${pad(dayNum)}`;
+        const count = counts.get(key) || 0;
+        const isToday = key === todayKey;
+        if (count > 0) { totalQuestions += count; activeDays++; }
+        const label = `${year}年${month + 1}月${dayNum}日: ${count}問`;
+        cells.push(`<span class="grass-cell lv${grassLevel(count)}${isToday ? ' today' : ''}" data-label="${label}" title="${label}"></span>`);
+      }
+      cols.push(`<div class="grass-week">${cells.join('')}</div>`);
     }
-    weeks.push(`<div class="grass-week${isMonthStart ? ' month-start' : ''}"><span class="grass-month">${month + 1}月</span>${cells.join('')}</div>`);
+    monthBlocks.push(`<div class="grass-month-block"><span class="grass-month-label">${monthLabel}</span><div class="grass-month-cols">${cols.join('')}</div></div>`);
   }
-  host.innerHTML = weeks.join('');
-  const todayCount = counts.get(localDateKey(today)) || 0;
-  document.getElementById('activitySummary').textContent =
-    `直近1年で ${totalQuestions}問・${activeDays}日学習（今日 ${todayCount}問）`;
+  host.innerHTML = weekdays + monthBlocks.join('');
+  const scrollEl = document.getElementById('activityScroll');
+  if (scrollEl && typeof scrollEl.scrollWidth === 'number') scrollEl.scrollLeft = scrollEl.scrollWidth;
+  const todayCount = counts.get(todayKey) || 0;
+  const summaryEl = document.getElementById('activitySummary');
+  if (summaryEl) summaryEl.textContent = `直近12か月で ${totalQuestions}問・${activeDays}日学習（今日 ${todayCount}問）`;
 }
 
 async function loadItemList() {
@@ -1269,7 +1306,8 @@ function initSettings() {
       if (data.success) {
         invalidateLibrary();
         loadRecommendedQuest();
-        updateReviewBadge({ force: true });
+        updateReviewBadge();
+        loadActivityGrass();
       }
     } catch (err) {
       showToast('JSONファイルを読み込めませんでした', 'error');
@@ -1738,8 +1776,8 @@ async function finishQuiz() {
     setHidden('quizRunCard', true);
     renderQuizCompletion(data,quiz);
     invalidateLibrary();
-    updateReviewBadge({ force: true });
-    loadActivityGrass({ force: true });
+    updateReviewBadge();
+    loadActivityGrass();
   } catch (err) {
     // 通信が切れていたら、あとで送る
     enterOfflineMode();
@@ -1899,6 +1937,7 @@ function invalidateLibrary() {
   STATE.reviewLoadedAt = 0;
   STATE.historyData = null;
   STATE.historyAt = 0;
+  STATE.historyPromise = null;
   STATE.badgeAt = 0;
 }
 
@@ -2191,7 +2230,7 @@ function renderGcpReviewCard(courseStats) { renderCloudReviewCard('gcp', courseS
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('/sw.js').catch(() => { /* 登録できなくても通常どおり使える */ });
+  navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => { /* 登録できなくても通常どおり使える */ });
 }
 
 function initOffline() {
@@ -2318,7 +2357,8 @@ async function flushPendingQuizResults() {
   if (sent > 0) {
     showToast(`オフラインで解いた一問一答の結果（${sent}回分）を保存しました`, 'success');
     invalidateLibrary();
-    updateReviewBadge({ force: true });
+    updateReviewBadge();
+    loadActivityGrass();
   }
 }
 

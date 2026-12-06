@@ -6,6 +6,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const vm = require('node:vm');
 const { spawn } = require('node:child_process');
 
 const PORT = 3999;
@@ -369,7 +370,57 @@ async function runVerification() {
   for (const icon of manifest.icons) assert.strictEqual((await fetch(`${BASE}/${icon.src}`)).status, 200, icon.src);
   const swText = await (await fetch(`${BASE}/sw.js`)).text();
   assert.match(swText, /\/api\//, 'Service Worker は /api/ をキャッシュしない');
+  assert.match(swText, /jlq-shell-v13/, 'Service Worker のキャッシュ版が v13 になっている');
+  assert.ok(!swText.includes('jlq-shell-v12'), '古い v12 キャッシュを参照しない');
+  assert.ok(!swText.includes('cache.put(url.pathname'), 'ナビゲーションを "/" キーで保存して /index.html と不整合にしない');
+  assert.match(swText, /cacheKeyFor/);
+  const cssBuf = fs.readFileSync(path.join(__dirname, 'public/styles.css'));
+  const cssText = cssBuf.toString('utf8');
+  assert.ok(Buffer.from(cssText, 'utf8').equals(cssBuf) && !cssText.includes('\uFFFD'), 'styles.css が正当な UTF-8 である');
   console.log('✔ マニフェスト・アイコン・Service Worker が配信される');
+
+  console.log('\n=== [5-i] 学習の草（ヒートマップ） ===');
+  const homeHtml = await (await fetch(`${BASE}/`)).text();
+  for (const id of ['activityCard', 'activityScroll', 'activityGrass', 'activitySummary', 'activityDetail']) {
+    assert.ok(homeHtml.includes(`id="${id}"`), `トップHTMLに ${id} がある`);
+  }
+  const grassNodes = new Map([
+    ['activityGrass', { innerHTML: '', addEventListener() {} }],
+    ['activityScroll', { scrollWidth: 980, scrollLeft: 0 }],
+    ['activitySummary', { textContent: '' }],
+    ['activityDetail', { textContent: '' }]
+  ]);
+  const grassCtx = vm.createContext({
+    document: { addEventListener() {}, getElementById: id => grassNodes.get(id) || null, querySelectorAll: () => [], querySelector: () => null },
+    localStorage: { getItem: () => null, setItem() {} },
+    window: { scrollTo() {} },
+    console
+  });
+  vm.runInContext(fs.readFileSync(path.join(__dirname, 'public/app.js'), 'utf8'), grassCtx);
+  const gToday = new Date();
+  const gYesterday = new Date(gToday.getFullYear(), gToday.getMonth(), gToday.getDate() - 1, gToday.getHours(), gToday.getMinutes());
+  grassCtx.__hist = [
+    { kind: 'quiz', category: 'sc', quizResult: { total: 1 }, completedAt: gToday.toISOString() },
+    { kind: 'quest', category: 'nw', nwAnswers: [{ id: '1' }, { id: '2' }, { id: '3' }], completedAt: gToday.toISOString() },
+    { kind: 'quiz', category: 'ai', quizResult: { total: 50 }, completedAt: gToday.toISOString() },
+    { kind: 'quiz', category: 'sc', quizResult: { total: 40 }, completedAt: 'not-a-date' },
+    { kind: 'quiz', category: 'aws', quizResult: { total: 25 }, completedAt: gYesterday.toISOString() }
+  ];
+  vm.runInContext("renderActivityGrass(document.getElementById('activityGrass'), __hist)", grassCtx);
+  const grassHtml = grassNodes.get('activityGrass').innerHTML;
+  assert.strictEqual((grassHtml.match(/class="grass-month-block"/g) || []).length, 12, '直近12か月の月ブロックがある');
+  assert.strictEqual((grassHtml.match(/class="grass-cell [^"]*today/g) || []).length, 1, '今日セルが1つだけ強調される');
+  const todayLabel = `${gToday.getFullYear()}年${gToday.getMonth() + 1}月${gToday.getDate()}日: 4問`;
+  const yestLabel = `${gYesterday.getFullYear()}年${gYesterday.getMonth() + 1}月${gYesterday.getDate()}日: 25問`;
+  assert.ok(grassHtml.includes(`class="grass-cell lv2 today" data-label="${todayLabel}"`), '今日(4問)が lv2 + today で描画される');
+  assert.ok(grassHtml.includes(`class="grass-cell lv5" data-label="${yestLabel}"`), '昨日(25問)が lv5 で描画される');
+  assert.strictEqual(grassNodes.get('activitySummary').textContent, '直近12か月で 29問・2日学習（今日 4問）');
+  assert.strictEqual(grassNodes.get('activityScroll').scrollLeft, 980, '表示時に右端（今日側）へスクロールされる');
+  grassCtx.__one = [{ kind: 'quest', category: 'nw', completedAt: gToday.toISOString() }];
+  vm.runInContext("renderActivityGrass(document.getElementById('activityGrass'), __one)", grassCtx);
+  const oneLabel = `${gToday.getFullYear()}年${gToday.getMonth() + 1}月${gToday.getDate()}日: 1問`;
+  assert.ok(grassNodes.get('activityGrass').innerHTML.includes(`class="grass-cell lv1 today" data-label="${oneLabel}"`), '1問の日も lv1 の草が生える');
+  console.log('✔ 学習の草（12か月ブロック・色段階・除外・スクロール）が正しく描画される');
 
   console.log('\n=== [6] Jev APIキーの保存・マスク・削除 ===');
   const badTest = await post('/api/settings/test-jev', { apiKey: 'jev_wrong_key_000000' });
