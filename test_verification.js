@@ -382,7 +382,7 @@ async function runVerification() {
 
   console.log('\n=== [5-i] 学習の草（ヒートマップ） ===');
   const homeHtml = await (await fetch(`${BASE}/`)).text();
-  for (const id of ['activityCard', 'activityScroll', 'activityGrass', 'activitySummary', 'activityDetail']) {
+  for (const id of ['btnHomeLogo', 'activityCard', 'activityScroll', 'activityGrass', 'activitySummary', 'activityDetail']) {
     assert.ok(homeHtml.includes(`id="${id}"`), `トップHTMLに ${id} がある`);
   }
   assert.ok(homeHtml.includes('class="grass-frame"'), 'GitHub 風の外枠クラスがある');
@@ -394,7 +394,17 @@ async function runVerification() {
     ['activityGrass', { innerHTML: '', addEventListener() {} }],
     ['activityScroll', { scrollWidth: 980, scrollLeft: 0 }],
     ['activitySummary', { textContent: '' }],
-    ['activityDetail', { textContent: '' }]
+    ['activityDetail', { textContent: '' }],
+    ['activityCard', { hidden: false }],
+    ['questRunCard', { hidden: true }],
+    ['quizRunCard', { hidden: true }],
+    ['completionBanner', { hidden: true }],
+    ['questHeroCard', { hidden: false }],
+    ['appShell', { dataset: {} }],
+    ['btnCompleteQuest', { disabled: false }],
+    ['inputAnswer', { value: '' }],
+    ['inputMistakeDetail', { value: '' }],
+    ['inputQuestionText', { value: '' }]
   ]);
   const grassCtx = vm.createContext({
     document: { addEventListener() {}, getElementById: id => grassNodes.get(id) || null, querySelectorAll: () => [], querySelector: () => null },
@@ -435,7 +445,32 @@ async function runVerification() {
   const zeroLabel = `${gToday.getFullYear()}年${gToday.getMonth() + 1}月${gToday.getDate()}日: 0問`;
   assert.ok(grassNodes.get('activityGrass').innerHTML.includes(`class="grass-cell lv0 today" data-label="${zeroLabel}"`), '練習モードの解答では草が増えない');
   vm.runInContext('STATE.quiz = null', grassCtx);
-  console.log('✔ 学習の草（53週連続・GitHub緑5段階・除外・スクロール）が正しく描画される');
+  vm.runInContext("setHidden('quizRunCard', false)", grassCtx);
+  assert.strictEqual(grassNodes.get('activityCard').hidden, true, '一問一答の実行中は学習の草を隠す');
+  grassNodes.get('activityScroll').scrollLeft = 0;
+  vm.runInContext("setHidden('quizRunCard', true); setHidden('completionBanner', false)", grassCtx);
+  assert.strictEqual(grassNodes.get('activityCard').hidden, true, '完了画面では学習の草を隠す');
+  vm.runInContext("setHidden('completionBanner', true); setHidden('questHeroCard', false)", grassCtx);
+  assert.strictEqual(grassNodes.get('activityCard').hidden, false, 'ホーム画面に戻ると学習の草が再表示される');
+  assert.strictEqual(grassNodes.get('activityScroll').scrollLeft, 980, '再表示時に右端（今日側）へ再スクロールされる');
+  vm.runInContext("setHidden('questRunCard', false)", grassCtx);
+  assert.strictEqual(grassNodes.get('activityCard').hidden, true, 'クエスト実行中は学習の草を隠す');
+  await vm.runInContext(`(async () => {
+    STATE.activeTab = 'review';
+    STATE.currentQuest = { id: 'q1' };
+    STATE.stopped = false;
+    loadRecommendedQuest = () => {};
+    updateReviewBadge = () => {};
+    loadActivityGrass = () => {};
+    stopTimer = () => { STATE.stopped = true; };
+    await goHome();
+  })()`, grassCtx);
+  assert.strictEqual(vm.runInContext('STATE.stopped', grassCtx), true, 'goHome でタイマーが止まる');
+  assert.strictEqual(grassNodes.get('questRunCard').hidden, true, 'goHome で問題画面が閉じる');
+  assert.strictEqual(grassNodes.get('questHeroCard').hidden, false, 'goHome でホームカードが表示される');
+  assert.strictEqual(grassNodes.get('activityCard').hidden, false, 'goHome で学習の草が表示される');
+  assert.strictEqual(vm.runInContext('STATE.activeTab', grassCtx), 'quest', 'goHome で学ぶタブに戻る');
+  console.log('✔ 学習の草（53週連続・GitHub緑5段階・除外・スクロール・表示制御・ホーム復帰）が正しく動作する');
 
   console.log('\n=== [6] Jev APIキーの保存・マスク・削除 ===');
   const badTest = await post('/api/settings/test-jev', { apiKey: 'jev_wrong_key_000000' });

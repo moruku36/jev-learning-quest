@@ -292,8 +292,26 @@ function showToast(message, type = 'info') {
   setTimeout(() => toast.remove(), 3600);
 }
 
+function syncActivityCardVisibility() {
+  const card = document.getElementById('activityCard');
+  if (!card) return;
+  const runHidden = document.getElementById('questRunCard')?.hidden !== false;
+  const quizHidden = document.getElementById('quizRunCard')?.hidden !== false;
+  const compHidden = document.getElementById('completionBanner')?.hidden !== false;
+  const shouldHide = !(runHidden && quizHidden && compHidden);
+  const wasHidden = card.hidden;
+  card.hidden = shouldHide;
+  if (wasHidden && !shouldHide) {
+    const scrollEl = document.getElementById('activityScroll');
+    if (scrollEl && typeof scrollEl.scrollWidth === 'number') scrollEl.scrollLeft = scrollEl.scrollWidth;
+  }
+}
+
 function setHidden(id, hidden) {
   document.getElementById(id).hidden = hidden;
+  if (id === 'questRunCard' || id === 'quizRunCard' || id === 'completionBanner' || id === 'questHeroCard') {
+    syncActivityCardVisibility();
+  }
 }
 
 function storageGet(key) {
@@ -324,6 +342,7 @@ function initTabs() {
     tab.addEventListener('click', () => switchTab(tab.getAttribute('data-tab')));
   });
   document.getElementById('jevChip').addEventListener('click', () => switchTab('settings'));
+  document.getElementById('btnHomeLogo')?.addEventListener('click', goHome);
 }
 
 function switchTab(tabName) {
@@ -350,6 +369,36 @@ function switchTab(tabName) {
   }
   // 切替の体感遅延を避けるため、スムーズスクロールではなく即時に戻す
   window.scrollTo(0, 0);
+}
+
+async function goHome() {
+  if (!document.getElementById('quizRunCard').hidden) {
+    if (STATE.quiz?.saving) {
+      showToast('保存が終わってから移動してください', 'warn');
+      return;
+    }
+    if (STATE.quiz?.answers?.length > 0) {
+      switchTab('quest');
+      await quitQuiz();
+      return;
+    }
+    STATE.quiz = null;
+    refreshActivityGrassDisplay();
+    setHidden('quizRunCard', true);
+  } else if (!document.getElementById('questRunCard').hidden) {
+    if (!canReplaceQuestRun('入力した答案は保存されません。ホーム画面に戻りますか？')) return;
+    stopTimer();
+    ++STATE.questRequestId;
+    setHidden('questRunCard', true);
+  }
+  const hadCompletion = !document.getElementById('completionBanner').hidden;
+  setHidden('completionBanner', true);
+  const offlineBoot = document.getElementById('appShell')?.dataset?.offlineBoot === '1';
+  if (!offlineBoot) setHidden('questHeroCard', false);
+  switchTab('quest');
+  if (!STATE.offline && (hadCompletion || !STATE.currentQuest)) {
+    loadRecommendedQuest();
+  }
 }
 
 // --- 2. 条件選択 (分野 / 問題数。旧APIの時間・目的は内部互換用) ---

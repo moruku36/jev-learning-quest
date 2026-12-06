@@ -89,6 +89,20 @@ body {
   flex-shrink: 0;
 }
 
+.brand-home-btn {
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.brand-home-btn:hover {
+  filter: brightness(1.1);
+}
+
+.brand-home-btn:active {
+  transform: scale(0.95);
+}
+
 .brand-title {
   font-size: 18px;
   font-weight: 700;
