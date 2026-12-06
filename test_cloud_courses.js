@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const http = require('node:http');
+const vm = require('node:vm');
 const { createApp } = require('./lib/app');
 const { createFileStorage } = require('./lib/storage-file');
 const { AWS_COURSES, GCP_COURSES, AWS_CARDS, GCP_CARDS, QUIZ_CARD_MAP } = require('./lib/content');
@@ -97,6 +98,21 @@ assert(/id="catPills">[\s\S]*?data-val="gcp"/.test(html));
     const history = (await call('/api/history')).data;
     assert.equal(history.gcpCourseStats.gai.studied,1);
     assert.equal(history.courseStats.aif.studied,0);
+    const contentAfter = (await call('/api/content')).data;
+    const lanesEl = { innerHTML: '' };
+    const laneCtx = vm.createContext({
+      document: { addEventListener() {}, getElementById: id => id === 'learningLanes' ? lanesEl : null, querySelectorAll: () => [], querySelector: () => null },
+      localStorage: { getItem: () => null, setItem() {} },
+      window: { scrollTo() {} },
+      console
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, 'public/app.js'), 'utf8'), laneCtx);
+    laneCtx.__contentAfter = contentAfter;
+    vm.runInContext('renderLearningLanes(__contentAfter)', laneCtx);
+    for (const c of GCP_COURSES) {
+      assert.ok(lanesEl.innerHTML.includes(`GCP ${c.examCode}（${c.level}）`), `learningLanes に GCP ${c.examCode} がある`);
+    }
+    assert.match(lanesEl.innerHTML, /GCP Generative AI Leader（基礎AI）<\/div>\s*<div class="learning-lane-progress">1 \/ 100<\/div>/);
     const saved = await storage.load(null);
     assert.equal(saved.quizProgress[card.id].wrong,1);
     saved.quizProgress[card.id].due = '2020-01-01T00:00:00.000Z';

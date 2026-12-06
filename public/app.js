@@ -1067,12 +1067,19 @@ function renderLearningLanes(content) {
     total: c.stats.total,
     detail: `覚えていた定着 ${c.stats.mastered}問・復習待ち ${c.stats.due}問`
   }));
+  const gcpLanes = (content.gcp?.courses || []).map(c => ({
+    name: `GCP ${c.examCode}（${c.level}）`,
+    done: c.stats.studied,
+    total: c.stats.total,
+    detail: `覚えていた定着 ${c.stats.mastered}問・復習待ち ${c.stats.due}問`
+  }));
   const lanes = [
     ...['am1','am2','pm1','pm2'].map(part=>{ const qs=network.filter(q=>q.part===part); return {name:`NW ${{am1:'午前Ⅰ',am2:'午前Ⅱ',pm1:'午後Ⅰ',pm2:'午後Ⅱ'}[part]}`,done:qs.filter(q=>q.attempted).length,total:qs.length,detail:`できた ${qs.filter(q=>q.done).length}・要復習 ${qs.filter(q=>q.attempted&&!q.done).length}`}; }),
     { name: '応用情報 午前 / 科目A-1', done: ap.studied, total: ap.total, detail: `定着 ${ap.mastered}問・復習待ち ${ap.due}問` },
     { name: '支援士 午前II / 科目A-2', done: sc.studied, total: sc.total, detail: `定着 ${sc.mastered}問・復習待ち ${sc.due}問` },
     { name: '支援士 記述 / 科目B', done: attemptedWritten, total: written.length, detail: '答案を書いて採点した問題' },
     ...awsLanes,
+    ...gcpLanes,
     ...STUDY_EXAM_IDS.flatMap(id => {
       const stats = content.quiz.stats[id];
       return stats?.total ? [{ name: categoryName(id), done: stats.studied, total: stats.total,
