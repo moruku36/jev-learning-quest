@@ -76,26 +76,31 @@ const {QUIZ_CARDS}=require('./lib/content');
       assert.equal(await page.evaluate(()=>STATE.quiz.index),0);
       assert.match(await page.locator('#quizAnswerLabel').textContent(),/正解/);
       await page.evaluate(()=>judgeQuizCard(true)); // repeat must not record twice
-      // The judge row stays put and disabled; "next" is a separate row and ignores input right after judging.
+      // The judge row stays put and disabled; "next" is a separate row and immediately actionable.
       assert.equal(await page.locator('#btnQuizWrong').isDisabled(),true);
       assert.equal(await page.locator('#quizJudge').isVisible(),true);
       const judgeBox=await docRect('btnQuizWrong'),nextBox=await docRect('btnQuizNext');
       assert.equal(judgeBox.top,judgeBefore.top,'Judging must not shift the judge row (no misclick on what moves in)');
       assert(nextBox.top>=judgeBox.bottom-1,'next is below the judge row, not on top of it');
-      // The exact 600ms boundary is covered on a controlled clock in test_quiz_guard.js; here Next is
-      // simply disabled until it is actionable, and a click on it waits for that.
-      await page.waitForFunction(()=>!document.getElementById('btnQuizNext').disabled);
+      assert.equal(await page.locator('#btnQuizNext').isDisabled(),false,'Next is immediately enabled with zero delay');
+      assert.equal(await page.locator('#quizNextLabel').textContent(),'次へ');
       assert.equal(await page.evaluate(()=>STATE.quiz.answers.length),1);
       assert.equal(await page.evaluate(()=>STATE.quiz.answers[0].correct),false);
       await page.locator('#quizMistakeReason').selectOption('知識不足');
-      await page.locator('#btnQuizNext').click(); // waits until Next is enabled
+      await page.locator('#btnQuizNext').click();
       await page.locator('#btnQuizReveal').click();
-      const stray=await page.evaluate(()=>{ // one synchronous task: judge, then stray click/Enter on Next
-        judgeQuizCard(true);const b=document.getElementById('btnQuizNext'),r={disabled:b.disabled,label:document.getElementById('quizNextLabel').textContent};
-        b.click();document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));r.index=STATE.quiz.index;return r;
+      const card2State=await page.evaluate(()=>{
+        judgeQuizCard(true);
+        const b=document.getElementById('btnQuizNext');
+        const r={disabled:b.disabled,label:document.getElementById('quizNextLabel').textContent};
+        document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',repeat:true,bubbles:true}));
+        r.index=STATE.quiz.index;
+        return r;
       });
-      assert.equal(stray.disabled,true);assert.match(stray.label,/反映中/);assert.equal(stray.index,1,'Stray click/Enter right after judging does not skip the card');
-      await page.locator('#btnQuizNext').click(); // waits until Next is enabled
+      assert.equal(card2State.disabled,false,'Next is immediately enabled on card 2');
+      assert.equal(card2State.label,'次へ');
+      assert.equal(card2State.index,1,'Held Enter right after judging does not skip the card');
+      await page.locator('#btnQuizNext').click();
       await page.waitForFunction(()=>STATE.quiz===null);
       const before=await storage.load();
       const wrong=Object.entries(before.quizProgress).find(([,p])=>p.wrong===1);

@@ -471,7 +471,7 @@ async function loadRecommendedQuest() {
   document.getElementById('btnStartHero').disabled = true;
 
   try {
-    const data = await api('/api/quest/recommend', { body: STATE.conditions });
+    const data = await api('/api/quest/recommend', { body: { ...STATE.conditions, format: preferredQuizFormat() } });
     if (requestId !== STATE.questRequestId) return;
     if (!canReplaceQuestRun()) return;
     if (!data.quest) {
@@ -487,7 +487,12 @@ async function loadRecommendedQuest() {
       titleEl.textContent = data.decisionNote || '候補が見つかりませんでした。';
       return;
     }
-    STATE.currentQuest = { ...data.quest, decisionSource: data.decisionSource };
+    STATE.currentQuest = {
+      ...data.quest,
+      decisionSource: data.decisionSource,
+      prefetchedCards: Array.isArray(data.cards) ? data.cards : null,
+      prefetchedFormat: data.cardsFormat || null
+    };
     STATE.allCandidates = data.allCandidates || [];
     renderHeroQuest(STATE.currentQuest, data.decisionSource, data.decisionNote);
   } catch (err) {
@@ -822,7 +827,7 @@ async function handleCompleteQuest() {
   }
   const btn = document.getElementById('btnCompleteQuest');
   btn.disabled = true;
-  btn.textContent = STATE.jev.jevConfigured ? 'Jev が判定中...' : '保存中...';
+  btn.textContent = (quest.category !== 'nw' && STATE.jev.jevConfigured) ? 'Jev が判定中...' : '保存中...';
   stopTimer();
 
   const payload = {
@@ -1532,6 +1537,8 @@ async function startQuizRun(quest) {
   }
   if (STATE.offline) {
     cards = offlineDeckCards(quiz);
+  } else if (Array.isArray(quest.prefetchedCards) && quest.prefetchedFormat === quiz.format) {
+    cards = quest.prefetchedCards.slice();
   } else {
     try {
       const params = new URLSearchParams(Object.entries(quiz).map(([k, v]) => [k, String(v)]));
@@ -1650,7 +1657,6 @@ function renderQuizCard() {
     const b = document.getElementById(id);
     b.disabled = false; b.classList.remove('chosen'); b.removeAttribute('aria-pressed');
   }
-  STATE.quiz.nextArmedAt = 0;
   syncQuizNext();
 
   // 選択肢は思い出すためのヒント。選んでも採点せず、答えを見て自己判定する
@@ -1707,27 +1713,20 @@ function recordQuizAnswer(correct) {
   if (!quiz.practice) {
     const quitBtn = document.getElementById('btnQuizQuit');
     if (quitBtn) quitBtn.textContent = 'ここまで保存・中断';
-    refreshActivityGrassDisplay();
+    const activityCard = document.getElementById('activityCard');
+    if (activityCard && !activityCard.hidden) refreshActivityGrassDisplay();
   }
   return true;
 }
 
-const QUIZ_NEXT_DELAY_MS = 600;
-// "Next" is visibly disabled while the just-made judgement settles or a save is in flight,
-// instead of silently ignoring clicks.
-let quizNextTimer = null;
+// "Next" stays disabled only while a save is in flight; card progression itself is immediate and local.
 function syncQuizNext() {
-  clearTimeout(quizNextTimer);
   const quiz = STATE.quiz;
   if (!quiz) return;
   const btn = document.getElementById('btnQuizNext');
   const label = document.getElementById('quizNextLabel');
-  const wait = quiz.nextArmedAt ? quiz.nextArmedAt - Date.now() : 0;
   if (quiz.saving) {
     btn.disabled = true; label.textContent = '保存中…';
-  } else if (wait > 0) {
-    btn.disabled = true; label.textContent = '判定を反映中…';
-    quizNextTimer = setTimeout(syncQuizNext, wait + 20);
   } else {
     btn.disabled = false; label.textContent = '次へ';
   }
@@ -1735,7 +1734,6 @@ function syncQuizNext() {
 function goNextQuizCard() {
   const quiz = STATE.quiz;
   if (!quiz || quiz.saving || !quiz.answers.some(a=>a.id===quiz.cards[quiz.index]?.id)) return;
-  if (quiz.nextArmedAt && Date.now() < quiz.nextArmedAt) return; // just judged: ignore stray repeat input
   quiz.index++;
   if (quiz.index < quiz.cards.length) renderQuizCard();
   else finishQuiz();
@@ -1751,7 +1749,6 @@ function judgeQuizCard(correct) {
   for(const [id,ok] of [['btnQuizRight',true],['btnQuizWrong',false]]){
     const b=document.getElementById(id);b.disabled=true;b.classList.toggle('chosen',ok===correct);b.setAttribute('aria-pressed',String(ok===correct));
   }
-  quiz.nextArmedAt=Date.now()+QUIZ_NEXT_DELAY_MS;
   setHidden('quizNext',false);
   syncQuizNext();
 }
@@ -2012,6 +2009,10 @@ function invalidateLibrary() {
   STATE.historyAt = 0;
   STATE.historyPromise = null;
   STATE.badgeAt = 0;
+  if (STATE.currentQuest) {
+    STATE.currentQuest.prefetchedCards = null;
+    STATE.currentQuest.prefetchedFormat = null;
+  }
 }
 
 async function loadLibrary({ force = false } = {}) {

@@ -26,6 +26,7 @@ const MOCK_FEED_XML = `<?xml version="1.0"?>
 const CLAUDE_TEST_KEY = 'sk-ant-test-key';
 const claudeRequests = [];
 
+let jevRequests = 0;
 // --- モック Jev API: VALID_KEY のみ受け付け、候補の先頭を選ぶ ---
 const mockJev = http.createServer((req, res) => {
   let body = '';
@@ -56,6 +57,7 @@ const mockJev = http.createServer((req, res) => {
       res.end('{"error":"invalid api key"}');
       return;
     }
+    jevRequests++;
     const { questions } = JSON.parse(body);
     const answers = {};
     for (const [name, q] of Object.entries(questions)) {
@@ -499,6 +501,32 @@ async function runVerification() {
   assert.strictEqual(evalJev.data.evaluation.understandingScore, 4, 'score 2.67 は 4段階の4');
   assert.strictEqual(evalJev.data.evaluation.needsReview, false, 'noul 0.44 (<0.5) は復習不要');
   console.log('✔ キー保存後はクエスト選定と評価に Jev が使われる');
+
+  let jevBefore = jevRequests;
+  const recAws20 = await post('/api/quest/recommend', { category: 'aws', awsCourse: 'saa', count: 20, quickStudy: true, format: 'self' });
+  assert.strictEqual(recAws20.status, 200);
+  assert.strictEqual(recAws20.data.decisionSource, 'jev');
+  assert.strictEqual(jevRequests - jevBefore, 1, '開始時の推薦で Jev を1回だけ呼ぶ');
+  assert.ok(Array.isArray(recAws20.data.cards) && recAws20.data.cards.length === 20, '20問のデッキを推薦レスポンスで一括返却する');
+  assert.strictEqual(recAws20.data.cardsFormat, 'self');
+  assert.ok(recAws20.data.cards.every(c => c.exam === 'aws-saa'));
+
+  const recAwsChoice = await post('/api/quest/recommend', { category: 'aws', awsCourse: 'saa', count: 5, quickStudy: true, format: 'choice' });
+  assert.strictEqual(recAwsChoice.status, 200);
+  assert.strictEqual(recAwsChoice.data.cardsFormat, 'choice');
+  assert.strictEqual(recAwsChoice.data.cards.length, 5);
+  assert.ok(recAwsChoice.data.cards.every(c => Array.isArray(c.choices) && new Set(c.choices).size === 4 && c.choices.includes(c.answer)));
+
+  jevBefore = jevRequests;
+  const awsBatchRes = await post('/api/quiz/answers', {
+    answers: recAws20.data.cards.map((c, i) => ({ id: c.id, correct: i % 2 === 0 })),
+    title: 'AWS SAA 20問',
+    decisionSource: 'jev'
+  });
+  assert.strictEqual(awsBatchRes.status, 201);
+  assert.strictEqual(awsBatchRes.data.evaluation.decisionSource, 'jev');
+  assert.strictEqual(jevRequests - jevBefore, 1, '20問まとめ保存でも終了時に Jev を1回だけ呼ぶ');
+  console.log('✔ クエスト開始時にN問を一括返却し、Jev は開始時と終了時の1回ずつだけ呼ばれる');
 
   const { data: backup } = await get('/api/backup');
   assert.ok(!JSON.stringify(backup).includes(VALID_KEY), 'バックアップにキーを含めない');

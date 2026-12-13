@@ -1,5 +1,5 @@
-// Code-only regression for the quiz self-judge guards. A controllable clock and timer queue make the
-// 600ms boundary exact; real-browser timing, focus and layout stay with test_learning_ui.js.
+// Code-only regression for the quiz self-judge guards and zero-latency progression.
+// Real-browser timing, focus and layout stay with test_learning_ui.js.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const { GCP_CARDS, CLAUDE_CARDS } = require('./lib/content');
 function harness(){
@@ -29,20 +29,22 @@ function harness(){
 }
 const idx=h=>h.run('STATE.quiz.index'),answers=h=>JSON.parse(h.run('JSON.stringify(STATE.quiz.answers.map(a=>a.correct))'));
 (async()=>{
-  // 1. Guard boundary on a controlled clock: nothing advances before 600ms, everything works at 600ms.
+  // 1. Zero delay after judging: Next is immediately actionable with zero API calls; judge buttons stay disabled.
   let h=harness();h.start(3);
   h.key(' ');assert.equal(h.el('quizAnswerBox').hidden,false);assert.deepEqual(answers(h),[],'Revealing alone records nothing');
   h.key('y');assert.deepEqual(answers(h),[true]);
   const next=h.el('btnQuizNext');
-  assert.equal(next.disabled,true,'Next is visibly disabled right after judging');assert.match(h.el('quizNextLabel').textContent,/反映中/);
-  next.listeners.click();h.key('Enter');assert.equal(idx(h),0,'Click/Enter inside the window do not advance');
-  h.advance(599);assert.equal(next.disabled,true);h.key('Enter');next.listeners.click();assert.equal(idx(h),0,'599ms: still guarded');
-  h.advance(1);assert.equal(next.disabled,true,'600ms: timer has not fired yet (+20ms settle)');
-  h.advance(20);assert.equal(next.disabled,false);assert.equal(h.el('quizNextLabel').textContent,'次へ');
-  h.key('Enter');assert.equal(idx(h),1,'After the window Enter advances exactly one card');
+  assert.equal(idx(h),0,'Judging does not skip the card by itself');
+  assert.equal(next.disabled,false,'Next is immediately enabled with zero artificial delay');
+  assert.equal(h.el('quizNextLabel').textContent,'次へ');
+  assert.equal(h.el('btnQuizRight').disabled,true);
+  assert.equal(h.el('btnQuizWrong').disabled,true);
+  assert.equal(h.apiCalls.length,0,'No API/Jev calls on judge');
+  h.key('Enter');assert.equal(idx(h),1,'Immediately advances to the next card');
   assert.equal(h.el('btnQuizRight').disabled,false,'The next card re-enables the judge buttons');
+  assert.equal(h.apiCalls.length,0,'No API/Jev calls on card transition');
 
-  // 公開ガイドを根拠にしたGCPカードも、同じ「答えを見る→自己判定→次へ」で進む。
+  // 公開ガイドを根拠にしたGCPカードも、同じ「答えを見る→自己判定→次へ」で遅延なく進む。
   h=harness();h.ctx.__gcpCards=GCP_CARDS.slice(0,2);
   h.run("STATE.quiz={quest:{title:'GCP',category:'gcp',decisionSource:'manual'},cards:__gcpCards,index:0,answers:[],startedAt:Date.now(),saving:false,format:'self',confidence:null};setHidden('quizRunCard',false);renderQuizCard()");
   assert.equal(h.el('quizAnswerBox').hidden,true);
@@ -50,7 +52,7 @@ const idx=h=>h.run('STATE.quiz.index'),answers=h=>JSON.parse(h.run('JSON.stringi
   assert.equal(h.el('quizSourceNote').hidden,false);
   h.key(' ');assert.equal(h.el('quizAnswerBox').hidden,false);
   assert.equal(h.el('quizAnswer').textContent,GCP_CARDS[0].answer);
-  h.key('y');h.advance(700);h.key('Enter');
+  h.key('y');h.key('Enter');
   assert.equal(idx(h),1);
 
   // 2. Space / Y / N with repeat:true (held keys) never reveal, judge or advance.
@@ -63,7 +65,6 @@ const idx=h=>h.run('STATE.quiz.index'),answers=h=>JSON.parse(h.run('JSON.stringi
   for(const k of ['n','y','N','Y','ArrowRight','ArrowLeft'])h.key(k);          // mashing after judging
   for(const k of ['n','y','Enter'])h.key(k,{repeat:true});
   assert.deepEqual(answers(h),[false],'Mashing or holding after judging keeps the first judgement');assert.equal(idx(h),0);
-  h.advance(700);
   h.key('Enter',{repeat:true});assert.equal(idx(h),0,'Held Enter never advances');
   h.key('Enter');assert.equal(idx(h),1);
   h.key(' ');h.key('Y');assert.deepEqual(answers(h),[false,true],'Y and N both judge on a fresh card, once each');
@@ -74,14 +75,14 @@ const idx=h=>h.run('STATE.quiz.index'),answers=h=>JSON.parse(h.run('JSON.stringi
   let ev=h.key('Enter',{target:onLink});assert.equal(h.el('quizAnswerBox').hidden,true,'Enter on a focused link does not reveal');assert.equal(ev.prevented,false);
   ev=h.key(' ',{target:onLink});assert.equal(h.el('quizAnswerBox').hidden,true);assert.equal(ev.prevented,false);
   h.key(' ',{target:onField});assert.equal(h.el('quizAnswerBox').hidden,true);
-  h.key(' ');h.key('y');h.advance(700);
+  h.key(' ');h.key('y');
   ev=h.key('Enter',{target:onLink});assert.equal(idx(h),0,'Enter on a focused link does not skip the card');assert.equal(ev.prevented,false);
   h.key('Enter');assert.equal(idx(h),1);
 
   // 4. Quit while saving keeps state; a failed save is retryable and saved exactly once.
   h=harness();h.start(1);
   let release;h.setApi((path)=>path==='/api/quiz/answers'?new Promise(r=>{release=r;}):Promise.resolve({}));
-  h.key(' ');h.key('n');h.advance(700);
+  h.key(' ');h.key('n');
   const firstSave=h.run('goNextQuizCard()');   // finishQuiz is async; keep going while pending
   assert.equal(h.run('STATE.quiz.saving'),true);assert.equal(h.el('btnQuizNext').disabled,true);assert.equal(h.el('quizNextLabel').textContent,'保存中…');
   h.run('goNextQuizCard()');h.key('Enter');h.run('judgeQuizCard(true)');
@@ -111,7 +112,7 @@ const idx=h=>h.run('STATE.quiz.index'),answers=h=>JSON.parse(h.run('JSON.stringi
   assert.equal(h.run('STATE.quiz'),null,'Confirming the discard abandons the unsaved quiz');
   // ...and after a failed save the answers survive a cancelled quit, so the save can still be retried.
   h=harness();h.start(1);h.setApi(async p=>p==='/api/quiz/answers'?{success:false,error:'boom'}:{});
-  h.key(' ');h.key('n');h.advance(700);h.key('Enter');await new Promise(r=>setImmediate(r));
+  h.key(' ');h.key('n');h.key('Enter');await new Promise(r=>setImmediate(r));
   h.confirms.push(false,false);await h.run('quitQuiz()');
   assert.notEqual(h.run('STATE.quiz'),null);assert.deepEqual(answers(h),[false]);
   h.setApi(async p=>p==='/api/quiz/answers'?{success:true,summary:'ok',evaluation:{},wrongCards:[],stats:{}}:{});
@@ -162,5 +163,60 @@ const idx=h=>h.run('STATE.quiz.index'),answers=h=>JSON.parse(h.run('JSON.stringi
   h.run("renderQuizCompletion({summary:'2問完了',history:{category:'claude'},stats:{claude:{studied:2,total:32,mastered:0},all:{studied:0,total:1050,mastered:0}},wrongCards:[],evaluation:{}},STATE.quiz)");
   assert.match(h.el('compMessage').textContent,/Claude.*2 \/ 32/);
   assert(!h.el('compMessage').textContent.includes('1050'));
-  console.log('Quiz guard VM tests passed: 600ms boundary, GCP/Claude reveal/next, repeat keys, focused controls, quit/retry, offline guidance, short-deck notice and completion scope.');
+
+  // 7. Prefetched deck lifecycle: recommend pre-builds cards, start & card-to-card make 0 API calls, finish saves once.
+  h=harness();h.run('switchTab=()=>{}');h.run('loadActivityGrass=()=>{}');
+  const prefetchedCards=Array.from({length:3},(_,i)=>({id:`aws-saa-d1-0${i+1}`,family:'aws',exam:'aws-saa',question:`Prefetched Q${i}`,answer:`Prefetched A${i}`,explanation:'e',url:'https://docs.aws.amazon.com/',sources:['https://docs.aws.amazon.com/'],sourceKind:'docs',checkedAt:'2026-10-22',sourceLabel:'S',topic:'T',field:'F'}));
+  let submittedPayload=null;
+  h.setApi(async(path,opts)=>{
+    if(path==='/api/quest/recommend'){
+      return {
+        quest:{id:'aws_saa',type:'一問一答',category:'aws',title:'AWS SAA',quiz:{exam:'aws-saa',mode:'practice',count:3}},
+        decisionSource:'jev',
+        cards:prefetchedCards,
+        cardsFormat:'self',
+        allCandidates:[]
+      };
+    }
+    if(path==='/api/quiz/answers'){
+      submittedPayload=opts.body;
+      return {success:true,summary:'3問完了',evaluation:{decisionSource:'jev',understandingScore:4},wrongCards:[],stats:{aws:{studied:3,total:200,mastered:0}}};
+    }
+    if(path.startsWith('/api/quiz/deck')){
+      return {cards:prefetchedCards.slice(0,2)};
+    }
+    return {};
+  });
+  await h.run('loadRecommendedQuest()');
+  assert.deepEqual(h.apiCalls,['/api/quest/recommend']);
+  h.apiCalls.length=0;
+  await h.run('startQuizRun(STATE.currentQuest)');
+  assert.equal(h.apiCalls.length,0,'Starting with prefetched deck makes 0 /api/quiz/deck calls');
+  assert.deepEqual(JSON.parse(h.run('JSON.stringify(STATE.quiz.cards.map(c=>c.id))')),prefetchedCards.map(c=>c.id));
+  for(let i=0;i<2;i++){
+    h.key(' ');h.key(i===0?'y':'n');h.key('Enter');
+    assert.equal(idx(h),i+1);
+    assert.equal(h.apiCalls.length,0,'0 API/Jev calls between questions');
+  }
+  h.key(' ');h.key('y');h.key('Enter');
+  await new Promise(r=>setImmediate(r));
+  assert.equal(h.run('STATE.quiz'),null,'Completed last card finishes the quiz');
+  assert.deepEqual(h.apiCalls.filter(p=>p.startsWith('/api/quiz/')),['/api/quiz/answers'],'Only /api/quiz/answers runs once at the end');
+  assert.equal(submittedPayload.answers.length,3,'All 3 answers submitted in one batch');
+  assert.equal(h.run('STATE.currentQuest.prefetchedCards'),null,'invalidateLibrary clears prefetchedCards after completion');
+
+  // Format mismatch and invalidateLibrary both fall back cleanly to GET /api/quiz/deck.
+  h.apiCalls.length=0;
+  h.ctx.__mismatchQuest={type:'一問一答',category:'aws',title:'Format mismatch',quiz:{exam:'aws-saa',count:2},prefetchedCards:prefetchedCards.slice(0,2),prefetchedFormat:'choice'};
+  await h.run('startQuizRun(__mismatchQuest)');
+  assert(h.apiCalls.some(p=>p.startsWith('/api/quiz/deck')),'Format mismatch fetches matching deck from /api/quiz/deck');
+
+  h.apiCalls.length=0;
+  h.ctx.__invQuest={type:'一問一答',category:'aws',title:'Invalidated',quiz:{exam:'aws-saa',count:2},prefetchedCards:prefetchedCards.slice(0,2),prefetchedFormat:'self'};
+  h.run('STATE.currentQuest=__invQuest;invalidateLibrary()');
+  assert.equal(h.run('STATE.currentQuest.prefetchedCards'),null);
+  await h.run('startQuizRun(STATE.currentQuest)');
+  assert(h.apiCalls.some(p=>p.startsWith('/api/quiz/deck')),'Invalidated quest fetches fresh deck from /api/quiz/deck');
+
+  console.log('Quiz guard VM tests passed: zero-delay Next, prefetched zero-API run, GCP/Claude reveal/next, repeat keys, focused controls, quit/retry, offline guidance, short-deck notice and completion scope.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
