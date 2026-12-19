@@ -1,0 +1,26 @@
+flowchart TB
+    browser["Browser · study UI"]
+    subgraph cloud["Cloud · Vercel + Supabase"]
+        vercel["Vercel · static UI / API"]
+        auth["Supabase Auth<br/>GitHub sign-in"]
+        db[("Supabase Postgres<br/>Per-user progress")]
+        vercel -->|"User access · RLS"| db
+    end
+    subgraph local["Local · npm start"]
+        node["Node.js · 127.0.0.1<br/>No sign-in"]
+        file[("data/store.json<br/>Stays on this PC")]
+        node --> file
+    end
+    browser -->|"Hosted app"| vercel
+    browser -->|"Sign in"| auth
+    vercel -.->|"Verify user"| auth
+    browser -->|"Local app"| node
+    ai["Optional · Jev decisions / Claude feedback"]
+    vercel -.->|"Server calls"| ai
+    node -.->|"Only with configured keys"| ai
+    classDef entry fill:#eff6ff,stroke:#2563eb,color:#172554
+    classDef store fill:#ecfdf5,stroke:#059669,color:#064e3b
+    classDef opt fill:#fffbeb,stroke:#a16207,color:#713f12
+    class browser,vercel,node entry
+    class db,file store
+    class ai opt

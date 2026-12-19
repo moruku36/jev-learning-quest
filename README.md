@@ -2,88 +2,53 @@
 
 English | [日本語](README.ja.md)
 
-A learning web app where the decision AI **Jev** picks "today's one task" from your chosen area and question count, then judges your understanding and whether a review is needed.
+**What should I practice today?** Choose a topic and a question count. Jev picks one quest, then the app brings back questions you missed. Without a Jev key, built-in rules pick the quest instead.
 
-**[Open the app](https://todays-learning-quest.vercel.app/)** · [Run locally](#running-it) · [Architecture diagrams](docs/architecture.md) · [Verification](verification/README.md)
+**[Open the app](https://todays-learning-quest.vercel.app/)** · [Run locally](#run-locally) · [Architecture](#architecture)
 
-## How it works
+## Study flow
 
 ```mermaid
 flowchart LR
-  A["Choose area and count"] --> B["Jev or rules pick a quest"]
-  B --> C["Recall and answer"]
-  C --> D["Reveal and assess"]
-  D --> E["Save progress"]
-  E --> F["Review on a later day"]
+    A["Choose a topic and count"] --> B["Work on one quest"]
+    B --> C["Reveal and assess"]
+    C --> D["Save and review later"]
 ```
 
-- **Recall, then reveal.** Answers stay hidden until "Show answer"; revealing alone never counts as correct, and the app never advances on its own.
-- **Spaced repetition.** Mistakes return the next day, correct answers after growing intervals. Per-field accuracy also surfaces weak areas.
-- **Interruptions are safe.** Unsaved answers survive offline periods and failed saves, then sync when you are back online (offline solving covers IPA flashcards only; cloud-certification questions need a connection).
-- **Jev only decides three things:** Choice (pick one candidate), Score (understanding level), and Noul (whether review is needed). It generates no text, and without a key the app uses rule-based selection with full functionality.
+- **Recall first.** Revealing an answer does not grade it or advance to the next question.
+- **Review later.** Missed flashcards return the next day. Correct answers are spaced further apart.
+- **Practice IPA flashcards offline.** The app prepares a deck while online and syncs queued results when the connection returns.
 
-Details: [memorization UI notes](docs/memorization-ui.md).
+## Study material
 
-## What it covers
-
-| Area | Content |
+| Area | Material |
 | --- | --- |
-| Network Specialist (NW) | 300 question units from the 2021–2025 spring exams: 275 morning questions marked automatically, 25 afternoon questions with per-subquestion self-assessment. Original IPA text, choices, and diagrams are shown as attributed scans |
-| Registered Information Security Specialist | 1,050 morning flashcards (Applied Information 800 + Security Specialist 250) plus 45 afternoon / Subject B written questions linking to the official IPA PDFs |
-| Fundamental Information Technology (FE) | 200 practice questions |
-| AWS | AIF-C01 / CLF-C02 / SAA-C03 / SAP-C02, 200 questions each |
-| GCP | All eight courses (foundation, associate, and professional), 200 questions each |
-| Claude | 200 CCDV-F practice questions |
-| G-Kentei | 150 practice questions |
+| IPA | Network Specialist (NW): 300 exam units. Applied Information and Security Specialist: 1,050 flashcards. Security Specialist: 45 written exercises. Fundamental IT: 200 practice questions. |
+| Cloud | Four AWS and eight Google Cloud courses, 200 questions per course. |
+| AI | Claude CCDV-F: 200 questions. G-Kentei: 150 questions. |
 
-These are original questions built from public guides and past-exam themes, not official exam questions (NW papers and Security Specialist written questions are shown or linked from official IPA sources). See [certification courses](docs/cloud-courses.md) and the [Network exam notes](docs/network-exam-learning.md).
+NW shows attributed scans of IPA's 2021–2025 exams. Morning questions use the official keys; afternoon questions are self-assessed by subquestion. The other flashcards are practice material; Security Specialist written exercises link to official IPA PDFs. [Certification courses](docs/cloud-courses.md) · [NW material](docs/network-exam-learning.md)
 
-> The former AI, cloud, and security reading fields are archived: their data is kept, but they no longer appear in the app.
+## Run locally
 
-## Running it
-
-|  | Cloud | Local |
-| --- | --- | --- |
-| Runtime | Vercel + Supabase | Your PC (`npm start`) |
-| Login | GitHub login + allowlist | None; listens on `127.0.0.1` only |
-| Storage | Supabase Postgres, per-user with RLS | `data/store.json` |
-| Jev API key | Vercel environment variable `JEV_API_KEY` | Saved in the Settings screen, or an environment variable |
-
-Use the Node.js version in [`.nvmrc`](.nvmrc). Normal local study does not need an API key:
+Use the Node.js version in [`.nvmrc`](.nvmrc). No login or API key is required.
 
 ```bash
+git clone https://github.com/moruku36/jev-learning-quest.git
+cd jev-learning-quest
 npm start
-# open http://localhost:3000
 ```
 
-For cloud deployment (Supabase project and schema, GitHub OAuth, Vercel environment variables, redirect URLs) and the full security design, see the [Japanese guide](README.ja.md).
+Open [http://127.0.0.1:3000](http://127.0.0.1:3000). The cloud app uses GitHub sign-in and an allowlist. [Cloud setup and configuration (Japanese)](docs/deployment.md)
 
-## Architecture and development
+## Architecture
 
-![System architecture](docs/diagrams/system-architecture.svg)
+![Cloud and local architecture: browser to application, with Supabase for cloud storage and JSON for local storage](docs/diagrams/system-architecture.en.svg)
 
-More diagrams (code structure, login-to-quest sequence, recall flow): [docs/architecture.md](docs/architecture.md).
+**Cloud:** Vercel + Supabase. **Local:** Node.js + JSON. Both modes share the same study content and quest logic, but use different authentication and storage paths. Optional AI calls originate on the server. [Data flow and architecture notes](docs/architecture.md)
 
-```bash
-npm install --no-audit --no-fund
-npm run check
-npm test
-lean verification/QuizIndex.lean
-```
+## Development and verification
 
-There is no build or lint step. CI (`.github/workflows/test.yml`) runs both on every PR and push to `main`, plus a separate Playwright job for the real UI.
+Run `npm install --no-audit --no-fund`, then `npm run check` and `npm test`. The ordered quiz index also has a [Lean model and verification notes](verification/README.md).
 
-| Path | Purpose |
-| --- | --- |
-| [api/](api) | Vercel Function entry (`/api/*`) |
-| [lib/](lib) | API routing, quest engine, quiz logic, storage, security; bundled study material in [lib/content/](lib/content) |
-| [public/](public) | Front end, PWA files, Network exam assets |
-| [supabase/](supabase) | Tables and RLS policies |
-| [docs/](docs) | Documentation and diagram sources ([index](docs/README.md)) |
-| [scripts/](scripts) | NW import, diagram rendering, manual updates of archived reading data |
-
-The catalog loads when requested; IPA offline preparation still runs in the background. See [performance and verification notes](verification/README.md) for the Lean proof boundary and test commands.
-
-Answers never guess at missing explanations, and ordinary multiple-choice options are practice distractors generated from other cards — not IPA's original choices.
-
-Full documentation index: [docs/README.md](docs/README.md).
+[Study UI notes](docs/memorization-ui.md) · [Documentation index](docs/README.md)
