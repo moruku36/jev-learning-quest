@@ -432,10 +432,48 @@ async function runVerification() {
   assert.strictEqual((grassHtml.match(/class="grass-cell [^"]*today/g) || []).length, 1, '今日セルが1つだけ強調される');
   const todayLabel = `${gToday.getFullYear()}年${gToday.getMonth() + 1}月${gToday.getDate()}日: 4問`;
   const yestLabel = `${gYesterday.getFullYear()}年${gYesterday.getMonth() + 1}月${gYesterday.getDate()}日: 25問`;
-  assert.ok(grassHtml.includes(`class="grass-cell lv2 today" data-label="${todayLabel}"`), '今日(4問)が lv2 + today で描画される');
+  assert.ok(grassHtml.includes(`class="grass-cell lv1 today" data-label="${todayLabel}"`), '今日(4問)が相対的に少ない日として lv1 + today で描画される');
   assert.ok(grassHtml.includes(`class="grass-cell lv4" data-label="${yestLabel}"`), '昨日(25問)が lv4 で描画される');
   assert.strictEqual(grassNodes.get('activitySummary').textContent, '直近1年で 29問・2日学習（今日 4問）');
   assert.strictEqual(grassNodes.get('activityScroll').scrollLeft, 980, '表示時に右端（今日側）へスクロールされる');
+  const dayAt = offset => new Date(gToday.getFullYear(), gToday.getMonth(), gToday.getDate() - offset, 12, 0);
+  const labelFor = (d, n) => `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日: ${n}問`;
+  const cellLv = (html, d, n) => {
+    const label = labelFor(d, n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = html.match(new RegExp(`class="grass-cell lv([0-4])(?: today)?" data-label="${label}"`));
+    return m ? Number(m[1]) : null;
+  };
+  // 1) 20/40/60/80問の4日分布では、20問は lv1 になり 80問だけが lv4 になる
+  grassCtx.__spread = [20, 40, 60, 80].map((n, i) => ({ kind: 'quiz', category: 'sc', quizResult: { total: n }, completedAt: dayAt(i).toISOString() }));
+  vm.runInContext("renderActivityGrass(document.getElementById('activityGrass'), __spread)", grassCtx);
+  const spreadHtml = grassNodes.get('activityGrass').innerHTML;
+  assert.deepStrictEqual([20, 40, 60, 80].map((n, i) => cellLv(spreadHtml, dayAt(i), n)), [1, 2, 3, 4], '20/40/60/80問が lv1〜lv4 に相対配分される');
+  // 2) 全日同じ20問ならすべて lv1 に揃う
+  grassCtx.__tied = [0, 1, 2].map(i => ({ kind: 'quiz', category: 'sc', quizResult: { total: 20 }, completedAt: dayAt(i).toISOString() }));
+  vm.runInContext("renderActivityGrass(document.getElementById('activityGrass'), __tied)", grassCtx);
+  const tiedHtml = grassNodes.get('activityGrass').innerHTML;
+  assert.deepStrictEqual([0, 1, 2].map(i => cellLv(tiedHtml, dayAt(i), 20)), [1, 1, 1], '同数の20問が続く場合はすべて lv1 になる');
+  // 3) 1日だけ極端に多い日(200問)があっても95パーセンタイルで通常日の濃さが潰れない
+  const outlierCounts = [1, 10, 20, 20, 20, 20, 20, 40, 40, 60, 200];
+  grassCtx.__outlier = outlierCounts.map((n, i) => ({ kind: 'quiz', category: 'sc', quizResult: { total: n }, completedAt: dayAt(i).toISOString() }));
+  vm.runInContext("renderActivityGrass(document.getElementById('activityGrass'), __outlier)", grassCtx);
+  const outlierHtml = grassNodes.get('activityGrass').innerHTML;
+  assert.deepStrictEqual(
+    outlierCounts.map((n, i) => cellLv(outlierHtml, dayAt(i), n)),
+    [1, 1, 2, 2, 2, 2, 2, 3, 3, 4, 4],
+    '200問の外れ値があっても20/40/60問が lv2/lv3/lv4 に分かれる'
+  );
+  // 4) 表示範囲外(2年前)の500問は直近1年の濃さ基準に影響しない
+  const twoYearsAgo = new Date(gToday.getFullYear() - 2, gToday.getMonth(), gToday.getDate(), 12, 0);
+  grassCtx.__oldOutlier = [
+    { kind: 'quiz', category: 'sc', quizResult: { total: 20 }, completedAt: dayAt(0).toISOString() },
+    { kind: 'quiz', category: 'sc', quizResult: { total: 40 }, completedAt: dayAt(1).toISOString() },
+    { kind: 'quiz', category: 'sc', quizResult: { total: 500 }, completedAt: twoYearsAgo.toISOString() }
+  ];
+  vm.runInContext("renderActivityGrass(document.getElementById('activityGrass'), __oldOutlier)", grassCtx);
+  const oldOutlierHtml = grassNodes.get('activityGrass').innerHTML;
+  assert.strictEqual(cellLv(oldOutlierHtml, dayAt(0), 20), 1, '範囲外の500問を無視して20問は lv1');
+  assert.strictEqual(cellLv(oldOutlierHtml, dayAt(1), 40), 4, '範囲外の500問を無視して40問は lv4');
   grassCtx.__one = [{ kind: 'quest', category: 'nw', completedAt: gToday.toISOString() }];
   vm.runInContext("renderActivityGrass(document.getElementById('activityGrass'), __one)", grassCtx);
   const oneLabel = `${gToday.getFullYear()}年${gToday.getMonth() + 1}月${gToday.getDate()}日: 1問`;

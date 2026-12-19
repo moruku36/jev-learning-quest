@@ -1212,11 +1212,23 @@ function solvedCountOf(historyEntry) {
   return 1;
 }
 
-function grassLevel(count) {
+function computeGrassScale(activeCounts) {
+  if (!activeCounts.length) return { min: 0, max: 0, cap: 0 };
+  const sorted = [...activeCounts].sort((a, b) => a - b);
+  const min = sorted[0];
+  const max = sorted[sorted.length - 1];
+  const p95 = sorted.length >= 10 ? sorted[Math.floor((sorted.length - 1) * 0.95)] : max;
+  const cap = p95 > min ? p95 : max;
+  return { min, max, cap };
+}
+
+function grassLevel(count, scale) {
   if (!count) return 0;
-  if (count === 1) return 1;
-  if (count <= 5) return 2;
-  if (count <= 15) return 3;
+  if (!scale || scale.min === scale.max) return 1;
+  const ratio = (count - scale.min) / (scale.cap - scale.min);
+  if (ratio <= 0.25) return 1;
+  if (ratio <= 0.5) return 2;
+  if (ratio <= 0.75) return 3;
   return 4;
 }
 
@@ -1266,6 +1278,18 @@ function renderActivityGrass(host, history) {
   const start = new Date(today);
   start.setDate(today.getDate() - today.getDay() - 52 * 7);
 
+  const activeCounts = [];
+  for (let w = 0; w < 53; w++) {
+    for (let d = 0; d < 7; d++) {
+      const date = new Date(start);
+      date.setDate(start.getDate() + w * 7 + d);
+      if (date > today) break;
+      const count = counts.get(localDateKey(date)) || 0;
+      if (count > 0) activeCounts.push(count);
+    }
+  }
+  const scale = computeGrassScale(activeCounts);
+
   const weekdays = '<div class="grass-weekdays" aria-hidden="true"><span class="grass-month">&nbsp;</span><span></span><span>月</span><span></span><span>水</span><span></span><span>金</span><span></span></div>';
   let totalQuestions = 0;
   let activeDays = 0;
@@ -1297,7 +1321,7 @@ function renderActivityGrass(host, history) {
       const isToday = key === todayKey;
       if (count > 0) { totalQuestions += count; activeDays++; }
       const label = `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日: ${count}問`;
-      cells.push(`<span class="grass-cell lv${grassLevel(count)}${isToday ? ' today' : ''}" data-label="${label}" title="${label}"></span>`);
+      cells.push(`<span class="grass-cell lv${grassLevel(count, scale)}${isToday ? ' today' : ''}" data-label="${label}" title="${label}"></span>`);
     }
     weeks.push(`<div class="grass-week"><span class="grass-month">${monthLabel}</span>${cells.join('')}</div>`);
   }
