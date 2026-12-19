@@ -23,12 +23,22 @@ const {QUIZ_CARDS}=require('./lib/content');
       const legacyAdpProgress={box:3,correct:3,wrong:0,last:'2026-01-01T00:00:00Z',due:'2099-01-01T00:00:00Z',lastConfidence:null};
       await storage.save(null,{items:[],history:[legacyNw],quizProgress:{[legacyAdpId]:legacyAdpProgress},quizReports:[]});
       const page=await browser.newPage({viewport:{width,height:900}});
-      let quizSaves=0,nwSaves=0;
-      page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/api/quiz/answers'))quizSaves++;if(r.method()==='POST'&&r.url().endsWith('/api/history'))nwSaves++;});
+      let quizSaves=0,nwSaves=0,contentReads=0,itemReads=0;
+      page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/api/quiz/answers'))quizSaves++;if(r.method()==='POST'&&r.url().endsWith('/api/history'))nwSaves++;
+        if(r.method()==='GET'&&r.url().endsWith('/api/content'))contentReads++;
+        if(r.method()==='GET'&&r.url().endsWith('/api/registered-items'))itemReads++;
+      });
       await page.goto('http://127.0.0.1:'+server.address().port);
-      await page.waitForFunction(()=>STATE.library?.network?.length===300 && !document.getElementById('appShell').hidden);
+      // Wait through the initial idle work: offline IPA material must still be prepared.
+      await page.waitForFunction(()=>!document.getElementById('appShell').hidden && loadOfflineDeck().length>0);
+      assert.equal(contentReads,0,'Home does not fetch the full library');
+      assert.equal(itemReads,0,'Home does not fetch registered items');
       // Compact library: one collection/course, bounded rows and focus after pagination.
       await page.getByRole('button',{name:'📝 試験問題',exact:true}).click();
+      await page.waitForFunction(()=>STATE.libraryRendered && STATE.library?.network?.length===300);
+      assert.equal(contentReads,1,'First library visit fetches the catalog once');
+      await page.evaluate(()=>{switchTab('quest');switchTab('library')});
+      assert.equal(contentReads,1,'Another library visit reuses the same catalog');
       for (const section of ['aws','gcp','claude','nw','ipa','written']) {
         await page.locator('#librarySection').selectOption(section);
         assert.equal(await page.locator('[data-library-section]:visible').count(),1);

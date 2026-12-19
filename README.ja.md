@@ -4,7 +4,25 @@
 
 使える時間と分野から、判断AI **Jev** が「今日やる1つ」を選び、理解度と復習の要否を判定する学習Webアプリです。
 
-**本番サイト:** https://todays-learning-quest.vercel.app/
+**[アプリを開く](https://todays-learning-quest.vercel.app/)** · [ローカルで動かす](#ローカルで動かす) · [構成図](docs/architecture.md) · [検証](verification/README.md)
+
+## 学習の流れ
+
+```mermaid
+flowchart LR
+  A["分野・問題数を選ぶ"] --> B["Jev またはルールが1つ提案"]
+  B --> C["思い出して答える"]
+  C --> D["答えを見て判定"]
+  D --> E["学習結果を保存"]
+  E --> F["後日、間隔を空けて復習"]
+```
+
+- **まず思い出す。** 答えは「答えを見る」まで隠れ、見ただけでは正解になりません。
+- **間隔反復で復習。** 間違えた問題は翌日、正解した問題は間をあけて再出題されます。分野ごとの正答率から弱点も出します。
+- **中断しても安全。** 未保存の答案はオフライン時も保持され、オンライン復帰時に自動で送られます（オフラインで解けるのはIPAの一問一答のみ。クラウド資格の問題はオンライン必須）。
+- **Jev の判断は3つだけ。** 候補から1つ選ぶ Choice、理解度の Score、復習要否の Noul。文章は生成しません。キー未設定でもルール選定で全機能を使えます。
+
+画面の仕様は [暗記UIのメモ](docs/memorization-ui.md) にあります。
 
 ## 収録内容
 
@@ -22,19 +40,6 @@
 
 > 旧分野（AI・クラウド・セキュリティの読み物）は、データを残したまま画面・おすすめ・集計から外しています。
 
-## 学習の流れ
-
-```
-分野と問題数を選ぶ → Jev が1つ提案 → 解いて自己採点 → Jev が理解度と復習の要否を判定
-```
-
-- **まず思い出す。** 答えは「答えを見る」まで隠れ、見ただけでは正解になりません。
-- **間隔反復で復習。** 間違えた問題は翌日、正解した問題は間をあけて再出題されます。分野ごとの正答率から弱点も出します。
-- **中断しても安全。** 未保存の答案はオフライン時も保持され、オンライン復帰時に自動で送られます（オフラインで解けるのはIPAの一問一答のみ。クラウド資格の問題はオンライン必須）。
-- **Jev の判断は3つだけ。** 候補から1つ選ぶ Choice、理解度の Score、復習要否の Noul。文章は生成しません。キー未設定でもルール選定で全機能を使えます。
-
-画面の仕様は [暗記UIのメモ](docs/memorization-ui.md) にあります。
-
 ## 実行方法
 
 |  | クラウド版 | ローカル版 |
@@ -46,7 +51,7 @@
 
 ### ローカルで動かす
 
-Node.js 22 推奨です。通常は `npm install` なしで起動できます。
+Node.js は [`.nvmrc`](.nvmrc) のバージョンを推奨します。通常のローカル学習はキー不要です。
 
 ```bash
 npm start
@@ -81,7 +86,7 @@ npm start
 ## セキュリティの要点
 
 - 未許可アカウントの遮断は、GitHub ログイン＋許可リストと、Postgres の行レベルセキュリティ（RLS）の両方で実施。サーバーは `service_role` キーを使わず、本人のトークンでのみ DB に触ります。
-- APIキーは環境変数（Sensitive）だけに置き、ブラウザ・DB・ログ・バックアップに出しません。
+- クラウドのAPIキーは環境変数（Sensitive）に置き、ブラウザ・DB・ログ・バックアップに出しません。
 - Supabase の設定が足りない Vercel 環境では、全 API を 503 で拒否します（fail closed）。
 - 厳格な CSP、表示時の HTML エスケープ、外部スクリプトのバージョン固定＋SRI、HSTS、`Authorization: Bearer` 認証（Cookie・CORS なし）で守ります。
 - Jev は30回/分、Claude 添削は20回/時のレート制限があります。Service Worker は `/api/*` をキャッシュしません。
@@ -93,8 +98,10 @@ npm start
 ## 開発
 
 ```bash
-npm run check   # 構文チェック
-npm test        # test_*.js 10本（Jev / Supabase / Claude / RSS はモック、本番データには触れない）
+npm install --no-audit --no-fund
+npm run check
+npm test
+lean verification/QuizIndex.lean
 ```
 
 ビルドや lint はありません。CI（`.github/workflows/test.yml`）が PR と `main` への push で check と test を実行し、Playwright による実画面テスト（`test_learning_ui.js`）も別ジョブで回します。
@@ -107,6 +114,8 @@ npm test        # test_*.js 10本（Jev / Supabase / Claude / RSS はモック�
 | [supabase/](supabase) | テーブルと RLS ポリシー |
 | [docs/](docs) | ドキュメントと図の元データ（[一覧](docs/README.md)） |
 | [scripts/](scripts) | NW 取り込み、図の描画、旧分野データの手動更新 |
+
+[軽量化の狙い、Leanの証明範囲、再現手順](verification/README.md)を参照。教材一覧は開いたときに取得し、オフライン用のIPA問題はこれまでどおり事前に用意します。
 
 ## 注意事項
 

@@ -130,8 +130,8 @@ async function startApp() {
   await Promise.all([checkJevStatus(), loadRecommendedQuest(), updateReviewBadge(), loadActivityGrass()]);
   // オフラインで解いた結果を送り、次のオフラインに備えて問題を取っておく
   await flushPendingQuizResults();
-  // 教材一覧（大きな /api/content）はヒーロー表示後に裏で温める。タブを開けば即表示できる
-  scheduleIdle(() => { loadLibrary(); refreshOfflineDeck(); });
+  // 教材一覧は必要になってから取得し、オフライン用の問題だけ先に用意する。
+  scheduleIdle(refreshOfflineDeck);
 }
 
 // --- 認証 (クラウド版のみ) ---
@@ -561,16 +561,23 @@ function initHeroActions() {
       document.getElementById('quizRunCard').scrollIntoView({behavior:'smooth'});
     } else if(STATE.nwRetry) startNetworkQuestion(STATE.nwRetry.question,STATE.nwRetry.historyId,true);
   });
-  document.getElementById('btnCompNext').addEventListener('click', () => {
-    const series = STATE.currentQuest?.networkSeries;
+  document.getElementById('btnCompNext').addEventListener('click', async () => {
+    const quest = STATE.currentQuest;
+    const series = quest?.networkSeries;
     if (series) {
       const index = (STATE.currentQuest.networkIndex || 0) + 1;
       if (index < series.length) startNetworkQuestion(series[index], null, false, series, index);
       else loadRecommendedQuest();
       return;
     }
-    const questions = STATE.library?.network || [];
-    const current = questions.find(q=>q.itemId===STATE.currentQuest?.itemId);
+    if (quest?.category !== 'nw') return loadRecommendedQuest();
+    // NWをホームから直接始めた場合や、保存直後に一覧を無効化した場合にも対応する。
+    const tab = STATE.activeTab;
+    const requestId = STATE.questRequestId;
+    const library = STATE.library || await loadLibrary();
+    if (STATE.currentQuest !== quest || STATE.activeTab !== tab || STATE.questRequestId !== requestId) return;
+    const questions = library?.network || [];
+    const current = questions.find(q=>q.itemId===quest.itemId);
     if (current) {
       const next=questions.find(q=>q.year===current.year&&q.part===current.part&&q.no>current.no&&!q.attempted);
       if(next) startNetworkQuestion(next);

@@ -76,6 +76,22 @@ const second={...first,title:'2025 pm2 Q2',itemId:'exam:nw-07_haru-pm2-2'};
  series.run('loadRecommendedQuest=()=>{STATE.seriesFinished=true}');
  series.el('questRunCard').hidden=true;series.el('btnCompNext').listeners.click();
  assert.equal(series.run('STATE.seriesFinished'),true,'Network session ends at selected count');
+ // Direct NW (no library visit) still finds and starts the next same-part question.
+ const direct=harness();direct.ctx.first={...first,year:2025,part:'pm2',no:1};direct.ctx.second={...second,year:2025,part:'pm2',no:2};
+ direct.run("initHeroActions();startNetworkQuestion(first);STATE.library=null;loadLibrary=async()=>{STATE.catalogCalls=(STATE.catalogCalls||0)+1;return {network:[first,second]}}");
+ direct.el('questRunCard').hidden=true;
+ await direct.el('btnCompNext').listeners.click();
+ assert.equal(direct.run('STATE.catalogCalls'),1);
+ assert.equal(direct.run('STATE.currentQuest.itemId'),second.itemId);
+ // A pending catalog read cannot navigate away from a different tab.
+ let releaseNext;direct.ctx.nextCatalog=()=>new Promise(resolve=>{releaseNext=resolve});
+ direct.run("startNetworkQuestion(first);STATE.library=null;loadLibrary=nextCatalog");
+ direct.el('questRunCard').hidden=true;
+ const late=direct.el('btnCompNext').listeners.click();
+ direct.run("switchTab('settings')");
+ releaseNext({network:[direct.ctx.first,direct.ctx.second]});await late;
+ assert.equal(direct.run('STATE.activeTab'),'settings');
+ assert.equal(direct.run('STATE.currentQuest.itemId'),first.itemId);
  console.log('Front-end VM: cancel/restart hero identity, bounded NW sessions, protected switches, late responses and in-flight save passed. Native confirm and device layout remain browser checks.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 
