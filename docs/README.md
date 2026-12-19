@@ -3,6 +3,7 @@
 | 文書 | 内容 |
 | --- | --- |
 | [軽量化と検証](../verification/README.md) | 教材一覧の遅延取得、出題インデックス、Leanの証明範囲 |
+| [クラウドの導入・環境変数](deployment.md) | Supabase、GitHubログイン、Vercelの設定 |
 | [architecture.md](architecture.md) | システム構成・コード構成・学習フローなどの図（Mermaid / Pele） |
 | [cloud-courses.md](cloud-courses.md) | AWS・GCP の資格別一問一答（現行資格、公式ガイド、問題数） |
 | [aws-courses.md](aws-courses.md) | AWS 3コース（CLF / SAA / SAP）と旧分野（AI・クラウド・セキュリティ）の整理、問題データの形式、根拠の確認 |

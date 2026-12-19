@@ -2,15 +2,22 @@
 
 Jev Learning Quest の構成図です。図は [Pele](https://pele.run)（Mermaid → SVG のレンダラー）で [`docs/diagrams/*.mmd`](diagrams)（Mermaid）から SVG にしています。作り直す手順は末尾を参照してください。
 
-## 1. システム構成（クラウド版）
+## 1. クラウド版とローカル版の構成
 
-ブラウザは静的ファイル（Vercel CDN）と `/api/*`（Vercel Function）、ログイン（Supabase Auth）の3か所とやり取りします。Function は利用者本人のトークンで Postgres に読み書きし（`service_role` キーは使わない）、Jev API と Claude API はサーバー内からだけ呼びます。
+![クラウドとローカルの認証・保存先・外部AIの接続](diagrams/system-architecture.svg)
 
-![system-architecture](diagrams/system-architecture.svg)
+[図の元データ](diagrams/system-architecture.mmd) · [English diagram](diagrams/system-architecture.en.svg)
 
-<sub>元データ: [system-architecture.mmd](diagrams/system-architecture.mmd)</sub>
+| 境界 | クラウド版 | ローカル版 |
+| --- | --- | --- |
+| 画面とAPI | Vercelの静的配信と `/api/*` | `server.js` が既定で `127.0.0.1` に配信 |
+| ログイン | Supabase AuthとGitHub OAuth。API側で利用者を検証し許可リストを確認 | なし |
+| 保存 | 本人のトークンでSupabase Postgresにアクセス。行レベルセキュリティ（RLS）でユーザーを分離 | `data/store.json` |
+| AI | 有効な設定がある場合にのみ、サーバーがJevの判断やClaudeの添削を呼び出す | 同左。なくてもルール選定で学習可能 |
 
-ローカル版（`npm start`）は `server.js` が 127.0.0.1 で待ち受け、認証なしで `data/store.json` に保存します。
+Jevの判断は候補選択・理解度・復習要否の3つです。Claude添削は任意で、明示的に依頼した記述答案などを処理します。画面の静的ファイルはService Workerがキャッシュしますが、API応答はキャッシュしません。IPA一問一答のオフライン用デッキと未送信結果は別にブラウザへ保存し、復帰時に同期します。教材一覧は必要になってから取得します。
+
+[導入と環境変数](deployment.md) · [軽量化・検証](../verification/README.md)
 
 ## 2. コードの構成
 
